@@ -84,4 +84,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit("The towel-based voxel study is archived. Use run_corrected_comparison.py.")

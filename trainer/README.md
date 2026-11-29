@@ -7,8 +7,8 @@ checkpointing, calibration, full-frame evaluation, portable inference, and
 end-to-end timing.
 
 The models are the L1 local voxel baseline, G1 global single-scan
-PointNet-style classifier, GT global temporal PointNet-GRU classifier, and the
-local voxel PointNet described below.
+PointNet-style classifier, GT global temporal PointNet-GRU classifier, LV local
+voxel PointNet, and LP local per-point PointNet.
 
 ## Environment
 
@@ -43,68 +43,58 @@ NVIDIA driver is the only system-level prerequisite. The full CUDA toolkit is no
 needed for the prebuilt PyTorch wheel. If `py` is unavailable, Python's standard
 Windows installer can install the launcher and interpreter for the current user.
 
-Copy the repository and `data/training/unified_v1/` to the Windows PC. Original ROS
-bags and labeler intermediates are not required for training. Run the split command
-with `--verify-checksums` after copying the data.
-
-The repository also includes a no-admin setup wrapper. Copy the CUDA index URL shown
-by the official PyTorch selector and run:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\trainer\scripts\setup_windows.ps1 `
-  -TorchIndexUrl https://download.pytorch.org/whl/<CUDA-VARIANT>
-
-powershell -ExecutionPolicy Bypass -File .\trainer\scripts\train_windows.ps1 `
-  -RunName local-default
-```
-
-## Windows GPU setup for GT
-
-On the Windows machine, copy the repository code and the existing dataset so this
-layout is present (the original ROS bags are not needed):
-
-```text
-LidarSmokeDetection\
-  data\training\unified_v1\
-    chunks\
-    dataset_manifest.json
-    dataset_schema.json
-```
-
-Install the NVIDIA driver first. Then select the CUDA wheel index matching that
-driver from the official PyTorch selector and run this once from the repository
-root in PowerShell:
+The repository includes a no-admin CUDA setup wrapper. Run it with the PyTorch
+wheel index for the Windows PC:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\trainer\scripts\setup_windows.ps1 `
   -TorchIndexUrl https://download.pytorch.org/whl/<CUDA-VARIANT>
 ```
 
-The setup verifies that PyTorch can see the GPU. Start the complete GT run with:
+## Corrected model comparison
+
+Run the current CUDA comparison from the repository root:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\trainer\scripts\train_global_temporal_windows.ps1 `
-  -RunName global-temporal-v1
+.\trainer\scripts\train_corrected_comparison_windows.ps1
 ```
 
-The script checks the expected dataset files, verifies the manifest and chunk hashes,
-recreates the chronological split for this exact dataset copy, trains GT on CUDA, and
-writes the held-out test report to `runs\global-temporal-v1\test_metrics.json`.
-For a local copy whose checksums have already been verified, add `-SkipChecksums` to
-avoid the extra file-hash pass. Do not use that option after moving or changing data.
+The workflow trains seven configurations per seed. Add `-Seeds 20260920,20260921,20260922`
+for three seeds, or `-PrepareOnly` to verify the data and generate configurations.
 
-To train and compare all three models on one identical chronological split, run:
+| Code | Configuration | Prediction |
+| --- | --- | --- |
+| L1 | Hand-built features in a 10 cm voxel | One score per voxel |
+| G1 | Single-scan global PointNet | One score per point |
+| GT | Five-scan global PointNet-GRU | One score per point in the final scan |
+| LV | 10 cm voxel or 30 cm neighborhood | One score per central voxel |
+| LP | 10 cm voxel or 30 cm neighborhood | One score per point in the central voxel |
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\trainer\scripts\train_all_models_windows.ps1 `
-  -ExperimentName comparison-v1
-```
+Copy `data/training/car_training_options_v1/`, the `unified_v1` manifest and
+its seven GrandTour chunks, and the current repo to Windows. The runner checks
+the car and ARC-6 chunk hashes and writes a separate ARC-6-only manifest. All variants use their standard yaw
+augmentation settings with synthetic smoke and background masking disabled. Towel
+chunks are excluded from every stage and are unnecessary on the training PC.
 
-This runs L1 (local voxel MLP), G1 (single-scan global PointNet), and GT (five-scan
-global PointNet-GRU), evaluates each only on the shared held-out test partition, and
-writes both `runs\comparison-v1-comparison.json` and
-`runs\comparison-v1-comparison.csv`. The PowerShell output also displays the primary
-comparison table: average precision, ROC-AUC, F1, recall, and false-positive rate.
+Training uses surface-v2 car labels and clean ARC-5 with the existing whole
+recording assignments. Each architecture uses the interleaved schedule of 50%
+smoke car, 35% clean car, and 15% clean ARC-5, and up to 1,400 updates per epoch.
+The selected ARC-5 training segment gives GT 250 valid targets with five-frame
+history. The single-scan models use the same target frames in every role.
+GT uses the preceding four scans in each window. Car selection and calibration
+determine the checkpoint, operating threshold, and calibration as usual. Each
+model is scored on the same car and ARC-6 test targets. ARC-6 is an external
+comparison on a recording used in prior studies.
+
+Run outputs live in `runs/corrected-model-comparison-v1/`. Each run saves the
+bundle, checkpoints and two test reports. The top-level `comparison.csv` compares
+AP, precision, recall, F1 and false-positive rate and updates after each run.
+Rerun the command with the same prefix and seeds to resume checkpointed training
+and complete missing evaluations. Use `-RunPrefix` for a separate experiment.
+
+The old mixed stationary/GrandTour configs and nine-run voxel study are
+historical. Their towel results measure a pipeline check and are excluded from
+the current model comparison.
 
 ## Windows: all car and ARC-5 options
 
@@ -190,22 +180,7 @@ training. The configuration rejects a split that was not created for
 `grandtour_ros1`. The split leaves twenty frames on each side of every
 chronological partition boundary unused to reduce temporal leakage.
 
-## First run
-
-From the repository root:
-
-```bash
-smoke-train inspect \
-  --manifest data/training/unified_v1/dataset_manifest.json
-
-smoke-train split \
-  --manifest data/training/unified_v1/dataset_manifest.json \
-  --output experiments/splits/pilot_temporal_v1.json
-
-smoke-train train --config trainer/configs/local.toml --run-name local-default
-```
-
-## Local voxel PointNet
+## LV local voxel PointNet
 
 This model divides each scan into fixed-size, axis-aligned voxels and uses a
 shared point encoder and max pooling to predict one smoke logit for each occupied
@@ -215,29 +190,26 @@ position and range are excluded. Supervision and evaluation use original point
 labels, excluding ignored and invalid points. Mixed-label voxels share one
 prediction and contribute the loss of each labeled point.
 
-```bash
-smoke-train train --config trainer/configs/voxel_pointnet.toml --run-name voxel-pointnet
-```
-
 Change `voxel_size_m` to choose the physical neighborhood size. Local coordinates
 remove direct dependence on sensor position, but the voxel grid can change when a
 scan moves relative to its boundaries. Point density and intensity can also vary
 with distance, so distance independence must be measured on held-out data.
-The existing comparison scripts still run L1, G1, and GT only.
+LV 30 cm also pools embeddings from the 26 neighboring voxels.
+
+## LP local PointNet
+
+LP shares LV's local point encoder and pooling. Its prediction head also
+receives each point's individual embedding, so mixed-label voxels can produce
+different scores for different returns. LP 10 cm pools within the point's own
+voxel. LP 30 cm adds a pooled summary of the 3×3×3 grid around it. Both consume
+centroid-relative coordinates and intensity, with grid indices used for grouping
+and neighbor lookup.
 
 ## G1 global PointNet-style model
 
 G1 consumes every finite point in a scan as `[x, y, z, range, intensity]`. A shared
 point MLP forms per-point embeddings, global max pooling forms a scan summary, and a
-small head predicts one smoke logit per original point. Its default configuration is:
-
-```bash
-smoke-train train \
-  --config trainer/configs/global_pointnet.toml \
-  --run-name global-pointnet-default
-```
-
-The canonical G1 configuration enables a compact, identity-initialized PointNet
+small head predicts one smoke logit per original point. The canonical G1 configuration enables a compact, identity-initialized PointNet
 input transform over XYZ. Its orthogonality penalty discourages non-rigid learned
 warps. Training also applies random yaw rotations, reflecting changes in vehicle
 heading; pitch and roll augmentation are deliberately disabled until their real
@@ -251,12 +223,6 @@ then feeds their global scan summaries into a causal GRU. Its segmentation head 
 the current point embedding, current scan summary, and GRU state to predict only the
 final scan's points. It never consumes future frames, crosses a chunk or split
 boundary, or carries state over a timestamp gap larger than `maximum_time_gap_s`.
-
-```bash
-smoke-train train \
-  --config trainer/configs/global_temporal.toml \
-  --run-name global-temporal-default
-```
 
 GT uses the same direct `[x, y, z, range, intensity]` point inputs as G1, with an
 identity-initialized per-scan PointNet input transform. Its default training
@@ -280,17 +246,17 @@ Evaluate a bundle again or create aligned per-point predictions:
 
 ```bash
 smoke-train evaluate \
-  --bundle runs/local-default/bundle.pt \
-  --manifest data/training/unified_v1/dataset_manifest.json \
-  --split experiments/splits/pilot_temporal_v1.json \
+  --bundle runs/corrected-model-comparison-v1/lp-10cm-20260920/bundle.pt \
+  --manifest runs/corrected-model-comparison-v1/setup/arc6_manifest.json \
+  --split runs/corrected-model-comparison-v1/setup/arc6_matched_split.json \
   --partition test \
-  --output runs/local-default/test-repeat.json
+  --output runs/corrected-model-comparison-v1/lp-10cm-20260920/arc6-repeat.json
 
 smoke-train predict \
-  --bundle runs/local-default/bundle.pt \
-  --manifest data/training/unified_v1/dataset_manifest.json \
-  --chunk 1 --frame 0 \
-  --output runs/local-default/example-prediction.npz
+  --bundle runs/corrected-model-comparison-v1/lp-10cm-20260920/bundle.pt \
+  --manifest runs/corrected-model-comparison-v1/setup/arc6_manifest.json \
+  --chunk 0 --frame 0 \
+  --output runs/corrected-model-comparison-v1/lp-10cm-20260920/example-prediction.npz
 ```
 
 For a quick pipeline check, `train` accepts `--max-train-frames`,
@@ -307,45 +273,10 @@ PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m pytest trainer/tests -q
 Disabling external pytest plugins keeps a sourced ROS installation from injecting
 its launch-testing plugins into this independent environment.
 
-## Nine-run voxel study
+## Archived nine-run voxel study
 
-Run the three voxel variants with seeds 20260920, 20260921, and 20260922 on
-Windows CUDA:
-
-```powershell
-.\trainer\scripts\train_voxel_study_windows.ps1 -RunPrefix voxel-study-v1
-```
-
-Copy the current `trainer/` code to Windows first. The workflow uses both
-`data/training/car_training_options_v1/` and `data/training/unified_v1/`,
-including their manifests and chunks. It verifies dataset checksums and prepares
-nine configurations under `runs/<RunPrefix>-setup/`. Add `-PrepareOnly` to
-generate configurations without training.
-
-The baseline uses the existing voxel PointNet and chunk-based shuffling.
-The interleaved variant assigns 50% of updates to smoke car recordings, 35% to
-clean car recordings, and 15% to clean ARC-5, dividing each category equally
-among its recordings. It samples frames with replacement and shuffles the
-complete update schedule. Each epoch has 1,400 updates. Its chunk cache retains
-the active training chunks in RAM.
-
-The context variant uses the same interleaved schedule and combines each
-central cell's embedding with max-pooled embeddings from its 26 neighboring
-cells. Predictions remain on the 10 cm grid. The complete neighborhood spans
-30 cm along each axis. Grid coordinates are used for neighbor lookup, while
-the neural encoder consumes centroid-relative XYZ and intensity. All variants
-use clean ARC-5 and hold augmentation fixed with yaw rotations only.
-
-Each run saves its bundle, car test report, and `stationary_diagnostic.json`.
-The diagnostic uses the stationary recordings in `unified_v1` and reports
-recall and false-positive rate by distance at the saved threshold and at a
-threshold derived from a 1% false-positive-rate target on car selection
-negatives. It reports the achieved car selection rate because tied scores can
-make it lower than the target. The stationary recordings serve as development
-diagnostics for this study. Their sparse 5–8 m smoke observations cover
-approximately 5.0–5.9 m. Repeated review of ARC-6 results makes subsequent ARC-6
-comparisons exploratory.
-
-Rerun the same command to resume checkpointed training and complete missing
-evaluations. Completed bundles and reports are reused. A final
-`comparison.json` under the setup directory collects all nine reports.
+The [archived study](../artifacts/voxel-study-v1/README.md) compared LV with
+chunk shuffling, interleaved LV, and interleaved LV with 30 cm context. Its
+stationary diagnostic was a waved-towel trial plus a clean control. No
+physical smoke was present. The corrected comparison above replaces this
+workflow for new runs.

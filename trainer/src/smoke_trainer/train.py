@@ -25,6 +25,7 @@ from .data import (
     create_split_plan,
     iter_frames,
     iter_interleaved_frames,
+    iter_interleaved_windows,
     iter_temporal_windows,
     load_split_plan,
 )
@@ -130,8 +131,8 @@ def train_model(
     sampling = training.get("frame_sampling", "chunk_shuffle")
     if sampling not in {"chunk_shuffle", "interleaved"}:
         raise ValueError("unknown frame_sampling")
-    if sampling == "interleaved" and (step_limit is None or config["model"]["name"] == "global_temporal_pointnet"):
-        raise ValueError("interleaved sampling requires a step limit and a single-scan model")
+    if sampling == "interleaved" and step_limit is None:
+        raise ValueError("interleaved sampling requires a step limit")
     if step_limit is not None and int(step_limit) <= 0:
         raise ValueError("max_optimizer_steps_per_epoch must be positive")
     seed = int(training["seed"])
@@ -400,6 +401,9 @@ def train_global_temporal_model(
     frame_augmentation = config.get("augmentation", {})
     validate_augmentation(frame_augmentation, config["model"]["name"])
     step_limit = training.get("max_optimizer_steps_per_epoch")
+    sampling = training.get("frame_sampling", "chunk_shuffle")
+    if sampling not in {"chunk_shuffle", "interleaved"} or (sampling == "interleaved" and step_limit is None):
+        raise ValueError("GT interleaved sampling requires a step limit")
     if step_limit is not None and int(step_limit) <= 0:
         raise ValueError("max_optimizer_steps_per_epoch must be positive")
     seed = int(training["seed"])
@@ -468,6 +472,8 @@ def train_global_temporal_model(
             raise ValueError("resume checkpoint model parameters do not match the configuration")
         if checkpoint.get("adapter_name") != adapter.name:
             raise ValueError("resume checkpoint adapter does not match the configuration")
+        if checkpoint["config"]["training"].get("frame_sampling", "chunk_shuffle") != sampling:
+            raise ValueError("resume checkpoint frame sampling differs from the configuration")
         if checkpoint["config"].get("augmentation", {}) != frame_augmentation:
             raise ValueError("resume checkpoint augmentation differs from the configuration")
         if checkpoint["config"]["training"].get("max_optimizer_steps_per_epoch") != step_limit:
@@ -519,6 +525,12 @@ def train_global_temporal_model(
             seed=seed + epoch,
             max_windows=max_train_frames,
         )
+        if sampling == "interleaved":
+            windows = iter_interleaved_windows(
+                dataset, split, seed=seed + epoch, steps=int(step_limit),
+                history_length=history_length, maximum_time_gap_s=maximum_time_gap_s,
+                max_windows=max_train_frames,
+            )
         augmentation_rng = np.random.default_rng(seed + epoch)
         frame_rng = np.random.default_rng(seed + epoch + 100_000)
         for window in windows:

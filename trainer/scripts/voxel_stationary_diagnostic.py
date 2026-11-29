@@ -54,9 +54,9 @@ def main():
                 false_positive_rate=float(fp/(fp+tn)) if fp+tn else None))
         reports.append(dict(operating_point=name, threshold=threshold, ranges=bands))
     result = dict(frames=frames, car_selection_achieved_fpr=achieved, operating_points=reports,
-        usage='Stationary development diagnostic; thresholds derived exclusively from car selection')
+        usage='Stationary towel and clean-control pipeline check. No physical smoke was present. Thresholds derived exclusively from car selection.')
     (args.run/'stationary_diagnostic.json').write_text(json.dumps(result, indent=2), encoding='utf-8')
 
 
 if __name__ == '__main__':
-    main()
+    raise SystemExit("The stationary towel diagnostic is archived. Use the corrected car and ARC-6 comparison.")

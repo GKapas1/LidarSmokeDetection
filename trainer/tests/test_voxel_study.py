@@ -62,3 +62,43 @@ def test_context_trains_and_bundles_with_interleaved_sampling():
         assert probabilities.shape == frame.label.shape
         assert valid.all()
         assert json.loads((run/'history.json').read_text())[0]['training_frames'] == 2
+
+
+def test_lp_scores_members_of_a_voxel_individually():
+    from smoke_trainer.models import ContextLocalPointNet, LocalPointNet
+
+    for model in (LocalPointNet(5, [4], [4]), ContextLocalPointNet(7, [4], [4])):
+        with torch.no_grad():
+            for parameter in model.parameters():
+                parameter.fill_(1)
+            features = torch.tensor([
+                [0, 0, 0, 1, 0, 0, 0],
+                [0, 0, 0, 2, 0, 0, 0],
+                [0, 0, 0, 3, 20, 0, 0],
+            ], dtype=torch.float32)
+            if isinstance(model, LocalPointNet):
+                features = features[:, :5]
+            scores = model(features)
+            assert scores[1] > scores[0]
+            features[2, 3] = 100
+            torch.testing.assert_close(model(features)[:2], scores[:2])
+
+
+def test_interleaved_gt_uses_same_targets_as_single_scan_models():
+    from smoke_trainer.data import iter_interleaved_windows, temporal_target_refs
+
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        dataset = UnifiedDataset(make_dataset(root / 'data'))
+        full = create_split_plan(dataset, root / 'split.json', purge_frames=1)
+        window_options = dict(history_length=5, maximum_time_gap_s=.25)
+        targets = temporal_target_refs(dataset, full, 'train', **window_options)
+        matched = {'roles': {'train': [
+            {'chunk_index': ref.chunk_index, 'ranges': [[ref.frame_index, ref.frame_index + 1]]}
+            for ref in targets
+        ]}}
+        options = dict(seed=3, steps=50)
+        windows = list(iter_interleaved_windows(dataset, full, **options, **window_options))
+        singles = iter_interleaved_frames(dataset, matched, **options)
+        assert [w.target.ref for w in windows] == [f.ref for f in singles]
+        assert all(len(w.frames) == 5 for w in windows)

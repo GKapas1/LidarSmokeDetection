@@ -6,6 +6,12 @@ needed to reproduce them.
 
 ## Stationary ROS 2 recordings
 
+The stationary session in `unified_v1` was a pipeline check using waved towels
+and a clean control. No physical smoke was present. The historical
+`smoke_pos01_*` name and positive labels refer to the towel trial. Use these
+labels to interpret pipeline diagnostics only. For mixed-domain results,
+consult the per-domain metrics before drawing conclusions about smoke.
+
 Stationary experiments use MCAP bag directories containing `metadata.yaml`. A
 recording group normally lives under `data/towel_test/raw_bags/<session>/` and
 contains one clean reference, one independent clean control, and one or more
@@ -70,7 +76,7 @@ commands and validation procedure.
 ## Unified trainer input
 
 `data/training/unified_v1/dataset_manifest.json` is the entry point for training.
-It lists nine independent chunks: the stationary clean-control and smoke
+It lists nine independent chunks: the stationary clean-control and towel
 recordings, followed by seven ARC-6 chunks. Every NPZ uses exactly this contract:
 
 - `xyz` (`float32 [P,3]`) in the original LiDAR sensor frame;
@@ -87,6 +93,6 @@ frames from one recording cannot leak between training and validation.
 
 The stationary clean-control condition has known clean ground truth. Its valid
 pseudo-label false positives are exported as class `0`, while existing invalid or
-unsupported points remain `255`. Smoke-recording and ARC-6 final labels are
+unsupported points remain `255`. Towel-recording and ARC-6 final labels are
 preserved. No normalization is baked into the files; preprocessing statistics must
 be fitted on the eventual training split.

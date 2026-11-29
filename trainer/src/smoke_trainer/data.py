@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 import random
-from typing import Iterator, Sequence
+from typing import Iterable, Iterator, Sequence
 
 import numpy as np
 
@@ -371,6 +371,40 @@ def iter_frames(
             emitted += 1
 
 
+def _window_indices(
+    indices: Sequence[int], timestamps: np.ndarray, history_length: int, maximum_time_gap_s: float
+) -> Iterator[tuple[int, ...]]:
+    consecutive = 0
+    previous = None
+    for index in sorted(indices):
+        contiguous = (
+            previous is not None and index == previous + 1
+            and 0 < timestamps[index] - timestamps[previous] <= maximum_time_gap_s
+        )
+        if contiguous:
+            consecutive += 1
+        else:
+            consecutive = 1
+        if consecutive >= history_length:
+            yield tuple(range(index + 1 - history_length, index + 1))
+        previous = index
+
+
+def temporal_target_refs(
+    dataset: UnifiedDataset, plan: dict, role: str, *,
+    history_length: int, maximum_time_gap_s: float,
+) -> list[FrameRef]:
+    grouped: dict[int, list[int]] = defaultdict(list)
+    for ref in frame_refs(plan, role):
+        grouped[ref.chunk_index].append(ref.frame_index)
+    targets = []
+    for chunk_index, indices in grouped.items():
+        with np.load(dataset.chunks[chunk_index].path, allow_pickle=False) as arrays:
+            windows = _window_indices(indices, arrays["frame_time_s"], history_length, maximum_time_gap_s)
+            targets.extend(FrameRef(chunk_index, window[-1]) for window in windows)
+    return targets
+
+
 def iter_temporal_windows(
     dataset: UnifiedDataset,
     plan: dict,
@@ -402,28 +436,9 @@ def iter_temporal_windows(
     for chunk_index in chunk_indices:
         chunk = dataset.chunks[chunk_index]
         arrays = dataset.load_chunk(chunk_index)
-        window_indices: list[tuple[int, ...]] = []
-        history: list[int] = []
-        previous_index: int | None = None
-        previous_time: float | None = None
-        for frame_index in sorted(grouped[chunk_index]):
-            timestamp = float(arrays["frame_time_s"][frame_index])
-            contiguous = (
-                previous_index is not None
-                and frame_index == previous_index + 1
-                and previous_time is not None
-                and timestamp > previous_time
-                and timestamp - previous_time <= maximum_time_gap_s
-            )
-            if not contiguous:
-                history.clear()
-            history.append(frame_index)
-            if len(history) > history_length:
-                history.pop(0)
-            if len(history) == history_length:
-                window_indices.append(tuple(history))
-            previous_index = frame_index
-            previous_time = timestamp
+        window_indices = list(_window_indices(
+            grouped[chunk_index], arrays["frame_time_s"], history_length, maximum_time_gap_s
+        ))
         if shuffle:
             rng.shuffle(window_indices)
         for indices in window_indices:
@@ -473,9 +488,16 @@ def iter_interleaved_frames(
     Smoke recordings receive half the updates, clean car recordings 35%, and
     clean GrandTour 15%. Sampling within each group uses replacement.
     """
+    refs = frame_refs(plan, "train")
+    yield from _load_sampled_frames(dataset, _interleaved_refs(dataset, refs, seed, steps, max_frames))
+
+
+def _interleaved_refs(
+    dataset: UnifiedDataset, refs: Sequence[FrameRef], seed: int, steps: int, limit: int | None,
+) -> Iterator[FrameRef]:
     groups: dict[str, list[FrameRef]] = defaultdict(list)
     weights: dict[str, float] = {}
-    for ref in frame_refs(plan, "train"):
+    for ref in refs:
         chunk = dataset.chunks[ref.chunk_index]
         key = "grandtour_clean" if chunk.source_domain == "grandtour_ros1" else chunk.recording_id
         groups[key].append(ref)
@@ -496,9 +518,30 @@ def iter_interleaved_frames(
     schedule = [key for key, quota in zip(keys, quotas) for _ in range(int(quota))]
     rng = random.Random(seed)
     rng.shuffle(schedule)
+    for key in schedule[:limit]:
+        yield rng.choice(groups[key])
+
+
+def _load_sampled_frames(dataset: UnifiedDataset, refs: Iterable[FrameRef]) -> Iterator[Frame]:
     cache: dict[int, dict[str, np.ndarray]] = {}
-    for key in schedule[:max_frames]:
-        ref = rng.choice(groups[key])
+    for ref in refs:
         if ref.chunk_index not in cache:
             cache[ref.chunk_index] = dataset.load_chunk(ref.chunk_index)
         yield dataset.frame(dataset.chunks[ref.chunk_index], cache[ref.chunk_index], ref.frame_index)
+
+
+def iter_interleaved_windows(
+    dataset: UnifiedDataset, plan: dict, *, seed: int, steps: int, history_length: int,
+    maximum_time_gap_s: float, max_windows: int | None = None,
+) -> Iterator[TemporalWindow]:
+    targets = temporal_target_refs(
+        dataset, plan, "train", history_length=history_length, maximum_time_gap_s=maximum_time_gap_s,
+    )
+    refs = (
+        FrameRef(target.chunk_index, index)
+        for target in _interleaved_refs(dataset, targets, seed, steps, max_windows)
+        for index in range(target.frame_index + 1 - history_length, target.frame_index + 1)
+    )
+    frames = _load_sampled_frames(dataset, refs)
+    for window in zip(*([frames] * history_length), strict=True):
+        yield TemporalWindow(window)
