@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-11-29T11:20:18.793966+00:00",
+  "phase": "completed",
+  "workers": 3,
+  "jobs": {
+    "l1-20260920": {
+      "phase": "completed",
+      "finished_utc": "2026-11-29T11:31:50.765061+00:00"
+    },
+    "g1-20260920": {
+      "phase": "completed",
+      "finished_utc": "2026-11-29T11:25:41.469896+00:00"
+    },
+    "gt-20260920": {
+      "phase": "completed",
+      "finished_utc": "2026-11-29T11:41:10.222848+00:00",
+      "resumed": true
+    },
+    "lv-10cm-20260920": {
+      "phase": "completed",
+      "finished_utc": "2026-11-29T11:34:43.668175+00:00"
+    },
+    "lv-30cm-20260920": {
+      "phase": "completed",
+      "finished_utc": "2026-11-29T12:00:32.655075+00:00",
+      "resumed": true
+    },
+    "lp-10cm-20260920": {
+      "phase": "completed",
+      "finished_utc": "2026-11-29T11:40:01.645101+00:00"
+    },
+    "lp-30cm-20260920": {
+      "phase": "completed",
+      "finished_utc": "2026-11-29T12:17:13.726589+00:00",
+      "resumed": true
+    }
+  },
+  "finished_utc": "2026-11-29T12:17:13.742659+00:00"
+}

@@ -92,6 +92,24 @@ AP, precision, recall, F1 and false-positive rate and updates after each run.
 Rerun the command with the same prefix and seeds to resume checkpointed training
 and complete missing evaluations. Use `-RunPrefix` for a separate experiment.
 
+For three concurrent workers on one CUDA device, launch the comparison from
+PowerShell with a new prefix:
+
+```powershell
+.\.venv\Scripts\python.exe .\trainer\scripts\run_parallel_comparison.py --prefix my-comparison --workers 3
+```
+
+In a separate PowerShell window, watch progress with:
+
+```powershell
+.\trainer\scripts\watch_parallel_comparison.ps1 -RunPrefix my-comparison
+```
+
+The runner writes status, logs, provenance, checkpoints, and test reports under
+`runs/<prefix>/`. It starts a new experiment and will not overwrite an existing
+prefix. GPU memory and elapsed time vary with concurrent workloads. The archived
+single-seed results are in `artifacts/corrected-parallel-20261129/`.
+
 The old mixed stationary/GrandTour configs and nine-run voxel study are
 historical. Their towel results measure a pipeline check and are excluded from
 the current model comparison.

@@ -116,6 +116,18 @@ def _regularization_loss(model: torch.nn.Module, reference: torch.Tensor) -> tor
     return value
 
 
+def _progress(run_dir: Path, phase: str, epoch: int = 0, step: int = 0, limit: int | None = None) -> None:
+    path = run_dir / "progress.json"
+    temporary = path.with_suffix(".json.tmp")
+    try:
+        temporary.write_text(json.dumps({"phase": phase, "epoch": epoch, "step": step,
+            "step_limit": limit, "updated_utc": datetime.now(timezone.utc).isoformat()}) + "\n", encoding="utf-8")
+        os.replace(temporary, path)
+    except OSError:
+        # Monitoring must never interrupt a training run if Windows has the file open.
+        pass
+
+
 def train_model(
     config: dict,
     *,
@@ -236,6 +248,7 @@ def train_model(
     stop_for_budget = False
 
     for epoch in range(start_epoch, epochs + 1):
+        _progress(run_dir, "training", epoch, 0, step_limit)
         model.train()
         epoch_loss = 0.0
         epoch_alignment_loss = 0.0
@@ -285,6 +298,8 @@ def train_model(
             epoch_alignment_loss += float(alignment_loss.detach().cpu()) * count
             supervised_points += count
             processed_frames += 1
+            if processed_frames % 25 == 0:
+                _progress(run_dir, "training", epoch, processed_frames, step_limit)
             domain_frames[frame.source_domain] = domain_frames.get(frame.source_domain, 0) + 1
             for key, count in counts.items():
                 augmentation_counts[key] += count
@@ -296,6 +311,7 @@ def train_model(
         if supervised_points == 0:
             raise RuntimeError("training epoch contained no supervised points")
 
+        _progress(run_dir, "selection", epoch, processed_frames, step_limit)
         selection = collect_predictions(
             model,
             iter_frames(dataset, split, "selection", max_frames=max_eval_frames),
@@ -331,6 +347,7 @@ def train_model(
         if stop_for_budget or epoch - best_epoch >= patience:
             break
 
+    _progress(run_dir, "calibration_and_export", history[-1]["epoch"] if history else 0)
     best = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(best["model_state"])
     calibration_predictions = collect_predictions(
@@ -509,6 +526,7 @@ def train_global_temporal_model(
     stop_for_budget = False
 
     for epoch in range(start_epoch, epochs + 1):
+        _progress(run_dir, "training", epoch, 0, step_limit)
         model.train()
         epoch_loss = 0.0
         epoch_alignment_loss = 0.0
@@ -568,6 +586,8 @@ def train_global_temporal_model(
             epoch_alignment_loss += float(alignment_loss.detach().cpu()) * count
             supervised_points += count
             processed_windows += 1
+            if processed_windows % 25 == 0:
+                _progress(run_dir, "training", epoch, processed_windows, step_limit)
             if time.monotonic() >= deadline:
                 stop_for_budget = True
                 break
@@ -576,6 +596,7 @@ def train_global_temporal_model(
         if supervised_points == 0:
             raise RuntimeError("training epoch contained no supervised points")
 
+        _progress(run_dir, "selection", epoch, processed_windows, step_limit)
         selection = collect_temporal_predictions(
             model,
             iter_temporal_windows(
@@ -618,6 +639,7 @@ def train_global_temporal_model(
         if stop_for_budget or epoch - best_epoch >= patience:
             break
 
+    _progress(run_dir, "calibration_and_export", history[-1]["epoch"] if history else 0)
     best = torch.load(run_dir / "best.pt", map_location=device, weights_only=False)
     model.load_state_dict(best["model_state"])
     calibration_predictions = collect_temporal_predictions(

@@ -1,0 +1,155 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.14003571597462522,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1269,
+    "training_points": 17599331,
+    "selection_mean_domain_ap": 0.2953445200261371,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1059,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.09263355901595788,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1254,
+    "training_points": 17538408,
+    "selection_mean_domain_ap": 0.6324127144526913,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1044,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 3,
+    "training_loss": 0.07285582865613438,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1259,
+    "training_points": 17611599,
+    "selection_mean_domain_ap": 0.6851035570263874,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "grandtour_ros1": 210,
+      "car_ros2": 1049
+    }
+  },
+  {
+    "epoch": 4,
+    "training_loss": 0.074001459135749,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1252,
+    "training_points": 17497842,
+    "selection_mean_domain_ap": 0.7149123195116571,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1042,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 5,
+    "training_loss": 0.07404615653835128,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1254,
+    "training_points": 17497667,
+    "selection_mean_domain_ap": 0.6986041412049396,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1044,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 6,
+    "training_loss": 0.06612815996879151,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1260,
+    "training_points": 17502727,
+    "selection_mean_domain_ap": 0.6974279077336731,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1050,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 7,
+    "training_loss": 0.06530843889876112,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1240,
+    "training_points": 17311716,
+    "selection_mean_domain_ap": 0.6742967436610331,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1030,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 8,
+    "training_loss": 0.06490106792040931,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1254,
+    "training_points": 17518474,
+    "selection_mean_domain_ap": 0.7000894499974992,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1044,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 9,
+    "training_loss": 0.06691198592812021,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1238,
+    "training_points": 17361899,
+    "selection_mean_domain_ap": 0.6781757086179726,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1028,
+      "grandtour_ros1": 210
+    }
+  }
+]

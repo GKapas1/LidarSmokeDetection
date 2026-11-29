@@ -1,0 +1,172 @@
+{
+  "version": 1,
+  "protocol": "same_targets_as_gt",
+  "chunks": [
+    {
+      "index": 0,
+      "sha256": "0def432e70afef1a590103217df40f1294333f63d081326b6123ed99e43c76ad"
+    },
+    {
+      "index": 1,
+      "sha256": "af8f59f5356868be2ff48d2f3bb1af7a39b9473a3e19a5e421e3f07064a16a6f"
+    },
+    {
+      "index": 2,
+      "sha256": "947a149db259b457d787f7dac68fbeb07bf17cc8e8aaee1c6728288ae73ab23a"
+    },
+    {
+      "index": 3,
+      "sha256": "da5fa092f5c2710f7f8c1d2400182cf9e5df985de10f8485341a29ce4ffb7a5e"
+    },
+    {
+      "index": 4,
+      "sha256": "812d664fb15d8168dd621a634c70bbcc8b1f8cba463710000e2f2bd55fb40c46"
+    },
+    {
+      "index": 5,
+      "sha256": "2284f0bda7e3f3608fe34cde8f0d9f013783fb46befdf1d7337cd7f8e8f82fae"
+    },
+    {
+      "index": 6,
+      "sha256": "3daf49af0ca24f52b9686dc5bdc71b06682b8c99ac4736478d1786984c9444a5"
+    }
+  ],
+  "source_split_sha256": "9853474a2d7ebf99ef67b8a79397aecd177b184c2aff823580d0335633528731",
+  "roles": {
+    "train": [],
+    "selection": [],
+    "calibration": [],
+    "test": [
+      {
+        "chunk_index": 0,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 1,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 2,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 3,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 4,
+        "ranges": [
+          [
+            4,
+            599
+          ]
+        ]
+      },
+      {
+        "chunk_index": 5,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 6,
+        "ranges": [
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "chunk_index": 0,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 1,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 2,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 3,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 4,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 5,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 6,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    }
+  ],
+  "manifest_sha256": "85e9d8aea8898a7ca0b21f615e6c8836b136d40f32c69813b5c8899cdf67acfc",
+  "split_sha256": "316e8f938d64b03f7f27ea759e19c54433c1e11f7cef38ccaf1e6a9c4a1d47b2"
+}

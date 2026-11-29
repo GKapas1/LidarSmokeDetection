@@ -1,0 +1,95 @@
+[2026-11-29T11:20:26.895655+00:00] training: ['C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\.venv\\Scripts\\python.exe', '-u', '-m', 'smoke_trainer.cli', 'train', '--config', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\g1-20260920.toml', '--run-name', 'g1-20260920']
+{
+  "run_directory": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\g1-20260920",
+  "bundle": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\g1-20260920\\bundle.pt"
+}
+[2026-11-29T11:24:36.299851+00:00] evaluating car: ['C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\.venv\\Scripts\\python.exe', '-u', '-m', 'smoke_trainer.cli', 'evaluate', '--bundle', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\g1-20260920\\bundle.pt', '--manifest', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json', '--split', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_matched_split.json', '--partition', 'test', '--output', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\g1-20260920\\car_test_metrics.json', '--device', 'cuda']
+{
+  "frames": 760,
+  "calibration": {
+    "slope": 1.1277214978826817,
+    "bias": -1.5728192188601091
+  },
+  "metrics": {
+    "overall": {
+      "points": 9787825,
+      "positives": 67017,
+      "prevalence": 0.006846975707064644,
+      "average_precision": 0.9431154981590895,
+      "roc_auc": 0.9995471772145006,
+      "brier_score": 0.0019265204933245953,
+      "threshold": 0.6259928941726685,
+      "true_positive": 65186,
+      "false_positive": 19521,
+      "true_negative": 9701287,
+      "false_negative": 1831,
+      "precision": 0.7695467907020671,
+      "recall": 0.9726785740931405,
+      "f1": 0.8592707811552556,
+      "false_positive_rate": 0.0020081663993363513
+    },
+    "car_ros2": {
+      "points": 9787825,
+      "positives": 67017,
+      "prevalence": 0.006846975707064644,
+      "average_precision": 0.9431154981590895,
+      "roc_auc": 0.9995471772145006,
+      "brier_score": 0.0019265204933245953,
+      "threshold": 0.6259928941726685,
+      "true_positive": 65186,
+      "false_positive": 19521,
+      "true_negative": 9701287,
+      "false_negative": 1831,
+      "precision": 0.7695467907020671,
+      "recall": 0.9726785740931405,
+      "f1": 0.8592707811552556,
+      "false_positive_rate": 0.0020081663993363513
+    }
+  },
+  "partition": "test"
+}
+[2026-11-29T11:24:48.947119+00:00] evaluating arc6: ['C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\.venv\\Scripts\\python.exe', '-u', '-m', 'smoke_trainer.cli', 'evaluate', '--bundle', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\g1-20260920\\bundle.pt', '--manifest', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json', '--split', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_matched_split.json', '--partition', 'test', '--output', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\g1-20260920\\arc6_test_metrics.json', '--device', 'cuda']
+{
+  "frames": 3581,
+  "calibration": {
+    "slope": 1.1277214978826817,
+    "bias": -1.5728192188601091
+  },
+  "metrics": {
+    "overall": {
+      "points": 46916532,
+      "positives": 218274,
+      "prevalence": 0.004652389908103182,
+      "average_precision": 0.02064594283165125,
+      "roc_auc": 0.6573204697711863,
+      "brier_score": 0.0372914266857248,
+      "threshold": 0.6259928941726685,
+      "true_positive": 44012,
+      "false_positive": 1817632,
+      "true_negative": 44880626,
+      "false_negative": 174262,
+      "precision": 0.02364146958279886,
+      "recall": 0.20163647525587106,
+      "f1": 0.042320899189294964,
+      "false_positive_rate": 0.038922908002264237
+    },
+    "grandtour_ros1": {
+      "points": 46916532,
+      "positives": 218274,
+      "prevalence": 0.004652389908103182,
+      "average_precision": 0.02064594283165125,
+      "roc_auc": 0.6573204697711863,
+      "brier_score": 0.0372914266857248,
+      "threshold": 0.6259928941726685,
+      "true_positive": 44012,
+      "false_positive": 1817632,
+      "true_negative": 44880626,
+      "false_negative": 174262,
+      "precision": 0.02364146958279886,
+      "recall": 0.20163647525587106,
+      "f1": 0.042320899189294964,
+      "false_positive_rate": 0.038922908002264237
+    }
+  },
+  "partition": "test"
+}

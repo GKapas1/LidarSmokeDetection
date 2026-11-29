@@ -1,0 +1,410 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.09440302606022154,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1269,
+    "training_points": 17599331,
+    "selection_mean_domain_ap": 0.910140146605752,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1059,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.04084288944360759,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1254,
+    "training_points": 17538408,
+    "selection_mean_domain_ap": 0.9436193288841543,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1044,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 3,
+    "training_loss": 0.028932972599670183,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1259,
+    "training_points": 17611599,
+    "selection_mean_domain_ap": 0.9521993931809322,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "grandtour_ros1": 210,
+      "car_ros2": 1049
+    }
+  },
+  {
+    "epoch": 4,
+    "training_loss": 0.02745551075286359,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1252,
+    "training_points": 17497842,
+    "selection_mean_domain_ap": 0.9499771571192397,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1042,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 5,
+    "training_loss": 0.026603304134602553,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1254,
+    "training_points": 17497667,
+    "selection_mean_domain_ap": 0.9562902730691204,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1044,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 6,
+    "training_loss": 0.024332153264122462,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1260,
+    "training_points": 17502727,
+    "selection_mean_domain_ap": 0.957849096709808,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1050,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 7,
+    "training_loss": 0.02329154509296439,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1240,
+    "training_points": 17311716,
+    "selection_mean_domain_ap": 0.9571205856625578,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1030,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 8,
+    "training_loss": 0.024099657524950097,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1254,
+    "training_points": 17518474,
+    "selection_mean_domain_ap": 0.9600360107540905,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1044,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 9,
+    "training_loss": 0.021852588744995845,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1238,
+    "training_points": 17361899,
+    "selection_mean_domain_ap": 0.9532235141424775,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1028,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 10,
+    "training_loss": 0.021280624113499586,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1257,
+    "training_points": 17449975,
+    "selection_mean_domain_ap": 0.9618051152343657,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1047,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 11,
+    "training_loss": 0.02074985509895075,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1248,
+    "training_points": 17476352,
+    "selection_mean_domain_ap": 0.9596821666710179,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1038,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 12,
+    "training_loss": 0.02013405482259889,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1245,
+    "training_points": 17408189,
+    "selection_mean_domain_ap": 0.9607182408470422,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1035,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 13,
+    "training_loss": 0.021024350361910776,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1279,
+    "training_points": 17809294,
+    "selection_mean_domain_ap": 0.9624197787250016,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1069,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 14,
+    "training_loss": 0.019617915674612074,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1253,
+    "training_points": 17502446,
+    "selection_mean_domain_ap": 0.9500703203205255,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "grandtour_ros1": 210,
+      "car_ros2": 1043
+    }
+  },
+  {
+    "epoch": 15,
+    "training_loss": 0.02026654488140323,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1257,
+    "training_points": 17413372,
+    "selection_mean_domain_ap": 0.9578760652622457,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1047,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 16,
+    "training_loss": 0.020481725979916116,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1258,
+    "training_points": 17417825,
+    "selection_mean_domain_ap": 0.9643230961920839,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1048,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 17,
+    "training_loss": 0.019460907068178396,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1226,
+    "training_points": 17201518,
+    "selection_mean_domain_ap": 0.9637647402919456,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1016,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 18,
+    "training_loss": 0.019718786201971466,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1250,
+    "training_points": 17412070,
+    "selection_mean_domain_ap": 0.9632547511066631,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1040,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 19,
+    "training_loss": 0.01872610143597408,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1249,
+    "training_points": 17524395,
+    "selection_mean_domain_ap": 0.9650994794177047,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1039,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 20,
+    "training_loss": 0.01894783636603158,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1256,
+    "training_points": 17522220,
+    "selection_mean_domain_ap": 0.962934475727559,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1046,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 21,
+    "training_loss": 0.018381720781090127,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1262,
+    "training_points": 17684084,
+    "selection_mean_domain_ap": 0.9641125313346123,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1052,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 22,
+    "training_loss": 0.01822585431927658,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1257,
+    "training_points": 17501379,
+    "selection_mean_domain_ap": 0.9649660143270679,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1047,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 23,
+    "training_loss": 0.01738797820717126,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1254,
+    "training_points": 17487531,
+    "selection_mean_domain_ap": 0.9584320484751547,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1044,
+      "grandtour_ros1": 210
+    }
+  },
+  {
+    "epoch": 24,
+    "training_loss": 0.01903148753330159,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1261,
+    "training_points": 17556678,
+    "selection_mean_domain_ap": 0.9625669147880024,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1051,
+      "grandtour_ros1": 210
+    }
+  }
+]

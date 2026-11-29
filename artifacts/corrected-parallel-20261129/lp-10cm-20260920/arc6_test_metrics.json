@@ -1,0 +1,44 @@
+{
+  "frames": 3581,
+  "calibration": {
+    "slope": 1.0218392127397746,
+    "bias": -2.9569213341627996
+  },
+  "metrics": {
+    "overall": {
+      "points": 46916532,
+      "positives": 218274,
+      "prevalence": 0.004652389908103182,
+      "average_precision": 0.10886265780788862,
+      "roc_auc": 0.933710891806056,
+      "brier_score": 0.021556105719308293,
+      "threshold": 0.44026339054107666,
+      "true_positive": 104368,
+      "false_positive": 1470606,
+      "true_negative": 45227652,
+      "false_negative": 113906,
+      "precision": 0.0662664907484187,
+      "recall": 0.4781513144029981,
+      "f1": 0.11640107782080335,
+      "false_positive_rate": 0.03149166720523065
+    },
+    "grandtour_ros1": {
+      "points": 46916532,
+      "positives": 218274,
+      "prevalence": 0.004652389908103182,
+      "average_precision": 0.10886265780788862,
+      "roc_auc": 0.933710891806056,
+      "brier_score": 0.021556105719308293,
+      "threshold": 0.44026339054107666,
+      "true_positive": 104368,
+      "false_positive": 1470606,
+      "true_negative": 45227652,
+      "false_negative": 113906,
+      "precision": 0.0662664907484187,
+      "recall": 0.4781513144029981,
+      "f1": 0.11640107782080335,
+      "false_positive_rate": 0.03149166720523065
+    }
+  },
+  "partition": "test"
+}

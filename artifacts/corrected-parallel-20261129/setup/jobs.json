@@ -1,0 +1,79 @@
+[
+  {
+    "code": "l1",
+    "variant": "l1",
+    "seed": 20260920,
+    "name": "l1-20260920",
+    "config": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\l1-20260920.toml",
+    "car_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json",
+    "car_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_matched_split.json",
+    "arc6_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json",
+    "arc6_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_matched_split.json"
+  },
+  {
+    "code": "g1",
+    "variant": "g1",
+    "seed": 20260920,
+    "name": "g1-20260920",
+    "config": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\g1-20260920.toml",
+    "car_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json",
+    "car_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_matched_split.json",
+    "arc6_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json",
+    "arc6_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_matched_split.json"
+  },
+  {
+    "code": "gt",
+    "variant": "gt",
+    "seed": 20260920,
+    "name": "gt-20260920",
+    "config": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\gt-20260920.toml",
+    "car_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json",
+    "car_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_gt_split.json",
+    "arc6_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json",
+    "arc6_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_gt_split.json"
+  },
+  {
+    "code": "lv",
+    "variant": "lv-10cm",
+    "seed": 20260920,
+    "name": "lv-10cm-20260920",
+    "config": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\lv-10cm-20260920.toml",
+    "car_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json",
+    "car_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_matched_split.json",
+    "arc6_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json",
+    "arc6_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_matched_split.json"
+  },
+  {
+    "code": "lv",
+    "variant": "lv-30cm",
+    "seed": 20260920,
+    "name": "lv-30cm-20260920",
+    "config": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\lv-30cm-20260920.toml",
+    "car_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json",
+    "car_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_matched_split.json",
+    "arc6_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json",
+    "arc6_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_matched_split.json"
+  },
+  {
+    "code": "lp",
+    "variant": "lp-10cm",
+    "seed": 20260920,
+    "name": "lp-10cm-20260920",
+    "config": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\lp-10cm-20260920.toml",
+    "car_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json",
+    "car_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_matched_split.json",
+    "arc6_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json",
+    "arc6_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_matched_split.json"
+  },
+  {
+    "code": "lp",
+    "variant": "lp-30cm",
+    "seed": 20260920,
+    "name": "lp-30cm-20260920",
+    "config": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\lp-30cm-20260920.toml",
+    "car_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_training_options_v1\\dataset_manifest.json",
+    "car_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\car_matched_split.json",
+    "arc6_manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_manifest.json",
+    "arc6_split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\arc6_matched_split.json"
+  }
+]

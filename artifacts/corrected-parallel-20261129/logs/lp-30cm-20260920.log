@@ -1,0 +1,26 @@
+[2026-11-29T11:31:50.769068+00:00] training: ['C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\.venv\\Scripts\\python.exe', '-u', '-m', 'smoke_trainer.cli', 'train', '--config', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\lp-30cm-20260920.toml', '--run-name', 'lp-30cm-20260920']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\cli.py", line 216, in <module>
+    main()
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\cli.py", line 212, in main
+    handlers[args.command](args)
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\cli.py", line 111, in _train
+    run_dir = train_model(
+              ^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\train.py", line 298, in train_model
+    epoch_alignment_loss += float(alignment_loss.detach().cpu()) * count
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\train.py", line 124, in _progress
+    "step_limit": limit, "updated_utc": datetime.now(timezone.utc).isoformat()}) + "\n", encoding="utf-8")
+^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [WinError 5] Access is denied: 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\lp-30cm-20260920\\progress.json.tmp' -> 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\lp-30cm-20260920\\progress.json'
+Traceback (most recent call last):
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\scripts\run_parallel_comparison.py", line 68, in run
+    stage('training', [*cli, 'train', '--config', job['config'], '--run-name', name])
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\scripts\run_parallel_comparison.py", line 66, in stage
+    subprocess.run(command, cwd=REPO, stdout=log, stderr=subprocess.STDOUT, check=True)
+  File "C:\Users\Guest Account\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\.venv\\Scripts\\python.exe', '-u', '-m', 'smoke_trainer.cli', 'train', '--config', 'C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\corrected-parallel-20261129\\setup\\lp-30cm-20260920.toml', '--run-name', 'lp-30cm-20260920']' returned non-zero exit status 1.
