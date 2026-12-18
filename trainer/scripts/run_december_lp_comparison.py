@@ -8,6 +8,8 @@ import json
 import math
 from pathlib import Path
 import re
+import subprocess
+import sys
 
 from filelock import FileLock
 import numpy as np
@@ -231,6 +233,8 @@ def main() -> None:
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--recall", type=float, default=0.90)
     parser.add_argument("--prepare-only", action="store_true", help="verify data and settings without training")
+    parser.add_argument("--parallel", action="store_true", help="train both releases concurrently")
+    parser.add_argument("--worker", choices=("v5", "v6"), help=argparse.SUPPRESS)
     args = parser.parse_args()
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", args.run_name):
         parser.error("--run-name must use only letters, digits, hyphens and underscores")
@@ -243,9 +247,23 @@ def main() -> None:
     print("Verified both car releases, matching frame assignments and external test splits.", flush=True)
     if args.prepare_only:
         return
+    if args.worker:
+        train_or_resume(configs[args.worker], root, args.worker)
+        return
     root.mkdir(parents=True, exist_ok=True)
     with FileLock(root / ".run.lock", timeout=0):
-        bundles = {version: train_or_resume(config, root, version) for version, config in configs.items()}
+        if args.parallel:
+            workers = {version: subprocess.Popen([
+                sys.executable, str(Path(__file__).resolve()), "--worker", version,
+                "--data-root", str(args.data_root.resolve()), "--run-name", args.run_name,
+                "--device", args.device,
+            ]) for version in configs}
+            statuses = {version: worker.wait() for version, worker in workers.items()}
+            if any(statuses.values()):
+                raise RuntimeError(f"Training worker failed: {statuses}")
+            bundles = {version: root / version / "bundle.pt" for version in configs}
+        else:
+            bundles = {version: train_or_resume(config, root, version) for version, config in configs.items()}
         comparison(root, releases, external, bundles, args.device, args.recall)
     print(f"Comparison written to {root / 'comparison.csv'}", flush=True)
 
