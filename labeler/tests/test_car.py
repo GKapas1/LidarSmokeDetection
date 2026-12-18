@@ -96,6 +96,28 @@ class CarPreparationTests(unittest.TestCase):
             self.assertIn(b"element vertex 1", header)
             np.testing.assert_array_equal(np.frombuffer(data, dtype="<f4"), [1, 2, 3, 42.5])
 
+    def test_reference_view_does_not_need_a_separate_recording_entry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            view_id = "slanted_clean_stop1"
+            np.savez(root / "cloud.npz", xyz=[[1, 0, 0]], intensity=[20], support_scans=[3])
+            manifest = {
+                "layouts": {"slanted": "alignment.json"},
+                "recordings": [{"id": "slanted_clean", "layout": "slanted", "role": "clean_control"}],
+                "reference_views": [{"id": view_id, "layout": "slanted", "parent_recording_id": "slanted_clean"}],
+            }
+            review = {"layout_matches_smoke_confirmed": True, "references": []}
+            (root / "manifest.json").write_text(json.dumps(manifest))
+            (root / "alignment.json").write_text(json.dumps(review))
+            with self.assertRaisesRegex(ValueError, "do not match"):
+                build_car_reference(root, "slanted", root / "output")
+            review["references"] = [{
+                "id": view_id, "cloud": "cloud.npz", "cloud_sha256": _sha256(root / "cloud.npz"),
+                "alignment_reviewed": True, "T_layout_lidar": np.eye(4).tolist(),
+            }]
+            (root / "alignment.json").write_text(json.dumps(review))
+            self.assertEqual(build_car_reference(root, "slanted", root / "output")["points"], 1)
+
     def test_registration_helpers_recover_rigid_pose(self):
         rng = np.random.default_rng(7)
         source = rng.normal(size=(1000, 3))

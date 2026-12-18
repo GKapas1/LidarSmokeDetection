@@ -54,6 +54,7 @@ class Frame:
     xyz: np.ndarray
     intensity: np.ndarray
     label: np.ndarray
+    point_offset_s: np.ndarray | None = None
 
 
 @dataclass(frozen=True)
@@ -148,6 +149,7 @@ class UnifiedDataset:
             xyz=arrays["xyz"][start:end],
             intensity=arrays["intensity"][start:end],
             label=arrays["label"][start:end],
+            point_offset_s=(arrays["point_offset_s"][start:end] if "point_offset_s" in arrays else None),
         )
 
 

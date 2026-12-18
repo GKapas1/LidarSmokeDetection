@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
-from typing import Iterable
+from typing import Callable, Iterable
 
 import numpy as np
 from scipy.optimize import minimize
@@ -131,6 +131,7 @@ def collect_predictions(
     adapter: FrameAdapter,
     data_config: dict,
     device: torch.device,
+    observe: Callable[[Frame, np.ndarray, np.ndarray], None] | None = None,
 ) -> PredictionCollection:
     logits: list[np.ndarray] = []
     labels: list[np.ndarray] = []
@@ -142,6 +143,8 @@ def collect_predictions(
         frame_output, frame_labels, valid = adapter_frame_logits(
             model, frame, normalizer, adapter, data_config, device
         )
+        if observe is not None:
+            observe(frame, frame_output, valid)
         mask = valid & (frame_labels != 255)
         if np.any(mask):
             code = domain_codes.setdefault(frame.source_domain, len(domain_codes))
@@ -231,20 +234,18 @@ def evaluation_report(
     threshold: float,
 ) -> dict:
     probabilities = calibration.apply(predictions.logits)
-    groups = {"overall": np.ones(len(probabilities), dtype=bool)}
-    groups.update(
-        (name, predictions.domains == code)
-        for code, name in enumerate(predictions.domain_names)
-    )
+    overall = metric_summary(predictions.labels, probabilities, threshold=threshold)
+    metrics = {"overall": overall}
+    for code, name in enumerate(predictions.domain_names):
+        if len(predictions.domain_names) == 1:
+            metrics[name] = overall.copy()
+        else:
+            mask = predictions.domains == code
+            metrics[name] = metric_summary(predictions.labels[mask], probabilities[mask], threshold=threshold)
     return {
         "frames": predictions.frames,
         "calibration": calibration.to_dict(),
-        "metrics": {
-            name: metric_summary(
-                predictions.labels[mask], probabilities[mask], threshold=threshold
-            )
-            for name, mask in groups.items()
-        },
+        "metrics": metrics,
     }
 
 

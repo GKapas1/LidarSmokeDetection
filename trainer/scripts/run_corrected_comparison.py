@@ -168,6 +168,26 @@ def compare(root: Path, jobs: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def run_job(repo: Path, root: Path, job: dict, device: str, evaluate_args: tuple[str, ...] = ()) -> None:
+    cli = [sys.executable, "-m", "smoke_trainer.cli"]
+    print(f"Running {job['name']}", flush=True)
+    run = root / job["name"]
+    bundle = run / "bundle.pt"
+    if not bundle.is_file():
+        if run.exists() and not (run / "last.pt").is_file():
+            raise RuntimeError(f"No checkpoint in {run}. Move the incomplete folder aside before retrying.")
+        target = ["--resume-run", str(run)] if run.exists() else ["--run-name", job["name"]]
+        subprocess.run([*cli, "train", "--config", job["config"], "--device", device, *target], cwd=repo, check=True)
+    for test in ("car", "arc6"):
+        output = run / f"{test}_test_metrics.json"
+        if not output.exists():
+            temporary = output.with_suffix(".partial.json")
+            subprocess.run([*cli, "evaluate", "--bundle", str(bundle), "--manifest", job[f"{test}_manifest"],
+                            "--split", job[f"{test}_split"], "--partition", "test",
+                            "--output", str(temporary), "--device", device, *evaluate_args], cwd=repo, check=True)
+            temporary.replace(output)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prefix", default="corrected-model-comparison-v1")
@@ -191,22 +211,8 @@ def main() -> None:
     print(f"Prepared {len(jobs)} runs in {setup}", flush=True)
     if args.prepare_only:
         return
-    cli = [sys.executable, "-m", "smoke_trainer.cli"]
     for job in jobs:
-        print(f"Running {job['name']}", flush=True)
-        run = root / job["name"]
-        bundle = run / "bundle.pt"
-        if not bundle.is_file():
-            if run.exists() and not (run / "last.pt").is_file():
-                raise RuntimeError(f"No checkpoint in {run}. Move the incomplete folder aside before retrying.")
-            target = ["--resume-run", str(run)] if run.exists() else ["--run-name", job["name"]]
-            subprocess.run([*cli, "train", "--config", job["config"], *target], cwd=repo, check=True)
-        for test in ("car", "arc6"):
-            output = run / f"{test}_test_metrics.json"
-            if not output.exists():
-                subprocess.run([*cli, "evaluate", "--bundle", str(bundle), "--manifest", job[f"{test}_manifest"],
-                                "--split", job[f"{test}_split"], "--partition", "test",
-                                "--output", str(output), "--device", args.device], cwd=repo, check=True)
+        run_job(repo, root, job, args.device)
         compare(root, jobs)
 
 

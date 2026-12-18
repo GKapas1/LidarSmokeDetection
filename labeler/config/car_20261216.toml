@@ -1,0 +1,16 @@
+reference_buffer_s = 0.5
+
+[layouts.slanted]
+clean = "slanted_clean"
+smoke = ["slanted_smoke", "slanted_smokeabove"]
+reference_intervals_s = [[0.5, 11.1], [19.4, 28.6], [40.7, 48.6], [58.8, 66.4]]
+
+[layouts.chaos]
+clean = "chaos_clean"
+smoke = ["chaos_smoke"]
+reference_intervals_s = [[0.5, 9.4], [24.4, 31.1], [51.4, 61.4], [69.3, 72.4]]
+
+[layouts.outside]
+clean = "outside_clean"
+smoke = ["outside_smoke"]
+reference_intervals_s = [[17.7, 21.8], [45.4, 49.3], [60.0, 64.0], [76.4, 77.9]]

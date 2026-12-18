@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import struct
+from tempfile import TemporaryDirectory
 
 import numpy as np
 from mcap.reader import make_reader
@@ -148,6 +149,7 @@ def _prepare_recording(entry: dict, output: Path, typestore) -> dict:
     imu_t, imu_acc, imu_gyro, imu_q = [], [], [], []
     static_transforms, lidar_frames, odom_frames, imu_frames = [], set(), set(), set()
     invalid_points, zero_points, nonmonotonic_offsets = 0, 0, 0
+    in_range_points, weak_in_range_points = 0, 0
     candidates, stationary_samples = [], []
     for file in files:
         with file.open("rb") as stream:
@@ -175,6 +177,9 @@ def _prepare_recording(entry: dict, output: Path, typestore) -> dict:
                     ranges = np.linalg.norm(xyz, axis=1)
                     invalid_points += int(np.count_nonzero(~finite))
                     zero_points += int(np.count_nonzero(ranges == 0))
+                    model_range = finite & (ranges >= .3) & (ranges <= 25)
+                    in_range_points += int(np.count_nonzero(model_range))
+                    weak_in_range_points += int(np.count_nonzero(model_range & (intensity <= 5)))
                     valid = finite & (ranges >= .3) & (ranges <= 30)
                     if entry["role"] == "reference" and index % 5 == 0:
                         take = np.flatnonzero(valid)[::4]
@@ -285,6 +290,9 @@ def _prepare_recording(entry: dict, output: Path, typestore) -> dict:
     report = {**entry, "source_files": [{"path": str(f.resolve()), "bytes": f.stat().st_size,
         "sha256": _sha256(f)} for f in files], "topic_counts": dict(counts), "timing": timing,
         "points": int(sum(frame_counts)), "nonfinite_points": invalid_points, "zero_range_points": zero_points,
+        "finite_points_0_3_to_25_m": in_range_points, "reflectivity_le_5_points_in_range": weak_in_range_points,
+        "scans_with_nonmonotonic_offsets": nonmonotonic_offsets,
+        "frames_without_full_odometry": np.flatnonzero(~covered).tolist(),
         "frame_id": "livox_frame", "imu_frame_ids": sorted(imu_frames), "T_base_lidar": mount.tolist(),
         "initial_T_odom_lidar": initial_pose.tolist(), "odom_path_m": path_m,
         "maximum_speed_m_s": float(speed.max()), "maximum_angular_speed_rad_s": float(angular_speed.max()),
@@ -297,35 +305,85 @@ def _prepare_recording(entry: dict, output: Path, typestore) -> dict:
     return report
 
 
-def prepare_car_dataset(root: str | Path, output: str | Path) -> dict:
+def prepare_car_dataset(
+    root: str | Path, output: str | Path, *, session_config: Path | None = None,
+    original_root: Path | None = None,
+) -> dict:
     root, output = Path(root).expanduser().resolve(), Path(output).expanduser().resolve()
-    entries, ignored = discover_recordings(root)
     if output == root or root in output.parents:
         raise ValueError("Use a derived output directory outside the raw recording directory")
-    _fresh_directory(output)
-    write_run_provenance(output, {"stationary_frame_stride": 5, "point_stride": 4,
-        "voxel_m": .04, "minimum_support_frames": 3, "preview_range_m": [.3, 30]},
-        {"command": "car-prepare", "root": str(root), "output": str(output)})
+    if output.exists() and (not output.is_dir() or any(output.iterdir())):
+        raise ValueError(f"Output is not empty: {output}. Choose a new directory to preserve reviews.")
+    if original_root is not None:
+        original_root = original_root.expanduser().resolve()
+        if output == original_root or original_root in output.parents:
+            raise ValueError("Use an output directory outside the original recording directory")
+        if session_config is None:
+            raise ValueError("Original stream verification requires a session configuration")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(prefix=".prepare-car-", dir=output.parent) as temp:
+        stage = Path(temp) / "prepared"
+        stage.mkdir()
+        result = _prepare_car_dataset(root, stage, output, session_config, original_root)
+        stage.rename(output)
+    return result
+
+
+def _prepare_car_dataset(root, output, final_output, session_config, original_root):
+    from .car_capture import check_prepared_capture, verify_repaired_bags
+    from .car_session import extract_reference_views, load_session
+
+    config = {"stationary_frame_stride": 5, "point_stride": 4, "voxel_m": .04,
+              "minimum_support_frames": 3, "preview_range_m": [.3, 30]}
+    invocation = {"command": "car-prepare", "root": str(root), "output": str(final_output)}
+    session = None
+    if session_config is None:
+        entries, ignored = discover_recordings(root)
+    else:
+        session_config = session_config.expanduser().resolve()
+        entries, ignored, session = load_session(root, session_config)
+        config["session"] = session
+        invocation.update(session_config=str(session_config), session_config_sha256=_sha256(session_config))
+    integrity = None
+    if original_root is not None:
+        invocation["original_root"] = str(original_root)
+    write_run_provenance(output, config, invocation)
+    if original_root is not None:
+        integrity = verify_repaired_bags(root, original_root, entries)
+        _json(output / "capture_integrity.json", integrity)
     typestore = get_typestore(Stores.ROS2_KILTED)
-    reports = []
+    reports, views = [], []
     for entry in entries:
         print(f"Preparing {entry['id']}", flush=True)
-        reports.append(_prepare_recording(entry, output, typestore))
+        report = _prepare_recording(entry, output, typestore)
+        if integrity is not None:
+            check_prepared_capture(report, integrity)
+        if session is not None and report["role"] == "clean_control":
+            views.extend(extract_reference_views(output, report, session))
+        reports.append(report)
     layouts = {}
     for layout in sorted({r["layout"] for r in reports}):
         members = [r for r in reports if r["layout"] == layout]
-        refs = [r for r in members if r["role"] == "reference"]
+        refs = [r for r in members if r["role"] == "reference"] + [v for v in views if v["layout"] == layout]
         if not refs:
             raise ValueError(f"No stationary references for {layout}")
         anchor_inv = np.linalg.inv(np.asarray(refs[0]["initial_T_odom_lidar"]))
         review_entries = []
         for index, ref in enumerate(refs):
-            npz = output / "recordings" / ref["id"] / "stationary.npz"
-            review_entries.append({"id": ref["id"], "cloud": str(npz.relative_to(output)),
-                "cloud_sha256": _sha256(npz), "alignment_reviewed": False,
+            if "cloud" in ref:
+                cloud = ref["cloud"]
+                cloud_sha256 = ref["cloud_sha256"]
+            else:
+                cloud = f"recordings/{ref['id']}/stationary.npz"
+                cloud_sha256 = _sha256(output / cloud)
+            review_entry = {"id": ref["id"], "cloud": cloud,
+                "cloud_sha256": cloud_sha256, "alignment_reviewed": False,
                 "T_layout_lidar": np.eye(4).tolist() if index == 0 else None,
                 "unverified_odom_guess": (anchor_inv @ np.asarray(ref["initial_T_odom_lidar"])).tolist(),
-                "exclude_boxes_sensor_frame": [], "notes": ""})
+                "exclude_boxes_sensor_frame": [], "notes": ""}
+            if "parent_recording_id" in ref:
+                review_entry.update(parent_recording_id=ref["parent_recording_id"], frame_range=ref["frame_range"])
+            review_entries.append(review_entry)
         review = {"schema": "car_reference_alignment_v1", "layout": layout, "anchor": refs[0]["id"],
             "convention": "p_layout = T_layout_lidar @ p_lidar; column vectors; metres",
             "layout_matches_smoke_confirmed": False, "notes": "",
@@ -340,6 +398,10 @@ def prepare_car_dataset(root: str | Path, output: str | Path) -> dict:
         "recordings": reports, "ignored_directories": ignored,
         "status": "reference_alignment_and_moving_pose_validation_required",
         "training_labels_created": False}
+    if session is not None:
+        manifest["reference_views"] = views
+    if integrity is not None:
+        manifest["capture_integrity"] = "capture_integrity.json"
     _json(output / "manifest.json", manifest)
     lines = ["# Car recording preparation", "", "No training labels have been generated.", "",
              "| Recording | Role | Seconds | Scans | Warnings |", "| --- | --- | ---: | ---: | ---: |"]
@@ -350,11 +412,27 @@ def prepare_car_dataset(root: str | Path, output: str | Path) -> dict:
     for r in reports:
         if r["warnings"]:
             lines += [f"### {r['id']}", ""] + [f"- {w}" for w in r["warnings"]] + [""]
+    if integrity is not None:
+        lines += ["## Capture integrity", "",
+                  "[Capture audit](capture_integrity.json) records the verified source and repaired hashes.", ""]
+    if views:
+        lines += ["## Candidate reference views", "",
+                  "Frame ranges are zero-based and end-exclusive. The clean recording audits list excluded frames, including buffers.", "",
+                  "| View | Source frames | Supported voxels | Endpoint p90 distance (m) |",
+                  "| --- | --- | ---: | ---: |"]
+        for view in views:
+            a, b = view["frame_range"]
+            stats = view["endpoint_stability"]
+            lines.append(f"| [{view['id']}]({view['preview']}) | `[{a},{b})` | {view['points']:,} | {stats['p90_m']:.3f} |")
+        lines += ["", "Review moving objects and local discrepancies in each view before alignment.", ""]
     lines += ["See labeler/CAR_LABELING.md for alignment and motion-review steps.",
               "Canonical IDs are aliases; original bag names and bytes are preserved."]
     (output / "REPORT.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return {"output": str(output), "recordings": len(reports), "layouts": list(layouts),
-            "manifest": str(output / "manifest.json"), "training_labels_created": False}
+    result = {"output": str(final_output), "recordings": len(reports), "layouts": list(layouts),
+              "manifest": str(final_output / "manifest.json"), "training_labels_created": False}
+    if session is not None:
+        result["reference_views"] = len(views)
+    return result
 
 
 def build_car_reference(prepared: str | Path, layout: str, output: str | Path) -> dict:
@@ -367,6 +445,7 @@ def build_car_reference(prepared: str | Path, layout: str, output: str | Path) -
     if review.get("layout_matches_smoke_confirmed") is not True:
         raise ValueError("Confirm layout consistency (or document/exclude changes) in alignment.json first")
     expected = {r["id"] for r in manifest["recordings"] if r["layout"] == layout and r["role"] == "reference"}
+    expected.update(v["id"] for v in manifest.get("reference_views", []) if v["layout"] == layout)
     if len(review["references"]) != len(expected) or {r["id"] for r in review["references"]} != expected:
         raise ValueError("Reference review entries do not match the preparation manifest")
     pieces = []

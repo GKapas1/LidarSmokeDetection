@@ -21,6 +21,9 @@ def _parser() -> argparse.ArgumentParser:
     car_prepare = sub.add_parser("car-prepare", help="Audit car MCAPs and prepare per-layout alignment reviews")
     car_prepare.add_argument("root")
     car_prepare.add_argument("--output", required=True)
+    car_prepare.add_argument("--session-config", type=Path, help="TOML mapping of recordings and stops within clean drives")
+    car_prepare.add_argument("--original-root", type=Path,
+                             help="Verify reconstructed MCAPs against originals and the input directory's repair manifest")
     car_reference = sub.add_parser("car-reference", help="Build a car reference from explicitly reviewed alignments")
     car_reference.add_argument("prepared")
     car_reference.add_argument("--layout", required=True)
@@ -169,7 +172,9 @@ def main() -> None:
         if args.command == "car-prepare":
             from .car import prepare_car_dataset
 
-            print(json.dumps(prepare_car_dataset(args.root, args.output), indent=2))
+            print(json.dumps(prepare_car_dataset(
+                args.root, args.output, session_config=args.session_config, original_root=args.original_root,
+            ), indent=2))
             return
         if args.command == "car-reference":
             from .car import build_car_reference

@@ -1,0 +1,636 @@
+\chapter{Background and Related Work}
+\label{chap:background}
+
+Consider a doorway partly obscured by smoke. One beam might return
+from the plume inside the opening while an adjacent beam still measures
+the solid frame. A fire detector, an obstacle detector and a localisation
+system have different reasons to care about that observation. The point
+in the doorway can indicate a plume, create a false obstacle, or enter
+a map as a feature against which the robot will later try to localise.
+There is also information in what disappears. A wall previously visible
+through the doorway may cease to produce a return. These effects have
+given rise to several distinct research questions about smoke in LiDAR
+data. Their experimental answers depend on what the instrument records,
+which part of the measurement a method judges, and what independent
+observation can establish that judgement.
+
+\section{How smoke changes a LiDAR measurement}
+\label{sec:bg-measurement}
+
+A pulsed LiDAR estimates range from the travel time of light that reaches
+its receiver. Along a clear line of sight to a wall, the wall generally
+provides the dominant echo. Airborne particles change the measurement in
+two ways. Scattering redirects some of the light towards the receiver
+before it reaches the wall. Extinction along the outward and return
+paths also reduces the energy received from the wall. A receiver can
+therefore report a shorter range, retain the wall range with a weaker
+echo, or register no usable echo at all. Instruments that record
+multiple returns can, under suitable conditions, resolve a foreground
+echo and a more distant surface from the same pulse. A point cloud
+containing a single selected echo preserves less of that evidence.
+\citep{starr2014firesmoke,hahner2021fog,stanislas2021airborne}
+
+Target reflectivity and the amount of aerosol along the beam both affect
+which echo is recorded. In the fog model of \citet[Sec.~3, Fig.~4]{hahner2021fog},
+the attenuated surface signal competes with light scattered back along
+the path. A weaker surface echo can lose that competition even when the
+target range is unchanged. For fire smoke, \citet{starr2014firesmoke}
+measured the accuracy of single- and multi-echo scanners against known
+targets while varying visibility. In a separate tunnel study,
+\citet[Sec.~3.2]{mischinger2026tunnels} recorded how detections were
+distributed with range. As smoke developed, the loss of distant
+detections differed between the three scenarios. Counting only the
+total number of points would discard that range information.
+
+\section{What a clean reference can establish}
+\label{sec:bg-reference}
+
+A clear-air scan provides a way to ask where a surface was visible
+before smoke entered a scene. Comparisons across viewpoints require a
+common coordinate system. In an underground mine, \citet{baek2022registration}
+matched local scans to a previously acquired map using local shape
+descriptors and a sample-consensus estimate of the initial alignment,
+then refined it with iterative closest point registration. Across six
+areas the authors report an average inlier root-mean-square error of
+approximately $0.13\,\mathrm{m}$ after registration. This is a residual
+between matched points in their mine data.
+The uncertainty of a surface comparison depends additionally on local
+sampling, viewing direction and how accurately that particular surface
+was mapped.
+
+For example, a small pose error at the edge of a doorway can move a
+projected beam from the near frame to a wall several metres behind it.
+The apparent depth change can be large even when both scans are
+accurate. A newly opened door or a person standing in the opening also
+changes what the beam can reach. Agreement across neighbouring beams
+and a clear view of the same surface strengthen the interpretation of a
+range difference. Where the reference never saw beyond an occluding
+edge, the reference supplies no information about that space. This distinction also
+arises in dataset construction. \citet{cavieres2025dustfiltering}
+used dust-free observations to obtain preliminary labels, followed by
+manual annotation. A reference supplies evidence about scene change.
+Assigning a physical cause to the change requires further information.
+
+\section{Detecting smoke and filtering airborne returns}
+\label{sec:bg-detection}
+
+\subsection{Recognising plumes in range profiles}
+
+\citet{utkin2009classification} and \citet{rossi2020smoke} analysed
+backscattered signal strength over a sequence of range bins. A plume crossing the beam can then
+produce a peak with measurable width and shape. This is a richer
+observation than a single range and intensity pair. It also leads to a
+different decision. An early fire alarm requires evidence that a
+plume crossed the line of sight somewhere. An obstacle map requires a
+decision about the origin of each surviving return along the directions
+that matter for navigation.
+
+\citet{utkin2009classification} approached forest-fire detection as the
+classification of candidate peaks. They used a moving window to extract candidate peaks. Their perceptron
+receives a pattern encoded at several amplitude thresholds together with
+a separate peak-to-noise ratio. Thresholding at
+several levels retains information about how a peak narrows towards its
+maximum. Two peaks of similar height can thus have different encodings.
+Once a rangefinder has reduced the waveform to one reported distance, that
+shape cannot be inferred from the intensity of the reported point alone.
+Neighbouring beams and repeated observations are two possible sources
+of additional evidence in that case.
+
+\citet{rossi2020smoke} faced an annotation problem that also occurs in
+mobile sensing. An operator could confirm a small fire, yet wind moved
+the smoke, making the exact affected range bins difficult to mark.
+The authors fitted a one-class support vector machine to clear
+observations, using the distributions of backscatter and its variability
+as functions of distance. Confirmed clear observations could update
+the reference as conditions changed. The authors evaluated alarms
+on 227 pulses, 61 recorded in safe conditions and 166 with fire. 
+An alarm can correctly identify a pulse containing a plume even if
+the estimated plume boundary extends beyond the affected range bins.
+Success in triggering the alarm therefore leaves open how precisely
+individual returns can be attributed to smoke.
+
+A peak classifier asks whether the shape resembles known smoke
+signatures. A detector trained on clear observations asks how unusual
+the signal is at that range. Rossi et al. specify that when an operator checks
+an alarm and finds no smoke or fire, the pulse can enter the reference
+used to retrain the classifier. A missed alarm followed by a confirmed
+fire is excluded. Thus two pulses that initially receive an incorrect
+label have different consequences for the reference against which
+subsequent pulses are judged. \citep[Sec.~2.3, Fig.~2]{rossi2020smoke}
+
+\subsection{Deciding which returns to remove}
+
+In a mobile robot, the immediate problem is often that a local planner
+interprets a group of airborne returns as an occupied obstacle.
+\citet{kyuroson2023filtration} developed a filter for this setting and
+tested it during robotic exploration missions. The stages use range,
+intensity and local point spacing. An intensity threshold derived from
+the observed distribution removes part of the aerosol response.
+Neighbour searches and statistics of the distances between nearby
+points then test whether the remaining measurements have spatial
+support. Restricting the region and number of points processed also
+bounds the work needed for an onboard decision. The output is a
+filtered cloud that an existing collision detector can consume.
+
+A sparse, low-intensity neighbourhood can also belong to a real
+obstacle. In road recordings, \citet[Fig.~14]{zhang2024anomalies}
+identify overhead power lines as one source of false alarms. Their
+narrow reflecting surfaces yield few points with a weak signal. In a robot exploration experiment, \citet[Figs.~5--8]{kyuroson2023filtration}
+compared maps and obstacle-avoidance forces with and without filtering.
+That experiment assesses effects on a particular map and planner.
+A test of whether individual narrow obstacles survive filtering would
+also need a reference identifying those obstacles. A change in the
+planner's response alone cannot establish their retention rate.
+
+\citet{stanislas2021airborne} investigated how much the sensor's echo
+information contributes to this decision. They collected outdoor scenes
+containing dust and fog, held out entire scene configurations, and
+compared predictions made per voxel with predictions made in a LiDAR
+range image. The latter preserves the paired range and intensity channels from dual-return
+measurements along a beam. Their best point classifier combined geometry with
+multi-echo information and obtained an F1 score of $0.94$ for airborne
+particles. The best voxel classifier reached $0.91$ (their Table~4). The experiments
+also show that the value of an input feature depends on the
+representation. Including intensity in addition to geometry and
+multi-echo information did not produce the highest point-classification
+score. The measurements concern dust and fog under the tested echo
+configuration. Transferring that decision to a single-return scanner
+would remove one of its most informative inputs.
+
+For a filter, the two types of classification error have different
+consequences. Retaining an airborne return may block a route through
+free space. Removing a solid return may open a route through a real
+obstacle. A pooled F1 score gives both errors a role but does not show
+whether the lost solid returns were redundant samples of a wall or the
+only observations of a narrow obstacle. In their occupancy-grid example,
+\citet[Fig.~9]{stanislas2021airborne} show that filtering removed most
+false obstacle cells but left the space behind the particles
+unobserved. Clearing a foreground return consequently supplied no new
+measurement of that space. The
+relative cost of those errors depends on the use of the cloud, even
+with the same sensor and the same classifier.
+
+\subsection{Measuring loss of usable range}
+
+A different problem arises when smoke suppresses surface echoes
+entirely. A filter may remove every identifiable airborne return and
+still leave a robot with very little geometry.
+\citet{mischinger2026tunnels} examined this regime in full-scale tunnel
+experiments with two combustion-smoke scenarios and a theatrical-smoke
+scenario. They aligned the experiments at the time when a reference target ceased
+to be visible in an RGB camera, then examined changes in intensity and point density with
+range. They also applied deep semi-supervised anomaly detection
+(DeepSAD) to LiDAR range images to produce a continuous degradation
+score. The score remained relatively stable during their clear-air
+movements and increased in all three smoke scenarios. Its evolution
+over time differed between scenarios. This gives a way to follow the
+onset and development of degradation even when an individual affected
+surface no longer produces a point to classify.
+
+The RGB reference and the learned score answer different questions.
+The camera provides an independent indication of when visibility
+changed. The range image records which LiDAR directions still returned
+a distance. Agreement in time strengthens the attribution of a change
+to smoke, while the LiDAR measurements supply the range information.
+A scan score can consequently distinguish an interval of severe
+degradation from nominal operation, but many spatial arrangements can
+produce a similar score. For example, losing a side wall and losing scattered distant returns
+could leave the same fraction of empty image cells.
+The effect on localisation depends on where the missing cells lie.
+Table~\ref{tab:bg-detection} summarises the observations against which
+these different outputs can be checked.
+
+\begin{table}[tbp]
+\centering
+\caption{What constitutes evidence of successful smoke or particle detection at different scales.}
+\label{tab:bg-detection}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\RaggedRight\arraybackslash}p{0.20\linewidth}*{2}{>{\RaggedRight\arraybackslash}X}@{}}
+\toprule
+Output & Evidence used in the literature & Remaining uncertainty \\
+\midrule
+Plume alarm & Fire-present and safe pulses in a controlled campaign \citep{rossi2020smoke}
+& Which ranges within that pulse were affected? \\
+Point label & Agreement with particle labels on held-out dust and fog scenes \citep{stanislas2021airborne}
+& Which obscured surfaces have ceased to produce points? \\
+Filtered cloud & Maps and obstacle-avoidance forces with and without filtering \citep{kyuroson2023filtration}
+& Were small genuine obstacles preserved? \\
+Scan degradation & Evolution of range-image score, density and intensity across aligned tunnel experiments \citep{mischinger2026tunnels}
+& Which parts of the scene still constrain motion? \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Odometry and sensor fusion under degradation}
+\label{sec:bg-odometry}
+
+\subsection{Which motion does the visible scene constrain?}
+
+LiDAR odometry estimates a sensor's change of pose by finding an
+alignment between successive scans or between a scan and a local map.
+A point-to-plane alignment objective \citep{marmaglio2025reflectance} measures the distance from a transformed
+point to a plane fitted in the map. A small motion perpendicular to a
+wall changes this distance immediately. A translation parallel to a
+long planar wall can leave it nearly unchanged. In a straight corridor, for example, adding more points on the same
+parallel walls still gives little evidence of travel along their length.
+A door recess, an end wall or another crosswise surface can supply that
+missing information. Smoke need only obscure these few features to
+change the character of the estimation problem.
+\citep{zhang2016degeneracy,nissov2024odometry}
+
+The linearised analysis of \citet{zhang2016degeneracy} provides a
+way to express this example. Let $r_i$ be the
+point-to-plane residual for correspondence $i$, and let $J_i$ be its
+row of derivatives with respect to a small change in pose. For fixed
+correspondences, the approximate curvature of the objective $\tfrac12\sum_i w_i r_i^2$ with fixed, non-negative
+weights is the Gauss--Newton matrix
+\begin{equation}
+  H = \sum_i w_i J_i^{\mathsf T}J_i .
+  \label{eq:bg-information}
+\end{equation}
+For a unit direction $v$ in the chosen pose coordinates,
+$v^{\mathsf T}Hv=\sum_i w_i(J_i v)^2$. If nearly every surface changes
+little under that motion, the data provide little resistance to an
+error along $v$. The weights and the geometry enter the expression in
+different places. In the planar-wall example, even a correctly measured point with a high
+weight contributes almost nothing to translation along the wall.
+Conversely, a false correspondence can produce a large derivative and
+apparent numerical confidence in the wrong pose. The eigenvalues of
+$H$ describe the local fit under its chosen correspondences and
+coordinate scaling. They do not identify the material that produced an
+echo. \citep{zhang2016degeneracy,liao2025degeneracy}
+
+\citet{zhang2016degeneracy} used the geometry of the linearised
+optimisation problem to separate well-constrained directions from
+degenerate ones and to restrict the estimated correction accordingly.
+\citet{liao2025degeneracy} developed an adaptive approach to detecting
+degradation in LiDAR simultaneous localisation and mapping (SLAM).
+They derive indicators for rotation and translation, use density-based
+clustering to identify degeneracy, and combine LiDAR motion estimates
+with inertial information. Both approaches can recognise an
+underconstrained registration in clear air. This breadth is valuable in
+odometry because a robot must also traverse smooth tunnels and
+feature-poor rooms. It limits physical attribution. The same warning
+can follow from an unbroken wall, obscuration of the far end of a
+corridor, or poor overlap after a rapid turn.
+
+\subsection{Switching sensors and retaining partial constraints}
+
+\citet{noh2024fusion} used radar to obtain an independent check on the
+structure visible to LiDAR. Doppler measurements help separate static
+radar targets from moving ones after accounting for the platform's
+motion. For each static radar point, the method looks for a nearby
+LiDAR return. The fraction of radar points with a match determines
+which point cloud supplies the odometry update. This fraction has a
+physical interpretation. Radar targets that remain observable through
+obscurant can indicate structure beyond the effective range of the
+laser. The denominator also matters. It counts the static targets the
+radar actually detected, so an unmatched LiDAR return outside that set
+has no direct effect on the fraction.
+
+Their evaluation separates two kinds of evidence often combined under
+the heading of smoke robustness. On two sequences with ground-truth
+trajectories, the authors deleted LiDAR scans over selected intervals.
+On a recorded smoke sequence, they compared trajectories qualitatively
+because ground-truth poses were unavailable. The deletion tests
+measure recovery from periods of LiDAR unavailability. Real smoke can
+leave a mixture of correct returns and plausible false
+correspondences, a condition that deleting complete scans cannot reproduce. In the smoke
+sequence, the authors also point out that visibility briefly improved
+inside intervals marked as smoke-affected. Labelling the entire
+interval as degraded therefore introduces uncertainty even in a
+scan-level measure. \citep{noh2024fusion}
+
+\citet{nissov2024odometry} retained more of the directional information
+during fusion. Their estimator combines inertial measurements, radar
+velocity and LiDAR constraints in a sliding-window factor graph. The
+LiDAR factors can constrain selected components of motion when only
+lines or planes are available. The authors tested a flying robot in a
+geometrically repetitive tunnel and on an indoor loop that included a
+hallway filled with theatrical fog. In the latter, only a few useful
+floor and wall returns remained within about two metres. The
+LiDAR--inertial comparison underestimated travel along the corridor,
+whereas the radar--inertial comparison drifted in altitude and yaw.
+The fused trajectory ended within one metre of its starting point on
+a route of approximately 100 metres. This is a return-to-start
+measurement. Intermediate errors can cancel on a loop, so the endpoint
+alone cannot establish accuracy throughout the obscured passage.
+
+The two fusion designs represent different decisions about partial
+visibility. Switching the observation source is attractive during a
+complete LiDAR outage. Retaining individual geometric constraints
+becomes valuable when the floor is still visible and the far wall
+has disappeared. A floor patch can help constrain height and tilt
+while radar supplies velocity information. At the opposite extreme,
+adding a dense cluster of spurious returns to the LiDAR update may
+be worse than omitting that update. A measurement-level detector and
+a test of directional observability address successive questions in
+this example. The former judges which observations plausibly represent
+surfaces. The latter judges what motion those surfaces can constrain.
+\citep{noh2024fusion,nissov2024odometry}
+
+\subsection{Preserving the few informative correspondences}
+
+A clean geometric surface can provide additional constraints through
+variation in reflectance. \citet{marmaglio2025reflectance} rendered
+reflectance images from LiDAR sweeps, matched keypoints in the images
+and lifted the matches back into three dimensions. Their registration
+objective combines sparse point-to-point correspondences from
+reflectance with geometric point-to-plane terms. A painted marking on
+an otherwise uniform wall illustrates the benefit. The wall provides
+a normal, while a repeatable marking fixes a position along its surface.
+On all three ENWIDE sequences, the authors report lower errors than
+several geometry-based baselines and higher errors than COIN-LIO,
+another reflectance-aware method (their Table~2). The mechanism requires recognisable
+reflectance structure across sweeps. Attenuation or a loss of returns
+where the marking lies could remove that source of information as
+well. Their ENWIDE comparison evaluates geometric degeneracy in
+tunnels and a field. It supplies no direct measurement of how
+repeatable those markings remain under smoke.
+
+A complementary experiment by \citet{stanislas2021airborne} isolates
+the effect of removing particles before registration. With a stationary
+sensor they introduced a known pose perturbation, then aligned the
+contaminated scan to a clear reference. They used 10\% of the scans in
+their test set for this experiment (their Sec.~5.5.1 and Fig.~8).
+Mean translational error after
+convergence was about $17\,\mathrm{cm}$ with all returns present and
+$2.5\,\mathrm{cm}$ after removal using the reference particle labels.
+Learned filtering also improved alignment. The use of a known
+perturbation removes uncertainty about the true relative pose, while
+the reference labels estimate how much improvement particle removal
+can offer on those scans. Sequence-level odometry introduces further
+effects. Early pose errors alter later correspondences, and rejection
+of a genuine key feature can matter more than rejection of many
+redundant samples. Together the registration and trajectory
+experiments explain why point classification and pose accuracy reveal
+different aspects of a filter's behaviour.
+
+\section[Point-cloud learning]{Learning from individual points, neighbourhoods and sequences}
+\label{sec:bg-learning}
+
+\subsection{What a spatial representation preserves}
+
+In an unorganised point cloud, reordering the list of returns leaves the
+scene unchanged. \citet{qi2017pointnet} made this property explicit in
+PointNet. A shared network computes a feature vector for each point and
+a symmetric operation, commonly a maximum in each feature channel,
+combines the vectors over the input set. For segmentation, this pooled
+descriptor is concatenated with individual point features, allowing
+points to receive different labels while sharing information about
+their surroundings. In the original indoor scene experiment, the input
+was a room block with a one-metre-square footprint.
+Pooling instead over a complete scan would give every point access to
+scene-wide evidence. Pooling over a small spatial
+neighbourhood gives the descriptor a physical location and a bounded
+field of view. The extent of that input set is a modelling choice
+distinct from the fact that the output has one label per point.
+
+As an illustration of the choice of input, consider a distant return of low intensity.
+A whole-scan descriptor may capture that most of the visible room
+consists of walls at a similar distance. Such context could help to interpret
+an ambiguous point. It could also let a model exploit a correlation
+between the appearance of a particular room and the presence of smoke.
+A local descriptor could instead record whether the return belongs to
+a thin, continuous surface or to a cloud dispersed in depth. Its
+difficulty is that the surface may contribute only two or three samples
+inside a small neighbourhood. The max operation itself has a specific
+limitation for this purpose. Duplicating an identical input changes no
+channel maximum, whereas point multiplicity can carry evidence about
+density. Explicit counts, inter-point distances or richer neighbourhood
+aggregation retain different portions of that evidence.
+\citep{qi2017pointnet,qi2017pointnetplus,nekrasov2021mix3d}
+
+\citet{qi2017pointnetplus} addressed the lack of explicit local
+structure in a single global pooling operation by applying point-set
+encoders hierarchically. Features learned over small neighbourhoods
+become inputs at coarser spatial scales. Their multi-scale grouping
+also addresses the variable density of sampled point sets. A fixed
+radius gives a patch an interpretable physical size but yields few
+samples at long range. Choosing a fixed number of nearest neighbours
+guarantees a sample count but lets the patch extend across a doorway
+or between a foreground plume and the background when the scan is
+sparse. Combining scales gives a predictor access both to fine
+surface structure and to context when the fine patch is poorly
+sampled. The benchmarks in the paper establish the behaviour of the
+representation for shape and scene understanding. Its suitability for
+particle returns depends on the scale at which surfaces and aerosol
+echoes remain distinguishable.
+
+A voxel representation makes another trade-off. Pooling the points in
+each cell provides a natural place to count returns, estimate their
+spread and share computation. A voxel containing both a foreground
+echo and a wall point, however, cannot express both labels if the
+predictor assigns only one decision to the entire cell. Reducing the
+cell size lowers the chance of mixing the two classes, but also yields
+more cells with too few observations to estimate local shape. An
+alternative is to gather context in a cell and preserve an individual
+prediction for each point. In the dust and fog comparison by
+\citet[Secs.~3.2--3.3]{stanislas2021airborne}, the voxel classifier
+assigns its predicted cell label to every point inside. Their second
+classifier uses a range image from a spinning multi-echo scanner. A range image gives each beam a place in a regular
+grid and keeps echo order available. Neighbours in the image are
+neighbours in viewing angle. Across an occluding edge they can still
+be many metres apart, a distinction that a Cartesian neighbourhood
+captures directly.
+
+\subsection{Motion compensation and temporal evidence}
+
+Successive scans can distinguish persistent surfaces from transient
+foreground returns. For a moving sensor, the first challenge is deciding
+which observations from two scans can be compared. A coordinate fixed
+in the sensor frame moves with the platform. A stationary wall can
+therefore appear to move across voxels and image columns between scans.
+Even with an accurate pose, a beam may strike a different position on
+the same wall. Comparing nearby surface observations is generally more
+meaningful than seeking the same physical scatterer at two instants.
+\citet{chen2021motion} and \citet{cavieres2025dustfiltering} use
+explicit spatial alignment to interpret these local changes on moving
+platforms.
+
+\citet{chen2021motion} demonstrated this principle for moving-object
+segmentation. They transform earlier LiDAR scans into the frame of the
+current scan, project these observations into a range image, and supply
+the differences in range to a segmentation network alongside the current
+measurements. A parked vehicle and a moving vehicle have similar
+single-scan geometry, yet their residual patterns differ after
+compensation for sensor motion. A similar range change can occur where
+a formerly occluded surface comes into view. The residual is evidence
+of change along a direction. The network still needs spatial context
+to interpret its cause. The authors encode a missing measurement as a zero residual. In smoke,
+under that encoding, a pixel whose surface echo disappeared would have
+the same residual value as a valid pixel with no change in range. The
+other input channels would matter for telling those cases apart.
+
+A more direct comparison comes from \citet{cavieres2025dustfiltering}.
+Their point classifier for mining dust augments spatial features with
+measurements against neighbouring points in the previous scan.
+Variants use the magnitude or the components of a displacement, or
+interpolate intensity information from nearby earlier returns. The
+dataset includes static indoor and outdoor acquisitions and a moving
+robot at Car\'en. Table~\ref{tab:bg-dust} follows one model variant
+across the paper's separate experiments. When trained at the mobile site, the aligned variant has higher
+precision and similar recall. The authors selected learning rates for
+each experiment, and the two mobile-site rows use different rates.
+Their difference therefore includes both the alignment and training
+settings. When trained at the static sites, the same variant also has
+higher precision with alignment, although precision is lower overall
+on the mobile test recordings.
+
+\begin{table}[!hb]
+\centering
+\caption{Dust classification on the mobile Car\'en recordings. The model variant SITdv uses positions, intensity and directional differences between scans. Values are from Tables~9--12 of \citet{cavieres2025dustfiltering}.}
+\label{tab:bg-dust}
+\small
+\begin{tabularx}{\linewidth}{@{}Xlrrr@{}}
+\toprule
+Training data & Frame alignment & Precision & Recall & F1 \\
+\midrule
+Car\'en & Without odometry & 0.62 & 0.98 & 0.76 \\
+Car\'en & With odometry    & 0.70 & 0.97 & 0.82 \\
+Static sites & Without odometry & 0.54 & 0.98 & 0.70 \\
+Static sites & With odometry    & 0.58 & 0.98 & 0.73 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In the cross-site, motion-compensated
+condition, the model recovers about 98 out of every 100 labelled dust
+points, but only 58 out of every 100 points it calls dust carry that
+label. A filtered scan can therefore show very little remaining dust even
+when many of the removed points were labelled as solid returns. The
+published figures also concern one particular directional descriptor.
+The authors report that the advantage of compensation varies among
+variants under cross-site testing. A recurrent network fed successive
+whole-scan summaries would receive a different kind of evidence in principle. It
+could learn that a scene remains obscured across several scans, but a
+single pooled vector gives no explicit correspondence between a
+particular wall patch now and a patch seen earlier. The physical
+question determines whether persistence of a scene state or local change
+at a surface is the more informative temporal signal.
+
+\subsection{Anomaly scores and their interpretation}
+
+Anomaly detection relaxes the need to label every possible
+degradation. \citet{zhang2024anomalies} constructed a LiDAR
+point-cloud quality measure from spatial and intensity distributions
+and evaluated it on public-road data from sensors with different
+scanning mechanisms and laser spectra. Their review of false alarms identifies passing vehicles at close
+range, power lines and vegetation as the sources of over 95\% of their
+false-positive frames (their Figs.~13--14). All three can produce
+sparse or weak returns from ordinary objects. The study also includes
+a LiDAR unit with defective electromagnetic shielding. Its anomalous
+points illustrate why a low quality score can be a useful warning
+without identifying the physical cause of the degradation.
+
+\citet{sboui2024anomalies} explored a temporal version of this idea
+with a variational autoencoder. A convolutional encoder and
+bidirectional recurrent layers model sequences of LiDAR-derived
+features, and a reconstruction-error threshold identifies unusual
+observations. In their driving experiment, the authors injected synthetic
+obstacles into preprocessed Lyft motion-prediction data by randomising
+attributes including position and velocity. Thus the reported anomaly
+is a change in a sequence of features. A vehicle or pedestrian can be
+a genuine object for obstacle detection even when its appearance is
+unusual in such a sequence. Transferring this method to smoke
+would require evidence that its reconstruction error responds to
+aerosol-induced measurement changes.
+
+There is a further distinction between ranking returns and assigning a
+probability to them. A ranking can be useful for inspecting the most
+suspicious points even when its numerical scale varies between
+recordings. A probability has a stronger interpretation. Among
+comparable points assigned a degradation probability near $0.7$, a
+fraction near $0.7$ should carry that label. \citet{guo2017calibration}
+showed that neural classifiers can achieve good classification
+performance with poorly calibrated confidence and examined temperature
+scaling on held-out data for image and document classification. For a
+binary classifier the corresponding transformation is monotone. It
+preserves the ranking and the decision at a threshold of $0.5$, although
+a different fixed threshold can select a different set of points. A
+precision--recall curve and a calibration assessment therefore examine
+different properties of the same output. Neither alone establishes the
+geometric usefulness of a correctly retained point for odometry.
+
+\section{Generalisation across sensors and environments}
+\label{sec:bg-transfer}
+
+\citet{nekrasov2021mix3d} show that scene context can affect semantic
+segmentation. To see the analogous issue in smoke detection, consider a
+plume repeatedly generated beside one wall. A frame-level split can place the
+same wall behind positive examples in both training and validation.
+Holding out a traversal tests performance on an independent recording.
+Holding out the site also changes the background geometry.
+
+\citet{sanchez2024parisluco} give a quantitative example from road-scene
+segmentation. In their benchmark, the sparse voxel network SRUNet trained on nuScenes achieved
+$69.3\%$ mean intersection over union on the nuScenes validation split
+and $37.4\%$ on ParisLuco3D. Both collections used the same LiDAR
+model, operated at 20\,Hz for nuScenes and 10\,Hz for ParisLuco3D
+(their Tables~IV--V and accompanying discussion). The authors also compared
+models trained with and without intensity. Including intensity was
+helpful for transfer from nuScenes, while for a different source
+sensor in SemanticKITTI it could reduce transfer performance. The sign of the intensity effect thus depended on the source
+dataset. Even with common hardware, source validation alone gave a poor
+estimate of target segmentation performance.
+
+\citet{kim2023lidargeneralization} investigated a source-only response
+to changes in sampling density. During training they dropped selected
+laser beams, creating sparser views of the same labelled driving
+scene. Their training objectives encourage agreement of voxel features
+across the original and thinned views and consistency in the
+relationships between semantic classes. This construction keeps much
+of the geometry and all retained labels fixed while changing a
+property that normally varies together with the sensor. Dropping a beam creates a gap. A plume can both attenuate a
+surface echo and scatter light back from a shorter range. Beam removal
+models the gap alone. Whether it reduces false positives on sparse,
+clean surfaces in a smoke detector is a question for an aerosol
+dataset. \citep{hahner2021fog,kim2023lidargeneralization}
+
+A complementary intervention varies scene context.
+\citet{nekrasov2021mix3d} combined augmented point clouds from different
+scenes during training so that objects occurred against unfamiliar
+backgrounds. They evaluated the method on indoor and outdoor semantic
+segmentation. For smoke, recombination has an additional geometric
+constraint. A copied foreground plume has a relationship to the
+background along each affected beam. Leaving a distant surface return
+untouched can create an impossible pair on a scanner configured to
+retain a single echo. \citet{zheng2026smokesimulation} address this
+relationship in a smoke-specific simulation. They model plume motion,
+generate LiDAR observations and combine the simulated and recorded
+data in a range image. For the CenterPoint detector, car average precision on the heavy-smoke
+portion of LiSmoke (their Table~2) rose from $34.06\%$ to $43.54\%$ after augmentation.
+On clear Waymo scenes it fell from $81.21\%$ to $78.63\%$.
+Point-level evaluation would be needed to establish whether the same
+augmentation helps a classifier identify individual aerosol echoes.
+
+The proportion of affected returns further complicates cross-site
+comparisons. Following the precision definition in \citet{saito2015precision},
+consider a hypothetical detector that recovers
+$80\%$ of affected returns and incorrectly flags $2\%$ of clean ones.
+In a scan containing 1,000 affected and 9,000 clean returns it will
+produce 800 true detections and 180 false alarms, giving about
+$82\%$ precision. If only 100 of the same 10,000 returns are affected,
+the corresponding counts are 80 and 198, or about $29\%$ precision.
+These are illustrative counts, with exactly the same conditional
+error rates in both cases. When a study also reports the fraction of
+affected returns and the false-positive rate on clean surfaces, the
+reader can distinguish this change in prevalence from a genuine loss of
+discrimination at the new site. Breaking errors down by range or surface
+type can then identify which measurements drive the remaining gap.
+\citep{saito2015precision,cavieres2025dustfiltering}
+
+\section{Synthesis}
+\label{sec:bg-synthesis}
+
+At the edge of a plume, three observations can be true at once. A
+foreground return comes from smoke, a nearby wall return has an
+accurate range, and the obscured doorway beyond them leaves the
+robot's forward motion poorly constrained. Plume detection establishes
+exposure. Point labels establish which recorded echoes can be traced
+to airborne particles. A clear reference or a complementary sensor
+can reveal which surfaces have disappeared, and a pose reference can
+test whether the surviving geometry supports localisation. Transfer across environments asks whether each judgement holds when
+surface reflectance, sampling density and the fraction of affected
+returns change together.
+\citep{rossi2020smoke,stanislas2021airborne,nissov2024odometry,sanchez2024parisluco}

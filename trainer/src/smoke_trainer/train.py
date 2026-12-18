@@ -18,8 +18,9 @@ from .adapters import (
     create_adapter_for_model,
 )
 from .config import public_config
-from .augmentation import augment_training_frame, validate_augmentation
+from .augmentation import augment_training_frame, smoke_donors, validate_augmentation
 from .data import (
+    Frame,
     TemporalWindow,
     UnifiedDataset,
     create_split_plan,
@@ -116,6 +117,15 @@ def _regularization_loss(model: torch.nn.Module, reference: torch.Tensor) -> tor
     return value
 
 
+def _weak_clean_weights(frame: Frame, valid: np.ndarray, multiplier: float) -> tuple[np.ndarray | None, int]:
+    if multiplier == 1 or frame.condition != "clean_control":
+        return None, 0
+    weak = (frame.label[valid] == 0) & (frame.intensity[valid] <= 5)
+    # Repeat hard negatives in the per-scan loss, retaining all input geometry.
+    weights = np.where(weak, multiplier, 1.0).astype(np.float32)
+    return weights / weights.mean(), int(weak.sum())
+
+
 def _progress(run_dir: Path, phase: str, epoch: int = 0, step: int = 0, limit: int | None = None) -> None:
     path = run_dir / "progress.json"
     temporary = path.with_suffix(".json.tmp")
@@ -139,6 +149,11 @@ def train_model(
     training = config["training"]
     frame_augmentation = config.get("augmentation", {})
     validate_augmentation(frame_augmentation, config["model"]["name"])
+    weak_weight = float(training.get("weak_clean_weight", 1.0))
+    if not np.isfinite(weak_weight) or weak_weight < 1:
+        raise ValueError("weak_clean_weight must be finite and at least one")
+    if weak_weight != 1 and config["model"]["name"] != "context_local_pointnet":
+        raise ValueError("Weak clean weighting requires LP-30cm point supervision")
     step_limit = training.get("max_optimizer_steps_per_epoch")
     sampling = training.get("frame_sampling", "chunk_shuffle")
     if sampling not in {"chunk_shuffle", "interleaved"}:
@@ -207,6 +222,13 @@ def train_model(
         if not checkpoint_path.is_file() or not history_path.is_file():
             raise FileNotFoundError("resume run requires last.pt and history.json")
         checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+        if adapter.preprocessing(checkpoint["config"]["data"]) != adapter.preprocessing(config["data"]):
+            raise ValueError("resume checkpoint preprocessing differs from the configuration")
+        saved_split = run_dir / "split.json"
+        if saved_split.is_file() and load_split_plan(dataset, saved_split)["split_sha256"] != split["split_sha256"]:
+            raise ValueError("resume split differs from the saved training split")
+        if checkpoint["config"]["training"].get("weak_clean_weight", 1.0) != weak_weight:
+            raise ValueError("resume checkpoint weak clean weight differs from the configuration")
         if checkpoint["config"]["training"].get("frame_sampling", "chunk_shuffle") != sampling:
             raise ValueError("resume checkpoint frame sampling differs from the configuration")
         if checkpoint["config"].get("augmentation", {}) != frame_augmentation:
@@ -246,6 +268,9 @@ def train_model(
     patience = int(training["patience"])
     deadline = time.monotonic() + float(training["max_hours"]) * 3600.0
     stop_for_budget = False
+    donors = None
+    if "cross_background" in frame_augmentation:
+        donors = smoke_donors(iter_frames(dataset, split, "train"), frame_augmentation["cross_background"])
 
     for epoch in range(start_epoch, epochs + 1):
         _progress(run_dir, "training", epoch, 0, step_limit)
@@ -270,7 +295,7 @@ def train_model(
                 steps=int(step_limit), max_frames=max_train_frames)
         frame_rng = np.random.default_rng(seed + epoch + 100_000)
         for frame in frames:
-            frame, counts = augment_training_frame(frame, frame_augmentation, frame_rng)
+            frame, counts = augment_training_frame(frame, frame_augmentation, frame_rng, donors)
             prepared = adapter.prepare(frame, config["data"])
             valid = prepared.valid & (prepared.labels != 255)
             if not np.any(valid) or not len(prepared.features):
@@ -283,8 +308,13 @@ def train_model(
             mask = torch.from_numpy(valid).to(device)
             optimizer.zero_grad(set_to_none=True)
             point_logits = adapter.expand_logits(model(features), prepared)
+            weights, weak_count = _weak_clean_weights(frame, valid, weak_weight)
+            point_weights = None
+            if weights is not None:
+                counts["weak_clean_points_upweighted"] = weak_count
+                point_weights = torch.from_numpy(weights).to(device)
             loss = F.binary_cross_entropy_with_logits(
-                point_logits[mask], labels[mask], pos_weight=positive_weight
+                point_logits[mask], labels[mask], pos_weight=positive_weight, weight=point_weights
             )
             alignment_loss = _regularization_loss(model, loss)
             loss = loss + alignment_weight * alignment_loss
@@ -302,7 +332,7 @@ def train_model(
                 _progress(run_dir, "training", epoch, processed_frames, step_limit)
             domain_frames[frame.source_domain] = domain_frames.get(frame.source_domain, 0) + 1
             for key, count in counts.items():
-                augmentation_counts[key] += count
+                augmentation_counts[key] = augmentation_counts.get(key, 0) + count
             if time.monotonic() >= deadline:
                 stop_for_budget = True
                 break
@@ -485,6 +515,8 @@ def train_global_temporal_model(
         if not checkpoint_path.is_file() or not history_path.is_file():
             raise FileNotFoundError("resume run requires last.pt and history.json")
         checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+        if adapter.preprocessing(checkpoint["config"]["data"]) != adapter.preprocessing(config["data"]):
+            raise ValueError("resume checkpoint preprocessing differs from the configuration")
         if checkpoint["model_parameters"] != config["model"]:
             raise ValueError("resume checkpoint model parameters do not match the configuration")
         if checkpoint.get("adapter_name") != adapter.name:

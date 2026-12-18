@@ -1,0 +1,162 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+As a mobile robot moves, a LiDAR-based localisation system can estimate
+its pose by matching the latest scan to geometry observed earlier. Smoke
+changes the geometry available for that match. Particles can scatter
+enough light back to the sensor to produce a return in front of a solid
+surface. Smoke can also attenuate the echo from the surface until the
+sensor can no longer register it. The resulting scan can contain points
+from a drifting plume alongside points that still describe fixed
+structures. Treating a plume return as a fixed feature can give the
+localisation system an incorrect correspondence, while losing surface
+returns leaves less geometry to constrain the pose
+\citep{starr2014firesmoke,stanislas2021airborne}.
+
+Imagine that smoke drifts across one side of a corridor while the other
+side remains clear. The exposed wall can still supply points for scan
+matching, even as the plume creates returns in the space the robot
+previously measured as clear. A point-level estimate would allow a
+localisation system to give less weight to those suspected plume returns
+while continuing to use the visible wall. The two kinds of classification
+error then have different consequences. A missed plume return can enter
+the set of candidate correspondences, and an incorrectly flagged wall
+return can remove a useful constraint.
+
+A smoke alarm provides a reason to treat a scan with caution, but a
+localisation system also needs to know which measurements it can still
+use. Prior work has detected plumes from LiDAR backscatter profiles and
+handled degraded LiDAR measurements within odometry systems that combine
+LiDAR, radar and inertial sensing
+\citep{rossi2020smoke,nissov2024odometry}. Work on airborne particles has
+also shown how a classifier can filter dust and fog returns directly from
+a robot's point cloud \citep{stanislas2021airborne}. This thesis examines
+point-level detection of smoke in 3D scans from a Livox MID-360, with
+particular attention to how the spatial and temporal context available to
+a model affects its performance in a different recording environment.
+
+\section{Objective}
+\label{sec:intro-objective}
+
+The objective is to estimate, for each recorded point, the probability
+that it would be labelled as smoke-affected under the study's labelling
+procedure. The output is a score for every observed return in the target
+scan. Regions of the point cloud can then be examined by mapping those
+scores back to the positions of their points. This interpretation ties
+the score to the label definition and to the observations the sensor
+actually provides. When attenuation suppresses a surface echo entirely,
+the point cloud contains no corresponding point to assess.
+
+Clean reference recordings are used to construct labels, while the
+models use measurements available in the current scan or a short
+sequence ending at that scan. A clean recording can establish where a
+wall was visible and help identify returns that appeared in front of it
+when smoke was introduced. At inference, the model has to make that
+judgement from the available point cloud. Keeping the reference in the
+labelling stage allows the trained model to be applied where a paired
+clean scan is unavailable.
+
+The evaluation considers both detection and probability calibration.
+Detection concerns whether the model assigns higher scores to
+smoke-affected returns and how many such returns it recovers at a chosen
+threshold. Calibration concerns how closely the estimated probabilities
+agree with the frequency of smoke-affected labels. The experimental
+objective is to establish how these scores behave on labelled recordings,
+including whether they retain their meaning when the recording
+environment changes.
+
+\section{Research Questions}
+\label{sec:intro-research-questions}
+
+The study considers three questions about detection performance and the
+information a model uses to classify a point.
+
+\begin{enumerate}[label=\textbf{RQ\arabic*.},leftmargin=*]
+  \item How accurately can supervised models identify smoke-affected
+    returns on held-out car recordings and on the GrandTour ARC-6
+    recording, and how well do their estimated probabilities agree with
+    observed label frequencies?
+  \item How does using a single voxel, a wider local neighbourhood or the
+    whole scan affect detection within the car dataset and on ARC-6?
+  \item How does including the four preceding scans affect detection
+    compared with using the current scan alone in the whole-scan models?
+\end{enumerate}
+
+The spatial comparison asks how far beyond an individual return the
+model needs to look. A wider neighbourhood can reveal whether the
+return lies on a continuous surface or belongs to a dispersed cluster.
+Whole-scan context can provide evidence about the rest of the scene,
+but it can also capture patterns specific to the rooms and routes used
+for training. Examining both model types on ARC-6 tests whether their
+performance on the car recordings carries over to another environment.
+
+The temporal comparison asks whether a brief history adds information
+to the current scan. A plume can change shape and position across
+successive scans. Robot motion also changes the viewpoint and therefore
+which surfaces the sensor samples. The experiment compares the two
+whole-scan models on the same target frames to see whether the earlier
+observations improve classification of points in the final scan.
+
+\section{Approach and Contributions}
+\label{sec:intro-contributions}
+
+The first contribution is a dataset of 3D LiDAR recordings with
+point-level smoke labels. It brings together stationary recordings,
+moving recordings collected with a radio-controlled car, and the
+GrandTour ARC-6 recording. ARC-6 alone contains 3,609 scans and
+221,980 returns labelled as smoke-affected. The dataset preserves the
+association between each label and its return, scan and recording.
+A single scan can therefore supply examples of both smoke-affected
+returns and nearby unaffected geometry. The point-level annotations make
+it possible to measure how often a model detects affected returns and
+how often it flags unaffected returns, both on held-out car recordings
+and in a different recording environment.
+
+The second contribution is the reference-based labelling workflow
+used to build the dataset. It uses clean observations and geometric
+checks to establish where solid surfaces are expected, with procedures
+adapted to each recording setup. In the stationary recordings, the
+sensor observes the scene from a fixed position, so returns can be
+compared with the expected ranges in the same directions. For ARC-6,
+the workflow uses pose-aligned clean scans from ARC-5 and incorporates
+manual review of the proposed labels. For instance, returns from a
+person near the smoke source are retained as examples of unaffected
+points. The interpretation of the resulting labels depends on
+reference coverage, alignment quality and the ability to distinguish
+smoke from other changes in the scene.
+
+The third contribution is a comparison of model configurations that
+differ in how much of the point cloud they examine. The local models use
+voxel statistics or learned features from points in a neighbourhood. A
+whole-scan PointNet uses context from one scan, and a recurrent extension
+uses a short sequence. Whole car recordings are assigned to separate
+partitions for training, model selection, calibration and testing. This
+keeps successive views from the same recording together and allows
+performance to be measured on traversals withheld during model
+development.
+
+The external evaluation applies the trained models to ARC-6 using the
+probability calibration and decision thresholds determined from the car
+partitions. This tests how decisions set in one environment carry over
+to another. Smoke-affected points make up a small share of the scored
+returns, so the evaluation examines precision and recall alongside
+probability calibration. Precision describes how many of the flagged
+points have smoke-affected labels, and recall describes how many of the
+labelled smoke-affected points the model finds. Both matter because even
+a modest false-positive rate can flag many more surface returns than
+plume returns.
+
+\section{Thesis Structure}
+\label{sec:intro-structure}
+
+Chapter~\ref{chap:background} explains how smoke affects LiDAR and reviews
+work on airborne-return detection, odometry and point-cloud learning.
+Chapter~\ref{chap:methods} describes the recordings and how the
+reference-based labels are produced, then presents the models, recording
+splits and evaluation protocol. Chapter~\ref{chap:results} compares
+detection performance on the held-out car recordings and on ARC-6.
+Chapter~\ref{chap:discussion} examines differences between the two
+evaluation settings, what the model comparisons reveal about spatial
+and temporal context, and the limits of per-point reliability scores.
+Chapter~\ref{chap:conclusion} summarises the findings and outlines future
+work.

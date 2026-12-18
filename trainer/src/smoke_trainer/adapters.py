@@ -11,7 +11,6 @@ from .features import (
     FEATURE_NAMES,
     FeatureNormalizer,
     fit_feature_normalizer,
-    fit_normalizer,
     voxelize_frame,
 )
 
@@ -126,6 +125,20 @@ def _rotate_features(features: np.ndarray, rotation: np.ndarray | None) -> np.nd
     return augmented
 
 
+FINITE_POINTS = "finite_xyz_and_intensity"
+MEASURED_POINTS = "finite_nonzero_xyz_and_intensity"
+
+
+def _valid_points(xyz: np.ndarray, intensity: np.ndarray, data_config: dict) -> np.ndarray:
+    policy = data_config.get("point_validity", FINITE_POINTS)
+    valid = np.isfinite(xyz).all(axis=1) & np.isfinite(intensity)
+    if policy == MEASURED_POINTS:
+        valid &= np.any(xyz != 0, axis=1)
+    elif policy != FINITE_POINTS:
+        raise ValueError(f"unknown point_validity: {policy}")
+    return valid
+
+
 class LocalVoxelAdapter:
     """The original L1 voxel representation, exposed through the shared interface."""
 
@@ -138,20 +151,24 @@ class LocalVoxelAdapter:
     def fit_normalizer(
         self, frames: Iterable[Frame], data_config: dict
     ) -> FeatureNormalizer:
-        return fit_normalizer(
-            frames,
-            float(data_config["voxel_size_m"]),
-            feature_names=self.feature_names,
+        return fit_feature_normalizer(
+            (self.prepare(frame, data_config).features for frame in frames), self.feature_names,
         )
 
     def prepare(self, frame: Frame, data_config: dict) -> PreparedFrame:
-        voxelized = voxelize_frame(frame, float(data_config["voxel_size_m"]))
-        return PreparedFrame(
-            features=voxelized.features,
-            labels=voxelized.labels,
-            valid=np.ones(len(voxelized.labels), dtype=bool),
-            point_index=voxelized.inverse,
-        )
+        if data_config.get("point_validity", FINITE_POINTS) == FINITE_POINTS:
+            voxelized = voxelize_frame(frame, float(data_config["voxel_size_m"]))
+            valid = np.ones(len(voxelized.labels), dtype=bool)
+            return PreparedFrame(voxelized.features, voxelized.labels, valid, voxelized.inverse)
+
+        valid = _valid_points(frame.xyz, frame.intensity, data_config)
+        measured = replace(frame, xyz=frame.xyz[valid], intensity=frame.intensity[valid],
+                           label=frame.label[valid],
+                           point_offset_s=None if frame.point_offset_s is None else frame.point_offset_s[valid])
+        voxelized = voxelize_frame(measured, float(data_config["voxel_size_m"]))
+        index = np.full(len(valid), -1, dtype=np.int64)
+        index[valid] = voxelized.inverse
+        return PreparedFrame(voxelized.features, frame.label, valid, index)
 
     def expand_logits(
         self, unit_logits: torch.Tensor, prepared: PreparedFrame
@@ -167,7 +184,8 @@ class LocalVoxelAdapter:
         return features
 
     def preprocessing(self, data_config: dict) -> dict:
-        return {"voxel_size_m": float(data_config["voxel_size_m"])}
+        return {"voxel_size_m": float(data_config["voxel_size_m"]),
+                "point_validity": data_config.get("point_validity", FINITE_POINTS)}
 
 
 class VoxelPointAdapter:
@@ -197,7 +215,7 @@ class VoxelPointAdapter:
         labels = np.asarray(frame.label, dtype=np.uint8)
         if xyz.shape != (len(intensity), 3) or labels.shape != intensity.shape:
             raise ValueError("frame point arrays have incompatible shapes")
-        valid = np.isfinite(xyz).all(axis=1) & np.isfinite(intensity)
+        valid = _valid_points(xyz, intensity, data_config)
         point_index = np.full(len(labels), -1, dtype=np.int64)
         point_index[valid] = np.arange(valid.sum(), dtype=np.int64)
         points = xyz[valid]
@@ -221,7 +239,10 @@ class VoxelPointAdapter:
         return _rotate_features(features, _rotation_from_training_config(training_config, rng))
 
     def preprocessing(self, data_config: dict) -> dict:
-        return {"voxel_size_m": float(data_config["voxel_size_m"]), "point_validity": "finite_xyz_and_intensity"}
+        return {
+            "voxel_size_m": float(data_config["voxel_size_m"]),
+            "point_validity": data_config.get("point_validity", FINITE_POINTS),
+        }
 
 
 class ContextVoxelAdapter(VoxelPointAdapter):
@@ -246,6 +267,19 @@ class ContextVoxelAdapter(VoxelPointAdapter):
         mean, scale = normalizer.mean.copy(), normalizer.scale.copy()
         mean[4:], scale[4:] = 0.0, 1.0
         return FeatureNormalizer(normalizer.feature_names, mean, scale, normalizer.count)
+
+
+class GeometryContextAdapter(ContextVoxelAdapter):
+    """Keep the LP architecture identical while withholding reflectivity everywhere."""
+
+    name = "geometry_context_voxel_points"
+    feature_names = ("relative_x_m", "relative_y_m", "relative_z_m", "constant_zero",
+                     "grid_x", "grid_y", "grid_z")
+
+    def prepare(self, frame: Frame, data_config: dict) -> PreparedFrame:
+        prepared = super().prepare(frame, data_config)
+        prepared.features[:, 3] = 0.0
+        return prepared
 
 
 class GlobalPointAdapter:
@@ -283,7 +317,7 @@ class GlobalPointAdapter:
         labels = np.asarray(frame.label, dtype=np.uint8)
         if xyz.shape != (len(intensity), 3) or labels.shape != intensity.shape:
             raise ValueError("frame point arrays have incompatible shapes")
-        valid = np.isfinite(xyz).all(axis=1) & np.isfinite(intensity)
+        valid = _valid_points(xyz, intensity, data_config)
         point_index = np.full(len(labels), -1, dtype=np.int64)
         point_index[valid] = np.arange(int(valid.sum()), dtype=np.int64)
         valid_xyz = xyz[valid]
@@ -316,7 +350,7 @@ class GlobalPointAdapter:
 
     def preprocessing(self, data_config: dict) -> dict:
         return {
-            "point_validity": "finite_xyz_and_intensity",
+            "point_validity": data_config.get("point_validity", FINITE_POINTS),
             "xyz_normalization": "sensor_origin_shared_scale",
         }
 
@@ -367,6 +401,7 @@ _ADAPTERS = {
     LocalVoxelAdapter.name: LocalVoxelAdapter,
     VoxelPointAdapter.name: VoxelPointAdapter,
     ContextVoxelAdapter.name: ContextVoxelAdapter,
+    GeometryContextAdapter.name: GeometryContextAdapter,
     GlobalPointAdapter.name: GlobalPointAdapter,
     GlobalTemporalAdapter.name: GlobalTemporalAdapter,
 }

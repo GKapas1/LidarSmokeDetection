@@ -27,7 +27,11 @@ data/training/
 data/raw_car/prepared/
 data/raw_car/mid360_drivetest_*/
 data/raw_car/mid360_stationary_*/
+data/raw_car/tests/
 data/raw_car/smoke/
+
+# Generated LiDAR review exports
+output/lidar-review/
 
 # Training artifacts
 checkpoints/

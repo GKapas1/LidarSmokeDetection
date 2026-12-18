@@ -13,6 +13,11 @@ It provides two independent workflows:
 
 Python 3.11 or newer is required.
 
+For the 16 December 2026 Slanted, Chaos and Outside recordings, follow the
+[processing and labeling plan](CAR_LABELING_20261216.md). It identifies the
+clean reference intervals and the importer and export changes needed before
+training.
+
 For the November moving-car ROS 2 recordings, use the new
 [car preparation and alignment guide](CAR_LABELING.md). `car-prepare` audits the
 MCAPs and exports per-layout review artifacts; `car-reference` builds a clean map

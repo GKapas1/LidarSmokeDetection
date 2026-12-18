@@ -51,6 +51,41 @@ powershell -ExecutionPolicy Bypass -File .\trainer\scripts\setup_windows.ps1 `
   -TorchIndexUrl https://download.pytorch.org/whl/<CUDA-VARIANT>
 ```
 
+## Hall-to-ARC6 transfer study
+
+Run the LP-30cm study from the repository root on the Windows CUDA machine. Use the same editable trainer environment and both datasets from the corrected comparison below. Preparation verifies chunk hashes and generates machine-local paths.
+
+```powershell
+.\.venv\Scripts\python.exe trainer/scripts/run_transfer_study.py --prepare-only
+.\.venv\Scripts\python.exe trainer/scripts/run_transfer_study.py --pilot
+.\.venv\Scripts\python.exe trainer/scripts/run_transfer_study.py
+```
+
+On Linux the equivalent entry point is `trainer/.venv/bin/python trainer/scripts/run_transfer_study.py`. Use `--device cpu` for a CPU pilot. The one-epoch pilot uses up to 16 optimizer steps and up to 12 evenly spaced matched frames per recording per role. It defaults to one seed on the corridor-held-out protocol, and writes under `runs/hall-arc6-transfer-v1/pilot/`. Pilot metrics check the pipeline only.
+
+### Experiments
+
+The default full run trains four variants on two protocols with seeds 20260920, 20260921 and 20260922 (24 runs). Each uses 10 cm voxels, a 30 cm neighborhood, the original interleaved car/ARC5 schedule, optimizer budget, yaw augmentation and stopping rule. Use `--variants`, `--protocols` and `--seeds` to run a subset. For example, `--protocols original --variants baseline geometry-only --seeds 20260920` runs the first paired reflectivity comparison. Rerunning the command resumes checkpointed training and completes missing evaluations.
+
+| Variant | Treatment |
+| --- | --- |
+| `baseline` | Corrected LP-30cm with geometry and raw reflectivity. |
+| `geometry-only` | A constant zero replaces reflectivity during normalization, training and inference. Model widths and neighborhood support stay matched. |
+| `weak-clean` | On known clean car/ARC5 training frames, labeled background points with raw intensity ≤5 contribute three times the loss weight of other points. Weights are normalized within each scan. This is equivalent to repeating those supervised points in the loss while preserving scan geometry. |
+| `cross-background` | On half of clean training frames, attempt to insert a labeled near car plume patch at 3–8 m. Donors come only from the training split. Thin by squared distance ratio, reject obstructed placements including ignored foreground, and replace measured clean echoes on matching rays. Each affected firing keeps one echo. The copied intensities approximate real distant smoke. History records attempted and accepted frames, copied points and points at ≥5 m. |
+| `time-thinning` | Optional follow-up. On half of training scans, remove one contiguous interval spanning 10% of acquisition time before voxelization. Use this arm when the source-selected baseline flags sparse clean voxels more often at comparable range and intensity. Run it explicitly with `--variants time-thinning`. |
+
+### Recording assignments and scoring
+
+| Protocol | Train | Select checkpoint and threshold | Fit probability calibration | Car test |
+| --- | --- | --- | --- | --- |
+| `original` | Hall 1, corridor 1 and clean ARC5 | Hall 2 | Corridor smoke 2 and tree clean 1 | Tree smoke 1 and tree clean 2 |
+| `corridor-held-out` | Hall 1 and clean ARC5 | Both corridor smoke runs and corridor clean 1 | Hall smoke 2 and hall clean 2 | Same tree recordings |
+
+Compare variants against the baseline **within each protocol and seed**. The corridor holdout changes both source diversity and selection layout. Both protocols score the same 760 car test frames and 3,581 ARC6 frames. Training, calibration, donor selection and threshold selection use source recordings only. ARC6 is an exploratory external comparison against the reviewed pseudo-labels.
+
+Each run saves the trainer bundle, history and test reports. The top-level `comparison.csv` collects per-seed source selection AP, car and ARC6 AP, prevalence, threshold, weak-clean false-positive rate and recall at ≥5 m. The delta columns subtract the same-seed, same-protocol baseline when both runs are available. The test JSON reports give counts and rates by range (<3, 3–5, 5–8 and ≥8 m), raw intensity (≤5 or >5), and joint range × intensity × occupancy (1, 2–4 or ≥5 valid returns in a 10 cm voxel). Empty denominators are null. Inspect these counts before interpreting rare bins. The optional CLI flag `evaluate --transfer-strata` also produces these diagnostics for an existing single-scan bundle.
+
 ## Corrected model comparison
 
 Run the current CUDA comparison from the repository root:

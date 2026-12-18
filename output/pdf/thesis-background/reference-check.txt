@@ -1,0 +1,182 @@
+Background and Related Work — source check
+
+All 25 cited works were checked. Each entry gives the source location for
+the claim and the experimental conditions that affect its interpretation.
+The chapter’s geometric examples and worked calculations are identified
+as such. Publication records and author or publisher copies were used.
+
+01  Starr and Lattimer (2014)
+Rangefinder tests and results for single- and multi-echo LiDAR as visibility
+changed. The 2014 volume followed online publication in 2013. Target-reflectivity
+modelling is attributed separately to Hahner et al.
+https://doi.org/10.1007/s10694-013-0356-3
+https://vtechworks.lib.vt.edu/handle/10919/73780
+
+02  Hahner et al. (2021)
+Section 3.2 and Figure 4 separate the attenuated surface signal from fog
+backscatter. The chapter identifies this as a fog model.
+https://doi.org/10.1109/ICCV48922.2021.01500
+https://arxiv.org/abs/2108.05249
+
+03  Stanislas et al. (2021)
+Sections 3 and 5, Tables 3–4. In outdoor dust and fog scenes, the best point
+classifier had F1 of 0.94 and the best voxel classifier 0.91. Section 5.5.1 and
+Figure 8 report 17 cm mean translational error for unfiltered scans and 2.5 cm for
+reference-label filtering, on 10% of the test scans. Figure 9 shows unobserved
+cells behind filtered particles.
+https://doi.org/10.1007/978-981-15-9460-1_28
+https://cesarcadena.ethz.ch/files/FSR2019_jnubert.pdf
+
+04  Mischinger-Rodziewicz et al. (2026)
+Sections 3.2 and 4.2–4.4. Loss of an RGB reference target aligned the smoke
+scenarios. Radial return counts and DeepSAD scan scores were evaluated for two
+combustion scenarios and one theatrical-smoke scenario.
+https://doi.org/10.3390/rs18172864
+
+05  Baek et al. (2022)
+Field results and Conclusions. Feature matching, RANSAC and ICP registered six
+local mine areas to the global map. The reported approximately 0.13 m is average
+inlier RMSE between registered clouds.
+https://doi.org/10.3390/s22082873
+
+06  Cavieres et al. (2025)
+Table 2 defines SITdv. Sections 4.1–4.2 describe data and learning-rate selection.
+Tables 9–12 respectively give precision/recall/F1 of 0.62/0.98/0.76,
+0.70/0.97/0.82, 0.54/0.98/0.70 and 0.58/0.98/0.73. The first pair used different
+learning rates (0.008 and 0.005). The held-out mobile site was Carén and the
+positive class was dust.
+https://doi.org/10.3390/s25206441
+
+07  Utkin et al. (2009)
+The recognition pipeline and threshold-binarisation description show a moving
+window, multiple signal thresholds, a separate peak-to-noise ratio and a
+perceptron. The author list is on the paper’s title page.
+https://doi.org/10.5220/0002334305690574
+https://www.scitepress.org/PublishedPapers/2009/23343/23343.pdf
+
+08  Rossi et al. (2020)
+Section 2.3 and Figure 2 give the update rules for the clear reference. Section 2
+and the results identify 227 pulses, 61 safe and 166 with fire. Labels for the
+alarm evaluation were at the pulse level.
+https://doi.org/10.3390/s20226602
+
+09  Kyuroson et al. (2023)
+Filter design and experimental Figures 5–8. Tests compare maps and artificial
+potential-field repulsive forces with and without filtering. These outcomes do not
+measure narrow-obstacle retention.
+https://doi.org/10.1109/IECON51785.2023.10312303
+https://arxiv.org/abs/2308.07264
+
+10  Ji Zhang et al. (2016)
+Linearised state-estimation formulation and constrained update. The chapter
+derives its weighted Gauss–Newton expression from its stated objective. It uses
+the corridor as a geometric illustration.
+https://doi.org/10.1109/ICRA.2016.7487211
+https://www.cs.cmu.edu/~kaess/pub/Zhang16icra.pdf
+
+11  Liao et al. (2025)
+Section IV, including “Degeneracy Factor”. Rotation and translation submatrices
+have separate condition measures. DBSCAN informs the degeneracy decision and the
+approach combines LiDAR and inertial motion estimates.
+https://doi.org/10.1109/TITS.2024.3524394
+https://arxiv.org/html/2412.07513
+
+12  Noh and Kim (2024)
+Section II and Algorithm 1 define the static-radar match fraction. Section III-A
+distinguishes simulated outages on cp and garden from qualitative trajectory
+comparison in recorded smoke. Section III-C explains the interval labels. The
+author and workshop listings identify the work as an ICRA workshop poster.
+https://arxiv.org/abs/2403.17441
+https://sites.google.com/view/radar-robotics/archive/2024
+
+13  Nissov et al. (2024)
+Section IV-D, Experiment 3. In a hallway with theatrical fog, only a few useful
+wall/floor points remained within about 2 m. The fused estimate returned within 1
+m of its origin on an approximately 100 m loop. This is endpoint closure.
+https://doi.org/10.1109/ICRA57147.2024.10611444
+https://arxiv.org/html/2403.05332
+
+14  Marmaglio et al. (2025)
+Registration formulation and Section 4.2, Table 2. Reflectance-derived
+correspondences augment point-to-plane registration. On ENWIDE the method trailed
+COIN-LIO and beat several geometric baselines. The title follows the published PDF
+title page, which corrects spelling errors in the publisher’s catalogue.
+https://doi.org/10.2312/stag.20251332
+https://iris.unibs.it/handle/11379/641285
+
+15  Qi et al., PointNet (2017)
+Figure 2 and the indoor scene-segmentation experiment. Shared point features and
+max pooling supply a set descriptor. Indoor experiments partitioned rooms into
+blocks with a 1 m by 1 m footprint. Whole-scan pooling is presented as an
+architectural possibility.
+https://doi.org/10.1109/CVPR.2017.16
+https://arxiv.org/abs/1612.00593
+
+16  Qi et al., PointNet++ (2017)
+Set abstraction and multi-scale grouping sections. Radius queries and fixed-
+neighbour queries impose different constraints. The paper evaluates hierarchical
+features under variable sampling density.
+https://arxiv.org/abs/1706.02413
+https://proceedings.neurips.cc/paper/2017/hash/d8bf84be3800d12f74d8b05e9b89836f-Abstract.html
+
+17  Chen et al. (2021)
+Section III-C and Equation 3. Earlier scans are motion-compensated and projected
+into the current frame. The method uses normalised range residuals and assigns
+zero to invalid pixels. The smoke example is an implication of that encoding.
+https://doi.org/10.1109/LRA.2021.3093567
+https://www.ipb.uni-bonn.de/pdfs/chen2021ral-iros.pdf
+
+18  Chiyu Zhang et al. (2024)
+Quality-metric definition, electromagnetic-interference experiment and Figures
+13–14. Close vehicles, power lines and vegetation accounted for over 95% of the
+false-positive frames in the authors’ test data.
+https://doi.org/10.4271/2024-01-2045
+https://arxiv.org/abs/2308.00187
+
+19  Sboui et al. (2024)
+Methods and experiments describe a CNN–BiLSTM variational autoencoder and
+obstacles injected into preprocessed Lyft motion-prediction data, with randomised
+positions and velocities. This is a feature-sequence anomaly experiment.
+https://doi.org/10.1109/VTC2024-FALL63153.2024.10757444
+
+20  Guo et al. (2017)
+Calibration experiments and Equation 9. Temperature is fitted using held-out data.
+Positive temperature scaling preserves the winning class. The binary ranking and
+threshold statements in the chapter follow algebraically.
+https://proceedings.mlr.press/v70/guo17a.html
+
+21  Sanchez et al. (2024)
+Tables IV–V and accompanying discussion. The nuScenes-trained SRUNet gives 69.3%
+source mIoU and 37.4% on ParisLuco3D. The same sensor model was operated at 20 Hz
+and 10 Hz respectively. The intensity comparison depends on the source dataset.
+https://doi.org/10.1109/LRA.2024.3393209
+https://arxiv.org/html/2310.16542
+
+22  Kim et al. (2023)
+Method and Figure 2. The augmentation drops selected beams and the training losses
+enforce sparsity-invariant features and semantic correlations. The reported task
+is road-scene segmentation.
+https://doi.org/10.1109/CVPR52729.2023.01687
+https://openaccess.thecvf.com/content/CVPR2023/html/Kim_Single_Domain_Generalization_for_LiDAR_Semantic_Segmentation_CVPR_2023_paper.html
+
+23  Nekrasov et al. (2021)
+Figure 3 and Section 4. The method combines two augmented scenes and their point
+labels. The indoor/outdoor experiments concern semantic segmentation and scene
+context.
+https://doi.org/10.1109/3DV53792.2021.00022
+https://arxiv.org/abs/2110.02210
+
+24  Zheng et al. (2026)
+Method and Table 2. On the real heavy-smoke subset of LiSmoke, CenterPoint car AP was 34.06
+for clean-only training and 43.54 with simulated smoke augmentation. On clear
+Waymo scenes the respective values were 81.21 and 78.63. These are object-level AP
+values.
+https://doi.org/10.1609/aaai.v40i16.38348
+https://ojs.aaai.org/index.php/AAAI/article/view/38348
+
+25  Saito and Rehmsmeier (2015)
+Precision and recall definitions and Figure 5 explain the prevalence effect. The
+chapter’s counts are its own worked example. At 80% recall and 2% false-positive
+rate, precision is 800/980 = 81.63% and 80/278 = 28.78%.
+https://doi.org/10.1371/journal.pone.0118432
+

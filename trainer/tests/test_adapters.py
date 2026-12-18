@@ -7,7 +7,10 @@ import unittest
 import numpy as np
 import torch
 
-from smoke_trainer.adapters import GlobalPointAdapter, LocalVoxelAdapter, VoxelPointAdapter, create_adapter_for_model
+from smoke_trainer.adapters import (
+    MEASURED_POINTS, ContextVoxelAdapter, GlobalPointAdapter, GlobalTemporalAdapter,
+    LocalVoxelAdapter, VoxelPointAdapter, create_adapter_for_model,
+)
 from smoke_trainer.data import Frame, FrameRef, UnifiedDataset
 from smoke_trainer.evaluate import Calibration, frame_logits
 from smoke_trainer.features import fit_normalizer
@@ -18,6 +21,25 @@ from helpers import make_dataset
 
 
 class AdapterTests(unittest.TestCase):
+    def test_measured_point_policy_filters_origin_from_features_and_normalization(self):
+        frame = Frame(
+            FrameRef(0, 0), "test", "s", "r", "smoke", 0.0,
+            np.array([[0, 0, 0], [1, 0, 0], [2, 0, 0]], dtype=np.float32),
+            np.array([150, 2, 3], dtype=np.float32),
+            np.array([255, 255, 1], dtype=np.uint8),
+        )
+        for adapter in (LocalVoxelAdapter(), VoxelPointAdapter(), ContextVoxelAdapter(),
+                        GlobalPointAdapter(), GlobalTemporalAdapter()):
+            with self.subTest(adapter=adapter.name):
+                config = {"voxel_size_m": 0.1, "point_validity": MEASURED_POINTS,
+                          "history_length": 5, "maximum_time_gap_s": 0.25}
+                prepared = adapter.prepare(frame, adapter.preprocessing(config))
+                np.testing.assert_array_equal(prepared.labels, [255, 255, 1])
+                np.testing.assert_array_equal(prepared.valid, [False, True, True])
+                np.testing.assert_array_equal(prepared.point_index, [-1, 0, 1])
+                self.assertEqual(adapter.fit_normalizer([frame], config).count, 2)
+                self.assertTrue(adapter.prepare(frame, dict(config, point_validity="finite_xyz_and_intensity")).valid.all())
+
     def test_voxel_points_use_local_geometry_and_preserve_mapping(self):
         source = Frame(FrameRef(0, 0), "test", "s", "r", "smoke", 0.0,
             np.array([[0.1, 0, 0], [0.3, 0, 0], [1.2, 0, 0], [np.nan, 0, 0]], dtype=np.float32),

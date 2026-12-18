@@ -55,6 +55,8 @@ def _parser() -> argparse.ArgumentParser:
     evaluate.add_argument("--output", required=True)
     evaluate.add_argument("--device", default="auto")
     evaluate.add_argument("--max-frames", type=int)
+    evaluate.add_argument("--transfer-strata", action="store_true",
+                          help="report range, reflectivity and voxel occupancy on single scans")
 
     predict = commands.add_parser("predict", help="predict and benchmark one dataset frame")
     predict.add_argument("--bundle", required=True)
@@ -128,11 +130,15 @@ def _evaluate(args: argparse.Namespace) -> None:
         save_report,
     )
     from .predict import SmokePredictor
+    from .strata import TransferStrata
 
     predictor = SmokePredictor.load(args.bundle, device=args.device)
+    strata = TransferStrata(predictor.threshold) if args.transfer_strata else None
     dataset = UnifiedDataset(args.manifest)
     split = load_split_plan(dataset, args.split)
     if isinstance(predictor.adapter, GlobalTemporalAdapter):
+        if strata is not None:
+            raise ValueError("Transfer strata require a single-scan model")
         predictions = collect_temporal_predictions(
             predictor.model,
             iter_temporal_windows(
@@ -156,8 +162,12 @@ def _evaluate(args: argparse.Namespace) -> None:
             predictor.adapter,
             predictor.preprocessing,
             predictor.device,
+            observe=(lambda frame, logits, valid: strata.update(frame, predictor.calibration.apply(logits), valid))
+                    if strata is not None else None,
         )
     report = evaluation_report(predictions, predictor.calibration, predictor.threshold)
+    if strata is not None:
+        report["transfer_strata"] = strata.report()
     report["partition"] = args.partition
     save_report(report, args.output)
     print(json.dumps(report, indent=2))
