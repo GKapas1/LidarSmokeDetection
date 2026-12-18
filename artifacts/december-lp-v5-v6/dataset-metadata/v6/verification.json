@@ -1,0 +1,8 @@
+{
+  "added_returns": 787644,
+  "frames_with_additions": 270,
+  "criteria": "Known clean, eligible training frames, 0.3 to <3 m, reflectivity <=5, previously ignored",
+  "cloudcompare": "RGB magenta is added background, grey is context. Scalar field added is 1 for additions.",
+  "source_v5_sha256": "27a2c488b5d84fbc1e0221f343fc48c3ecd02d955951c1e9de6c4e15a3cb4bc1",
+  "v6_sha256": "b760a29b436c9bc93d417267802196301911711218afed767d39e4fd6e7f475f"
+}

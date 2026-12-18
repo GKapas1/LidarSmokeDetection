@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "protocol": "arc5_clean_external_test",
+  "roles": {
+    "train": [],
+    "selection": [],
+    "calibration": [],
+    "test": [
+      {
+        "chunk_index": 0,
+        "ranges": [
+          [
+            0,
+            500
+          ]
+        ]
+      },
+      {
+        "chunk_index": 1,
+        "ranges": [
+          [
+            0,
+            500
+          ]
+        ]
+      }
+    ]
+  },
+  "excluded": [],
+  "chunks": [
+    {
+      "index": 0,
+      "sha256": "245c107db6cc58815a1c38a6ceeef21e546223b4685d914018a53e595d541789"
+    },
+    {
+      "index": 1,
+      "sha256": "47f352c6b637a874c8cb38453d10cf10982790d987680c5e364622e1db10fc91"
+    }
+  ],
+  "manifest_sha256": "9870e9d8050d7b442164bcf67853c8b0419d3dfc05a38211fe6b98955bdafd89",
+  "split_sha256": "f1296b445228ee9aa40f0b0a576bd830bed8bfeea86aa0ab53cd0940c15e05ac"
+}

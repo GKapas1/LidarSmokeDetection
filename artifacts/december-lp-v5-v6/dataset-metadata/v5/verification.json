@@ -1,0 +1,43 @@
+{
+  ".": {
+    "changed_recordings": [
+      "slanted_clean",
+      "slanted_smoke"
+    ],
+    "split_targets_preserved": true
+  },
+  "arc6": {
+    "changed_recordings": [],
+    "split_targets_preserved": true
+  },
+  "arc5_clean": {
+    "changed_recordings": [],
+    "split_targets_preserved": true
+  },
+  "doorway": {
+    "slanted_smoke": {
+      "reviewed_doorway_returns": 138899,
+      "added_background_labels": 108903,
+      "doorway_training_returns": 59970,
+      "added_training_returns": 54788,
+      "by_part": {
+        "left_jamb": 54697,
+        "right_jamb": 42330,
+        "lintel": 38653,
+        "threshold": 3219
+      }
+    },
+    "slanted_clean": {
+      "reviewed_doorway_returns": 100658,
+      "added_background_labels": 0,
+      "doorway_training_returns": 31898,
+      "added_training_returns": 30329,
+      "by_part": {
+        "left_jamb": 36319,
+        "right_jamb": 44213,
+        "lintel": 17381,
+        "threshold": 2745
+      }
+    }
+  }
+}

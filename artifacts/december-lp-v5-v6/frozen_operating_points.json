@@ -1,0 +1,21 @@
+{
+  "target_car_selection_smoke_recall": 0.9,
+  "operating_points": {
+    "v5": {
+      "bundle_sha256": "4153808e20d135b5fc664099146bf6b513daf6b0ab1809f4ebc66c70ebe06128",
+      "car_split_sha256": "7563d3fe81ab547fe151207c1d2c66aaf078953620f53ebeb7b80b2e2f6c9cfa",
+      "threshold": 0.6202114820480347,
+      "selection_recall": 0.9000117633219621
+    },
+    "v6": {
+      "bundle_sha256": "9bd7af3a398f47e93c971f4afa1a1f6560a481f4614bd73863589bd8136d6e30",
+      "car_split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7",
+      "threshold": 0.5766763091087341,
+      "selection_recall": 0.9000298607403654
+    }
+  },
+  "external_split_sha256": {
+    "arc6": "cc2281a3cf5410349f19afafeda346d74d80242e1d43910e1876ce2867694388",
+    "arc5_clean": "17b71ec93091a5742745479d3c95887c3200a40248ae34e76eea0534e300c52e"
+  }
+}

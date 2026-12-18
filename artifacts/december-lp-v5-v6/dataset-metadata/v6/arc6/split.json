@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "protocol": "arc6_external_test",
+  "roles": {
+    "train": [],
+    "selection": [],
+    "calibration": [],
+    "test": [
+      {
+        "chunk_index": 0,
+        "ranges": [
+          [
+            0,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 1,
+        "ranges": [
+          [
+            0,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 2,
+        "ranges": [
+          [
+            0,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 3,
+        "ranges": [
+          [
+            0,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 4,
+        "ranges": [
+          [
+            0,
+            599
+          ]
+        ]
+      },
+      {
+        "chunk_index": 5,
+        "ranges": [
+          [
+            0,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 6,
+        "ranges": [
+          [
+            0,
+            10
+          ]
+        ]
+      }
+    ]
+  },
+  "excluded": [],
+  "chunks": [
+    {
+      "index": 0,
+      "sha256": "0def432e70afef1a590103217df40f1294333f63d081326b6123ed99e43c76ad"
+    },
+    {
+      "index": 1,
+      "sha256": "af8f59f5356868be2ff48d2f3bb1af7a39b9473a3e19a5e421e3f07064a16a6f"
+    },
+    {
+      "index": 2,
+      "sha256": "947a149db259b457d787f7dac68fbeb07bf17cc8e8aaee1c6728288ae73ab23a"
+    },
+    {
+      "index": 3,
+      "sha256": "da5fa092f5c2710f7f8c1d2400182cf9e5df985de10f8485341a29ce4ffb7a5e"
+    },
+    {
+      "index": 4,
+      "sha256": "812d664fb15d8168dd621a634c70bbcc8b1f8cba463710000e2f2bd55fb40c46"
+    },
+    {
+      "index": 5,
+      "sha256": "2284f0bda7e3f3608fe34cde8f0d9f013783fb46befdf1d7337cd7f8e8f82fae"
+    },
+    {
+      "index": 6,
+      "sha256": "3daf49af0ca24f52b9686dc5bdc71b06682b8c99ac4736478d1786984c9444a5"
+    }
+  ],
+  "manifest_sha256": "d201767559d32fff5af0113d6d4fffb6563f041d707ecdac563b43b98e41ae58",
+  "split_sha256": "d387c6d87a248e5c1fdf048c97c4ed38716f28730072b1257a0ed8ca052d4c3e"
+}

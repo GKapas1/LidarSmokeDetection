@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0",
+  "status": "complete",
+  "chunks": [
+    {
+      "path": "chunks/grandtour_ros1__2024-11-18-16-59-23__outdoor_clean_001.npz",
+      "sha256": "245c107db6cc58815a1c38a6ceeef21e546223b4685d914018a53e595d541789",
+      "frames": 500,
+      "points": 6565277,
+      "labels": {
+        "unimpacted": 6290759,
+        "smoke_impacted": 0,
+        "ignore": 274518
+      },
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-16-59-23",
+      "recording_id": "outdoor_clean_001",
+      "condition": "clean_control",
+      "split": "train",
+      "label_policy": "known_clean_range_valid_nonisolated_returns_are_unimpacted",
+      "source_time_selection_s": {
+        "start": 95.099752188,
+        "end": 144.99993825,
+        "end_is_last_frame_timestamp": true
+      },
+      "source_frame_index_first": 951,
+      "source_frame_index_last": 1450
+    },
+    {
+      "path": "chunks/grandtour_ros1__2024-11-18-16-59-23__outdoor_clean_002.npz",
+      "sha256": "47f352c6b637a874c8cb38453d10cf10982790d987680c5e364622e1db10fc91",
+      "frames": 500,
+      "points": 6813692,
+      "labels": {
+        "unimpacted": 6632585,
+        "smoke_impacted": 0,
+        "ignore": 181107
+      },
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-16-59-23",
+      "recording_id": "outdoor_clean_002",
+      "condition": "clean_control",
+      "split": "train",
+      "label_policy": "known_clean_range_valid_nonisolated_returns_are_unimpacted",
+      "source_time_selection_s": {
+        "start": 145.099778176,
+        "end": 194.999878407,
+        "end_is_last_frame_timestamp": true
+      },
+      "source_frame_index_first": 1451,
+      "source_frame_index_last": 1950
+    }
+  ],
+  "sources": {
+    "arc5_clean": [
+      "245c107db6cc58815a1c38a6ceeef21e546223b4685d914018a53e595d541789",
+      "47f352c6b637a874c8cb38453d10cf10982790d987680c5e364622e1db10fc91"
+    ]
+  },
+  "frames": 1000,
+  "points": 13378969
+}
