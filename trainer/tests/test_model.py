@@ -5,10 +5,32 @@ import unittest
 import torch
 from torch.nn import functional as F
 
-from smoke_trainer.models import GlobalPointNet, GlobalTemporalPointNet, LocalMLP, VoxelPointNet
+from smoke_trainer.models import GlobalPointNet, GlobalTemporalPointNet, LocalMLP, VoxelPointNet, create_model
 
 
 class ModelTests(unittest.TestCase):
+    def test_context_radius_controls_which_voxels_contribute(self):
+        params = {"point_widths": [1], "head_widths": [1]}
+        inputs = torch.tensor([
+            [0, 0, 0, 1, -3, 0, -4],
+            [0, 0, 0, 2, -1, 2, -2],
+            [0, 0, 0, 9, -3, 0, -1],
+        ], dtype=torch.float32)
+        for radius, expected in ((None, 3.0), (2, 4.0)):
+            with self.subTest(radius=radius):
+                model_params = params if radius is None else {**params, "context_radius_voxels": radius}
+                model = create_model("context_local_pointnet", 7, model_params)
+                with torch.no_grad():
+                    for layer in (model.encoder[0], model.head[0], model.head[-1]):
+                        layer.weight.fill_(1)
+                        layer.bias.zero_()
+                logits = model(inputs.requires_grad_())
+                self.assertEqual(float(logits[0].detach()), expected)
+                logits[0].backward()
+                self.assertEqual(float(inputs.grad[1, 3]), 1.0 if radius == 2 else 0.0)
+                self.assertEqual(float(inputs.grad[2, 3]), 0.0)
+                inputs.grad = None
+
     def test_voxel_pointnet_is_local_and_permutation_equivariant(self):
         torch.manual_seed(5)
         model = VoxelPointNet(5, (8, 12), (6,)).eval()

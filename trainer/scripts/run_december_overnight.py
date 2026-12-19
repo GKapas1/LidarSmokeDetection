@@ -18,6 +18,7 @@ from filelock import FileLock
 import torch
 
 from run_december_lp_comparison import dataset_split, paired_inputs, score, write_json
+from smoke_trainer import models
 from smoke_trainer.predict import SmokePredictor
 from smoke_trainer.schema import sha256_file
 from smoke_trainer.train import train_model
@@ -53,6 +54,12 @@ RECIPES = {
                                   "input_alignment": "tnet", "alignment_widths": [32, 64],
                                   "alignment_regularization": 0.001}},
 }
+SPATIAL_RECIPES = {
+    "lp-context60": RECIPES["lp-context60"],
+    "lp-12cm-context60": {"data": {"voxel_size_m": 0.12}, "model": {"context_radius_voxels": 2}},
+    "lp-12cm-context36": {"data": {"voxel_size_m": 0.12}},
+    "lp-context75": {"data": {"voxel_size_m": 0.25}},
+}
 
 
 def read(path):
@@ -76,10 +83,11 @@ def table(path, rows):
     temporary.replace(path)
 
 
-def prepare(data, root, device):
+def prepare(data, root, device, *, spatial=False):
     releases, bases, external = paired_inputs(data, root, device)
+    recipes = SPATIAL_RECIPES if spatial else RECIPES
     jobs = {}
-    for recipe, overrides in RECIPES.items():
+    for recipe, overrides in recipes.items():
         release = "v5" if recipe == "v5-baseline" else "v6"
         dataset, plan = releases[release]
         for seed in SEEDS:
@@ -89,11 +97,14 @@ def prepare(data, root, device):
             config["training"]["seed"] = seed
             jobs[f"{recipe}-{seed}"] = dict(recipe=recipe, seed=seed, release=release, config=config,
                 manifest_sha256=dataset.manifest_sha256, split_sha256=plan["split_sha256"])
-    freeze(root / "plan.json", dict(launcher_sha256=sha256_file(Path(__file__)),
-        jobs=jobs, seeds=list(SEEDS), screening_order=list(RECIPES),
-        target_recall=RECALL, promoted_challengers=3, controls=list(CONTROLS),
-        close_reference=CLOSE_REFERENCE, overall_reference=OVERALL_REFERENCE,
-        external={k: [d.manifest_sha256, p["split_sha256"]] for k, (d, p) in external.items()}))
+    plan = dict(launcher_sha256=sha256_file(Path(__file__)), jobs=jobs, seeds=list(SEEDS),
+        target_recall=RECALL, close_reference=CLOSE_REFERENCE, overall_reference=OVERALL_REFERENCE,
+        external={k: [d.manifest_sha256, p["split_sha256"]] for k, (d, p) in external.items()})
+    if spatial:
+        plan.update(study="spatial", recipes=list(recipes), model_source_sha256=sha256_file(Path(models.__file__)))
+    else:
+        plan.update(screening_order=list(recipes), promoted_challengers=3, controls=list(CONTROLS))
+    freeze(root / "plan.json", plan)
     return jobs, releases, external
 
 
@@ -147,6 +158,8 @@ def worker(root, name):
     batch = read(root / "plan.json")
     if batch["launcher_sha256"] != sha256_file(Path(__file__)):
         raise ValueError("The launcher changed during this batch. Restore the launch version to resume.")
+    if batch.get("study") == "spatial" and batch["model_source_sha256"] != sha256_file(Path(models.__file__)):
+        raise ValueError("The model source changed during this batch. Restore the launch version to resume.")
     job = batch["jobs"][name]
     config = job["config"]
     run = root / name
@@ -289,13 +302,15 @@ def keep_awake():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", type=Path, default=REPO / "data/training")
-    parser.add_argument("--output", type=Path, default=REPO / "runs/december-overnight")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--spatial", action="store_true", help="compare voxel size and context span on v6")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--job", help=argparse.SUPPRESS)
     args = parser.parse_args()
-    root = args.output.resolve()
+    default_run = "december-spatial" if args.spatial else "december-overnight"
+    root = (args.output or REPO / "runs" / default_run).resolve()
     if args.job:
         worker(root, args.job)
         return
@@ -306,12 +321,23 @@ def main():
     root.mkdir(exist_ok=True, parents=True)
     with FileLock(root / ".batch.lock", timeout=0), keep_awake():
         print("Verifying December releases and matched splits...", flush=True)
-        jobs, releases, external = prepare(args.data_root.resolve(), root, args.device)
+        jobs, releases, external = prepare(args.data_root.resolve(), root, args.device, spatial=args.spatial)
         if args.prepare_only:
-            print(f"Verified {len(RECIPES)} recipes. Batch plan: {root / 'plan.json'}")
+            print(f"Verified {len(jobs)} recipe/seed pairs. Batch plan: {root / 'plan.json'}")
             return
         (root / "logs").mkdir(exist_ok=True)
         results = {}
+        if args.spatial:
+            names = [f"{recipe}-{seed}" for seed in SEEDS for recipe in SPATIAL_RECIPES]
+            failed = stage(root, names, args.workers, results)
+            if failed:
+                raise RuntimeError(f"Jobs still failed after serial retry: {', '.join(failed)}. See logs and resume.")
+            ranking = rank(SPATIAL_RECIPES, SEEDS, results)
+            table(root / "ranking.csv", ranking)
+            winner = ranking[0]["recipe"]
+            evaluate(root, jobs, releases, external, names, results, winner, args.device)
+            print(f"Complete. Selection winner: {winner}. Results: {root}", flush=True)
+            return
         failed = stage(root, [f"{r}-{SEEDS[0]}" for r in RECIPES], args.workers, results)
         screened = [r for r in RECIPES if f"{r}-{SEEDS[0]}" in results]
         screen = rank(screened, SEEDS[:1], results)

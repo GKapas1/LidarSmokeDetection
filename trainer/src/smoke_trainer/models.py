@@ -202,16 +202,27 @@ class LocalPointNet(VoxelPointNet):
 
 
 class ContextVoxelPointNet(nn.Module):
-    """Label each central voxel using its own and its 26 neighbors' embeddings."""
+    """Label each central voxel using its own and nearby voxels' embeddings."""
 
-    def __init__(self, input_features: int, point_widths: Sequence[int], head_widths: Sequence[int]):
+    def __init__(
+        self,
+        input_features: int,
+        point_widths: Sequence[int],
+        head_widths: Sequence[int],
+        *,
+        context_radius_voxels: int = 1,
+    ):
         super().__init__()
         if input_features != 7:
             raise ValueError("context voxel model requires local XYZ, intensity and grid XYZ")
+        if type(context_radius_voxels) is not int or context_radius_voxels < 1:
+            raise ValueError("context_radius_voxels must be a positive integer")
         widths = _positive_widths("point_widths", point_widths)
         self.encoder = _mlp(4, widths)
         self.head = _mlp(self.head_inputs * widths[-1], _positive_widths("head_widths", head_widths), final_width=1)
-        self.register_buffer("offsets", torch.cartesian_prod(*(torch.arange(-1, 2) for _ in range(3))))
+        self.context_radius_voxels = context_radius_voxels
+        axis = torch.arange(-context_radius_voxels, context_radius_voxels + 1)
+        self.register_buffer("offsets", torch.cartesian_prod(axis, axis, axis))
 
     head_inputs = 2
 
@@ -228,8 +239,9 @@ class ContextVoxelPointNet(nn.Module):
         pooled = embeddings.new_full((len(coordinates), embeddings.shape[1]), -torch.inf)
         pooled = pooled.scatter_reduce(0, inverse[:, None].expand_as(embeddings), embeddings, reduce="amax", include_self=True)
         # Shift into a padded positive grid to avoid collisions at grid edges.
-        origin = coordinates.min(dim=0).values - 1
-        extent = coordinates.max(dim=0).values - origin + 2
+        radius = self.context_radius_voxels
+        origin = coordinates.min(dim=0).values - radius
+        extent = coordinates.max(dim=0).values - origin + radius + 1
         if float(extent.double().prod()) >= 2**63:
             raise ValueError("voxel grid is too large for integer lookup")
         strides = torch.stack((extent[1] * extent[2], extent[2], extent.new_ones(())))
@@ -245,7 +257,7 @@ class ContextVoxelPointNet(nn.Module):
 
 
 class ContextLocalPointNet(ContextVoxelPointNet):
-    """Score individual points with central voxel and 30 cm neighborhood context."""
+    """Score individual points with central voxel and neighborhood context."""
 
     head_inputs = 3
 
@@ -356,9 +368,15 @@ def create_model(name: str, input_features: int, parameters: dict) -> nn.Module:
     if name == "local_pointnet":
         return LocalPointNet(input_features, parameters["point_widths"], parameters["head_widths"])
     if name == "context_voxel_pointnet":
-        return ContextVoxelPointNet(input_features, parameters["point_widths"], parameters["head_widths"])
+        return ContextVoxelPointNet(
+            input_features, parameters["point_widths"], parameters["head_widths"],
+            context_radius_voxels=parameters.get("context_radius_voxels", 1),
+        )
     if name == "context_local_pointnet":
-        return ContextLocalPointNet(input_features, parameters["point_widths"], parameters["head_widths"])
+        return ContextLocalPointNet(
+            input_features, parameters["point_widths"], parameters["head_widths"],
+            context_radius_voxels=parameters.get("context_radius_voxels", 1),
+        )
     if name == "global_pointnet":
         return GlobalPointNet(
             input_features,

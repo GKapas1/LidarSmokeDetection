@@ -1,5 +1,43 @@
 # December overnight training batch
 
+## Spatial follow-up
+
+The December comparison changed voxel size and neighborhood span together. The
+spatial follow-up trains four v6 recipes on all three original seeds, for **12
+runs**. All four use the same train, selection, calibration, and test assignments.
+Training uses the December v6 release, including the revised Slanted clean labels.
+The saved split keeps Tree smoke and clean recordings for car testing. ARC6 and
+clean ARC5 are external evaluation sets. Both v5 and v6 releases must be present
+because the preflight verifies their matched splits and external datasets.
+
+| Voxel size | Neighborhood | Span per axis | Purpose |
+| --- | --- | --- | --- |
+| 20 cm | 3 × 3 × 3 | 60 cm | Repeat the previous selection winner |
+| 12 cm | 5 × 5 × 5 | 60 cm | Compare finer voxels at the same nominal span |
+| 12 cm | 3 × 3 × 3 | 36 cm | Compare shorter context at the same voxel size |
+| 25 cm | 3 × 3 × 3 | 75 cm | Test whether the trend continues beyond 60 cm |
+
+Pull the commit containing this follow-up on the Windows CUDA PC. With the same
+extracted releases from the previous batch, run from the repository root:
+
+```powershell
+& .\.venv\Scripts\python.exe -u .\trainer\scripts\run_december_overnight.py --spatial --workers 2
+```
+
+Use the same command to resume. Add `--prepare-only` to verify the data and save
+the plan without training. The 5 × 5 × 5 neighborhood uses more GPU memory. The
+runner retries failed jobs serially, and `--workers 1` is available for resuming.
+Results go to `runs\december-spatial`, with all 12 operating points frozen at
+90% car-selection recall and 36 evaluations across car test, ARC6, and clean ARC5.
+Use `selection.csv`, `ranking.csv`, `heldout.csv`, `frozen_finalists.json`, and
+`plan.json` to compare against the original batch. The previously examined held-out
+sets support a follow-up comparison. Confirmation on an independent outdoor wake
+would require another recording.
+After choosing a recipe, a final model can be trained with the Tree test recordings
+added to training. Its car performance would then need a new independent test recording.
+
+## Original screening batch
+
 The batch screens 16 recipes on the December data, repeats five on two additional seeds, and evaluates all five frozen finalists on held-out data. It schedules **26 training runs**. Both baseline controls are retrained alongside the challengers. All runs use matched recording and frame assignments, the same calibration partition, and the same early-stopping rule. Two workers share the Windows GPU by default.
 
 ## Start on the Windows training PC
