@@ -1,0 +1,44 @@
+{
+  "bundle_sha256": "0c1d13dd5caa85016c96792e244dc75dfab469525be1bd4d8d337a61a20fa543",
+  "threshold": 0.5691483616828918,
+  "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7",
+  "report": {
+    "frames": 760,
+    "threshold": 0.5691483616828918,
+    "average_precision": 0.896980780047405,
+    "smoke_points": 67017,
+    "background_points": 9720808,
+    "true_positive": 55409,
+    "false_positive": 6652,
+    "recall": 0.8267902174075235,
+    "precision": 0.8928151334976877,
+    "false_alarms_per_million_background_returns": 684.3052552833057,
+    "close_dim_clean": {
+      "smoke_points": 0,
+      "background_points": 153930,
+      "true_positive": 0,
+      "false_positive": 1686,
+      "recall": null,
+      "precision": 0.0,
+      "false_alarms_per_million_background_returns": 10953.030598323914
+    },
+    "close_dim_smoke": {
+      "smoke_points": 65460,
+      "background_points": 0,
+      "true_positive": 54884,
+      "false_positive": 0,
+      "recall": 0.8384356859150627,
+      "precision": 1.0,
+      "false_alarms_per_million_background_returns": null
+    },
+    "smoke_ge5m": {
+      "smoke_points": 0,
+      "background_points": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "recall": null,
+      "precision": null,
+      "false_alarms_per_million_background_returns": null
+    }
+  }
+}

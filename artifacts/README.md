@@ -13,3 +13,4 @@ environments must not be committed.
 - [Car options and ARC6 comparison](car-options-arc6-20261127/README.md): all 32 L1, G1, GT, and local voxel experiments, with checkpoints, training histories, calibration plots, and car and ARC6 test results.
 - [Nine-run voxel study](voxel-study-v1/README.md): baseline, interleaved, and context variants across three seeds, with checkpoints and car and stationary reports.
 - [December LP-30cm v5–v6 comparison](december-lp-v5-v6/README.md): trained models and frozen car, ARC6, and ARC5 evaluations.
+- [December overnight comparison](december-overnight-20261219/README.md): 26 runs and frozen held-out results for the five finalists.

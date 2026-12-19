@@ -1,0 +1,9 @@
+{
+  "recipes": [
+    "v6-baseline",
+    "v5-baseline",
+    "global-pointnet",
+    "lp-context60",
+    "lp-context45"
+  ]
+}

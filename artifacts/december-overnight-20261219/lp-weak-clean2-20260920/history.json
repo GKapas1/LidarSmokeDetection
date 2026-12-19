@@ -1,0 +1,223 @@
+[
+  {
+    "epoch": 1,
+    "training_loss": 0.19721394287830626,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1338,
+    "training_points": 15127080,
+    "selection_mean_domain_ap": 0.601181974127763,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1472091
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1338
+    }
+  },
+  {
+    "epoch": 2,
+    "training_loss": 0.15805315747760626,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1333,
+    "training_points": 15066727,
+    "selection_mean_domain_ap": 0.3843489471631266,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1499012
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1333
+    }
+  },
+  {
+    "epoch": 3,
+    "training_loss": 0.13801338238935948,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1328,
+    "training_points": 15031795,
+    "selection_mean_domain_ap": 0.7947251076558389,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1457939
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1328
+    }
+  },
+  {
+    "epoch": 4,
+    "training_loss": 0.12965080599944145,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1329,
+    "training_points": 15021198,
+    "selection_mean_domain_ap": 0.832254962910521,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1470952
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1329
+    }
+  },
+  {
+    "epoch": 5,
+    "training_loss": 0.13744893067349054,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1333,
+    "training_points": 15113116,
+    "selection_mean_domain_ap": 0.6747049659475988,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1482131
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1333
+    }
+  },
+  {
+    "epoch": 6,
+    "training_loss": 0.12174858070566125,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1327,
+    "training_points": 15041816,
+    "selection_mean_domain_ap": 0.442784720278496,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1486847
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1327
+    }
+  },
+  {
+    "epoch": 7,
+    "training_loss": 0.1284797062910552,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1330,
+    "training_points": 15069419,
+    "selection_mean_domain_ap": 0.8996718916093879,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1455955
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1330
+    }
+  },
+  {
+    "epoch": 8,
+    "training_loss": 0.11164308523861788,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1329,
+    "training_points": 14999879,
+    "selection_mean_domain_ap": 0.9365925451692135,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1451859
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1329
+    }
+  },
+  {
+    "epoch": 9,
+    "training_loss": 0.10558077801212123,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1326,
+    "training_points": 14955520,
+    "selection_mean_domain_ap": 0.8058290384764357,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1444022
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1326
+    }
+  },
+  {
+    "epoch": 10,
+    "training_loss": 0.11108455520724277,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1334,
+    "training_points": 15147858,
+    "selection_mean_domain_ap": 0.6276629972376183,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1459852
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1334
+    }
+  },
+  {
+    "epoch": 11,
+    "training_loss": 0.10757126696923584,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1320,
+    "training_points": 14924709,
+    "selection_mean_domain_ap": 0.9166933989892933,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1452259
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1320
+    }
+  },
+  {
+    "epoch": 12,
+    "training_loss": 0.1055280660603411,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1321,
+    "training_points": 14975753,
+    "selection_mean_domain_ap": 0.689777925683577,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1461772
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1321
+    }
+  },
+  {
+    "epoch": 13,
+    "training_loss": 0.1020798574032822,
+    "training_alignment_loss": 0.0,
+    "training_frames": 1338,
+    "training_points": 15062079,
+    "selection_mean_domain_ap": 0.9147302552592036,
+    "stopped_for_budget": false,
+    "augmentation": {
+      "copied_smoke_points": 0,
+      "masked_context_points": 0,
+      "weak_clean_points_upweighted": 1460755
+    },
+    "training_frames_by_domain": {
+      "car_ros2": 1338
+    }
+  }
+]

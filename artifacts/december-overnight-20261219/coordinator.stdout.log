@@ -1,0 +1,99 @@
+Verifying December releases and matched splits...
+Starting v6-baseline-20260920Starting v5-baseline-20260920
+
+Starting lp-context45-20260920
+Finished v5-baseline-20260920, selection cost 1.062
+Starting lp-weak-clean2-20260920
+Finished v6-baseline-20260920, selection cost 1.000
+Starting lp-distant-20260920
+Finished lp-context45-20260920, selection cost 0.313
+Starting lp-pos4-20260920
+Finished lp-weak-clean2-20260920, selection cost 1.349
+Starting lv-context30-20260920
+Finished lp-pos4-20260920, selection cost 1.384
+Starting lp-context225mm-20260920
+Finished lp-distant-20260920, selection cost 1.084
+Starting lp-pos12-20260920
+Finished lv-context30-20260920, selection cost 1.097
+Starting lp-lr-half-20260920
+Finished lp-context225mm-20260920, selection cost 5.183
+Starting lp-wide-20260920
+Finished lp-pos12-20260920, selection cost 1.653
+Starting lp-geometry-20260920
+Finished lp-lr-half-20260920, selection cost 2.008
+Starting lp-distant-weak2-20260920
+Finished lp-wide-20260920, selection cost 1.080
+Starting lp-context60-20260920
+Finished lp-geometry-20260920, selection cost 64.513
+Starting lp-time-thinning-20260920
+Finished lp-distant-weak2-20260920, selection cost 1.551
+Starting global-pointnet-20260920
+Finished lp-context60-20260920, selection cost 0.191
+Finished lp-time-thinning-20260920, selection cost 1.034
+Finished global-pointnet-20260920, selection cost 0.098
+Starting v6-baseline-20260921
+Starting v5-baseline-20260921
+Starting global-pointnet-20260921
+Finished v5-baseline-20260921, selection cost 1.800
+Starting lp-context60-20260921
+Finished v6-baseline-20260921, selection cost 0.967
+Starting lp-context45-20260921
+Finished global-pointnet-20260921, selection cost 0.081
+Starting v6-baseline-20260922
+Finished lp-context60-20260921, selection cost 0.255
+Starting v5-baseline-20260922
+Finished lp-context45-20260921, selection cost 0.369
+Starting global-pointnet-20260922
+Finished v6-baseline-20260922, selection cost 1.107
+Starting lp-context60-20260922
+Finished global-pointnet-20260922, selection cost 0.720
+Starting lp-context45-20260922
+Finished v5-baseline-20260922, selection cost 1.145
+Finished lp-context45-20260922, selection cost 0.312
+Finished lp-context60-20260922, selection cost 0.159
+Evaluating lp-context60-20260920 on car_test
+Evaluating lp-context60-20260920 on arc6
+Evaluating lp-context60-20260920 on arc5_clean
+Evaluating lp-context60-20260921 on car_test
+Evaluating lp-context60-20260921 on arc6
+Evaluating lp-context60-20260921 on arc5_clean
+Evaluating lp-context60-20260922 on car_test
+Evaluating lp-context60-20260922 on arc6
+Evaluating lp-context60-20260922 on arc5_clean
+Evaluating v6-baseline-20260920 on car_test
+Evaluating v6-baseline-20260920 on arc6
+Evaluating v6-baseline-20260920 on arc5_clean
+Evaluating v6-baseline-20260921 on car_test
+Evaluating v6-baseline-20260921 on arc6
+Evaluating v6-baseline-20260921 on arc5_clean
+Evaluating v6-baseline-20260922 on car_test
+Evaluating v6-baseline-20260922 on arc6
+Evaluating v6-baseline-20260922 on arc5_clean
+Evaluating v5-baseline-20260920 on car_test
+Evaluating v5-baseline-20260920 on arc6
+Evaluating v5-baseline-20260920 on arc5_clean
+Evaluating v5-baseline-20260921 on car_test
+Evaluating v5-baseline-20260921 on arc6
+Evaluating v5-baseline-20260921 on arc5_clean
+Evaluating v5-baseline-20260922 on car_test
+Evaluating v5-baseline-20260922 on arc6
+Evaluating v5-baseline-20260922 on arc5_clean
+Evaluating global-pointnet-20260920 on car_test
+Evaluating global-pointnet-20260920 on arc6
+Evaluating global-pointnet-20260920 on arc5_clean
+Evaluating global-pointnet-20260921 on car_test
+Evaluating global-pointnet-20260921 on arc6
+Evaluating global-pointnet-20260921 on arc5_clean
+Evaluating global-pointnet-20260922 on car_test
+Evaluating global-pointnet-20260922 on arc6
+Evaluating global-pointnet-20260922 on arc5_clean
+Evaluating lp-context45-20260920 on car_test
+Evaluating lp-context45-20260920 on arc6
+Evaluating lp-context45-20260920 on arc5_clean
+Evaluating lp-context45-20260921 on car_test
+Evaluating lp-context45-20260921 on arc6
+Evaluating lp-context45-20260921 on arc5_clean
+Evaluating lp-context45-20260922 on car_test
+Evaluating lp-context45-20260922 on arc6
+Evaluating lp-context45-20260922 on arc5_clean
+Complete. Selection winner: lp-context60. Results: C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\december-overnight

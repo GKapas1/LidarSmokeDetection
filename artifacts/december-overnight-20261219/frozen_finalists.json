@@ -1,0 +1,66 @@
+{
+  "winner": "lp-context60",
+  "target_recall": 0.9,
+  "models": {
+    "lp-context60-20260920": {
+      "bundle_sha256": "0404a4ca5d876cbb323a7495a9d8804dceaad60434ceddf4b0ff59c587949016",
+      "threshold": 0.9360694885253906
+    },
+    "lp-context60-20260921": {
+      "bundle_sha256": "0c999e15f2a1d11837757c94647b48019c2f11bcab86ac384803393ebc0d0c53",
+      "threshold": 0.8656755685806274
+    },
+    "lp-context60-20260922": {
+      "bundle_sha256": "fbd6f0f920dd4b2df51da867dfc81440b32449ccb5f17ed0af3565b9da36e79b",
+      "threshold": 0.9431397914886475
+    },
+    "v6-baseline-20260920": {
+      "bundle_sha256": "9bd7af3a398f47e93c971f4afa1a1f6560a481f4614bd73863589bd8136d6e30",
+      "threshold": 0.5766763091087341
+    },
+    "v6-baseline-20260921": {
+      "bundle_sha256": "16782a2c52ee6c2257a5df7206f3968ee6d87a33a35d4a02a1d916e7508de52f",
+      "threshold": 0.5663327574729919
+    },
+    "v6-baseline-20260922": {
+      "bundle_sha256": "0c1d13dd5caa85016c96792e244dc75dfab469525be1bd4d8d337a61a20fa543",
+      "threshold": 0.5691483616828918
+    },
+    "v5-baseline-20260920": {
+      "bundle_sha256": "4153808e20d135b5fc664099146bf6b513daf6b0ab1809f4ebc66c70ebe06128",
+      "threshold": 0.6202114820480347
+    },
+    "v5-baseline-20260921": {
+      "bundle_sha256": "eefc2fa4c6d46bb42a77fe33e55922e7246d06df558ada4660c99f98c1db8d66",
+      "threshold": 0.5428757071495056
+    },
+    "v5-baseline-20260922": {
+      "bundle_sha256": "8d0df6a015f22db10a8075d82308a5c686899c674e3bdb1ef34c388168709b17",
+      "threshold": 0.5790331959724426
+    },
+    "global-pointnet-20260920": {
+      "bundle_sha256": "c050dd1ca231a5a34945622dc6bd24574766e2622e3068435e1a8c9cb691051f",
+      "threshold": 0.7551774382591248
+    },
+    "global-pointnet-20260921": {
+      "bundle_sha256": "f602b59db1aa7bd1fe1eb470bd968d36ceaba54dabf52ebccb1286ff57fd59f3",
+      "threshold": 0.889234185218811
+    },
+    "global-pointnet-20260922": {
+      "bundle_sha256": "0d2efd6ce7ddb3a01d7f57b3fe759a1fc90030f769f736f9bec5187ee001a3ff",
+      "threshold": 0.5805015563964844
+    },
+    "lp-context45-20260920": {
+      "bundle_sha256": "c1eb83e89d8aece435cd32af034922c45a3059ef4a862331a8be7d7c050ea4b9",
+      "threshold": 0.8412255048751831
+    },
+    "lp-context45-20260921": {
+      "bundle_sha256": "1c58a5cbf0d31d47767e11447aa4957ac78fd973bfa3fd20e60e9f9f82f96c2c",
+      "threshold": 0.8401278853416443
+    },
+    "lp-context45-20260922": {
+      "bundle_sha256": "cac45a6632855789916ef78f628843a7be96323f4e1a2dbb9b900564246af4a8",
+      "threshold": 0.8217106461524963
+    }
+  }
+}
