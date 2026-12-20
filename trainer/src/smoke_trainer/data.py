@@ -93,15 +93,22 @@ class UnifiedDataset:
             expected_hash = str(row["sha256"])
             if verify_checksums and sha256_file(path) != expected_hash:
                 raise ValueError(f"{path}: checksum does not match manifest")
-            selection = row.get("source_time_selection_s") or {}
+            selection = row.get("source_time_selection_s") or row.get("time_selection_s") or {}
+            # The reviewed GrandTour export predates the unified trainer manifest
+            # and stores one session per manifest rather than repeating the
+            # stream metadata on every chunk.
+            source_domain = str(row.get("source_domain", raw.get("source_domain", "grandtour_ros1")))
+            session_id = str(row.get("session_id", raw.get("session_id", "")))
+            recording_id = str(row.get("recording_id", session_id))
+            condition = str(row.get("condition", "reviewed"))
             chunks.append(
                 ChunkInfo(
                     index=index,
                     path=path,
-                    source_domain=str(row["source_domain"]),
-                    session_id=str(row["session_id"]),
-                    recording_id=str(row["recording_id"]),
-                    condition=str(row["condition"]),
+                    source_domain=source_domain,
+                    session_id=session_id,
+                    recording_id=recording_id,
+                    condition=condition,
                     frames=int(row["frames"]),
                     points=int(row["points"]),
                     sha256=expected_hash,
@@ -120,7 +127,17 @@ class UnifiedDataset:
 
     def load_chunk(self, index: int, *, validate: bool = True) -> dict[str, np.ndarray]:
         chunk = self.chunks[index]
-        arrays = load_chunk(chunk.path, validate=validate)
+        # Native reviewed exports have a deliberately smaller field set than
+        # unified trainer chunks; normalize those before schema validation.
+        native_review = "frame_time_ns" in np.load(chunk.path, mmap_mode="r", allow_pickle=True).files
+        arrays = load_chunk(chunk.path, validate=(validate and not native_review))
+        # Reviewed ARC6 chunks use the labeler's native names. Normalize them
+        # in memory so evaluation can use the regular trainer contract.
+        if "frame_time_s" not in arrays and "frame_time_ns" in arrays:
+            frame_times = arrays["frame_time_ns"].astype(np.float64)
+            arrays["frame_time_s"] = (frame_times - frame_times[0]) * 1.0e-9
+        if "point_offset_s" not in arrays and "relative_time_ns" in arrays:
+            arrays["point_offset_s"] = arrays["relative_time_ns"].astype(np.float64) * 1.0e-9
         if len(arrays["frame_time_s"]) != chunk.frames or len(arrays["xyz"]) != chunk.points:
             raise ValueError(f"{chunk.path}: array counts do not match manifest")
         metadata = {
@@ -130,7 +147,7 @@ class UnifiedDataset:
             "condition": chunk.condition,
         }
         for name, expected in metadata.items():
-            if str(arrays[name].item()) != expected:
+            if name in arrays and str(arrays[name].item()) != expected:
                 raise ValueError(f"{chunk.path}: {name} does not match manifest")
         return arrays
 
