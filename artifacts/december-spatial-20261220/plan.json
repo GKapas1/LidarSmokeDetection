@@ -1,0 +1,610 @@
+{
+  "launcher_sha256": "764bb2980caa5b19b996685a569eb7d805786652a94fdf1b68b33bfdc696b556",
+  "jobs": {
+    "lp-context60-20260920": {
+      "recipe": "lp-context60",
+      "seed": 20260920,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.2,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260920,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-context60-20260921": {
+      "recipe": "lp-context60",
+      "seed": 20260921,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.2,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260921,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-context60-20260922": {
+      "recipe": "lp-context60",
+      "seed": 20260922,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.2,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260922,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-12cm-context60-20260920": {
+      "recipe": "lp-12cm-context60",
+      "seed": 20260920,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ],
+          "context_radius_voxels": 2
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.12,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260920,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-12cm-context60-20260921": {
+      "recipe": "lp-12cm-context60",
+      "seed": 20260921,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ],
+          "context_radius_voxels": 2
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.12,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260921,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-12cm-context60-20260922": {
+      "recipe": "lp-12cm-context60",
+      "seed": 20260922,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ],
+          "context_radius_voxels": 2
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.12,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260922,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-12cm-context36-20260920": {
+      "recipe": "lp-12cm-context36",
+      "seed": 20260920,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.12,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260920,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-12cm-context36-20260921": {
+      "recipe": "lp-12cm-context36",
+      "seed": 20260921,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.12,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260921,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-12cm-context36-20260922": {
+      "recipe": "lp-12cm-context36",
+      "seed": 20260922,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.12,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260922,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-context75-20260920": {
+      "recipe": "lp-context75",
+      "seed": 20260920,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.25,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260920,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-context75-20260921": {
+      "recipe": "lp-context75",
+      "seed": 20260921,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.25,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260921,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    },
+    "lp-context75-20260922": {
+      "recipe": "lp-context75",
+      "seed": 20260922,
+      "release": "v6",
+      "config": {
+        "model": {
+          "name": "context_local_pointnet",
+          "adapter": "context_voxel_points",
+          "point_widths": [
+            64,
+            128
+          ],
+          "head_widths": [
+            64
+          ]
+        },
+        "data": {
+          "manifest": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\dataset_manifest.json",
+          "split": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\matched_split.json",
+          "point_validity": "finite_nonzero_xyz_and_intensity",
+          "verify_checksums": true,
+          "voxel_size_m": 0.25,
+          "history_length": 5,
+          "maximum_time_gap_s": 0.25
+        },
+        "training": {
+          "seed": 20260922,
+          "device": "cuda",
+          "epochs": 30,
+          "learning_rate": 0.001,
+          "weight_decay": 0.0001,
+          "positive_weight": 8.0,
+          "patience": 5,
+          "max_hours": 4.0,
+          "max_optimizer_steps_per_epoch": 1400,
+          "yaw_augmentation_deg": 180.0,
+          "pitch_augmentation_deg": 0.0,
+          "roll_augmentation_deg": 0.0,
+          "frame_sampling": "interleaved"
+        },
+        "output": {
+          "root": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\december-spatial"
+        },
+        "config_path": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\data\\training\\car_dec2026_v6\\lp-30cm.toml"
+      },
+      "manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+      "split_sha256": "00365d59d1250395f521c280ad05d848a416951fdd37ce96ed1443629482caf7"
+    }
+  },
+  "seeds": [
+    20260920,
+    20260921,
+    20260922
+  ],
+  "target_recall": 0.9,
+  "close_reference": 4278.175061674421,
+  "overall_reference": 1483.2833442261522,
+  "external": {
+    "arc6": [
+      "d201767559d32fff5af0113d6d4fffb6563f041d707ecdac563b43b98e41ae58",
+      "cc2281a3cf5410349f19afafeda346d74d80242e1d43910e1876ce2867694388"
+    ],
+    "arc5_clean": [
+      "9870e9d8050d7b442164bcf67853c8b0419d3dfc05a38211fe6b98955bdafd89",
+      "17b71ec93091a5742745479d3c95887c3200a40248ae34e76eea0534e300c52e"
+    ]
+  },
+  "study": "spatial",
+  "recipes": [
+    "lp-context60",
+    "lp-12cm-context60",
+    "lp-12cm-context36",
+    "lp-context75"
+  ],
+  "model_source_sha256": "261f10a3c6c99caef5e6517dc72db6cc80503a9d00f629f5f8b1fc59e1a66c61"
+}

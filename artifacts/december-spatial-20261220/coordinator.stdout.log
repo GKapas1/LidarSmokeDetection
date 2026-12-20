@@ -1,0 +1,62 @@
+Verifying December releases and matched splits...
+Starting lp-context60-20260920Starting lp-12cm-context60-20260920
+
+Starting lp-12cm-context36-20260920
+Finished lp-12cm-context60-20260920, selection cost 0.044
+Starting lp-context75-20260920
+Finished lp-context60-20260920, selection cost 0.191
+Starting lp-context60-20260921
+Finished lp-12cm-context36-20260920, selection cost 0.543
+Starting lp-12cm-context60-20260921
+Finished lp-context75-20260920, selection cost 0.241
+Starting lp-12cm-context36-20260921
+Finished lp-context60-20260921, selection cost 0.255
+Starting lp-context75-20260921
+Finished lp-12cm-context60-20260921, selection cost 0.110
+Starting lp-context60-20260922
+Finished lp-12cm-context36-20260921, selection cost 0.414
+Starting lp-12cm-context60-20260922
+Finished lp-context75-20260921, selection cost 0.193
+Starting lp-12cm-context36-20260922
+Finished lp-context60-20260922, selection cost 0.159
+Starting lp-context75-20260922
+Finished lp-12cm-context60-20260922, selection cost 0.079
+Finished lp-12cm-context36-20260922, selection cost 0.566
+Finished lp-context75-20260922, selection cost 0.207
+Evaluating lp-context60-20260920 on car_test
+Evaluating lp-context60-20260920 on arc6
+Evaluating lp-context60-20260920 on arc5_clean
+Evaluating lp-12cm-context60-20260920 on car_test
+Evaluating lp-12cm-context60-20260920 on arc6
+Evaluating lp-12cm-context60-20260920 on arc5_clean
+Evaluating lp-12cm-context36-20260920 on car_test
+Evaluating lp-12cm-context36-20260920 on arc6
+Evaluating lp-12cm-context36-20260920 on arc5_clean
+Evaluating lp-context75-20260920 on car_test
+Evaluating lp-context75-20260920 on arc6
+Evaluating lp-context75-20260920 on arc5_clean
+Evaluating lp-context60-20260921 on car_test
+Evaluating lp-context60-20260921 on arc6
+Evaluating lp-context60-20260921 on arc5_clean
+Evaluating lp-12cm-context60-20260921 on car_test
+Evaluating lp-12cm-context60-20260921 on arc6
+Evaluating lp-12cm-context60-20260921 on arc5_clean
+Evaluating lp-12cm-context36-20260921 on car_test
+Evaluating lp-12cm-context36-20260921 on arc6
+Evaluating lp-12cm-context36-20260921 on arc5_clean
+Evaluating lp-context75-20260921 on car_test
+Evaluating lp-context75-20260921 on arc6
+Evaluating lp-context75-20260921 on arc5_clean
+Evaluating lp-context60-20260922 on car_test
+Evaluating lp-context60-20260922 on arc6
+Evaluating lp-context60-20260922 on arc5_clean
+Evaluating lp-12cm-context60-20260922 on car_test
+Evaluating lp-12cm-context60-20260922 on arc6
+Evaluating lp-12cm-context60-20260922 on arc5_clean
+Evaluating lp-12cm-context36-20260922 on car_test
+Evaluating lp-12cm-context36-20260922 on arc6
+Evaluating lp-12cm-context36-20260922 on arc5_clean
+Evaluating lp-context75-20260922 on car_test
+Evaluating lp-context75-20260922 on arc6
+Evaluating lp-context75-20260922 on arc5_clean
+Complete. Selection winner: lp-12cm-context60. Results: C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\december-spatial

@@ -1,0 +1,54 @@
+{
+  "winner": "lp-12cm-context60",
+  "target_recall": 0.9,
+  "models": {
+    "lp-context60-20260920": {
+      "bundle_sha256": "0404a4ca5d876cbb323a7495a9d8804dceaad60434ceddf4b0ff59c587949016",
+      "threshold": 0.9360694885253906
+    },
+    "lp-12cm-context60-20260920": {
+      "bundle_sha256": "47884ef143b0358964f12abcfbd70bf0befad000bd91cb986d42a23e125c871b",
+      "threshold": 0.9691042304039001
+    },
+    "lp-12cm-context36-20260920": {
+      "bundle_sha256": "5e9abdaff1dd8d71e3701abe126ba7b32bfa006382988f2c47e5e6ebe5970fe7",
+      "threshold": 0.7541162967681885
+    },
+    "lp-context75-20260920": {
+      "bundle_sha256": "6797862066f4e2eee3ba94912acf16ecdf09900b476df1b8f1f8c7dd280ed090",
+      "threshold": 0.9733248949050903
+    },
+    "lp-context60-20260921": {
+      "bundle_sha256": "0c999e15f2a1d11837757c94647b48019c2f11bcab86ac384803393ebc0d0c53",
+      "threshold": 0.8656755685806274
+    },
+    "lp-12cm-context60-20260921": {
+      "bundle_sha256": "89a3f6d5659ba999862928db9fbb7f04bf2f2d36f3032880f3418fb11b22973b",
+      "threshold": 0.9796333909034729
+    },
+    "lp-12cm-context36-20260921": {
+      "bundle_sha256": "5a48d2d90b2cbaf66b01d1b880e91007e50b84af387903929fb860cff93377a7",
+      "threshold": 0.7795857191085815
+    },
+    "lp-context75-20260921": {
+      "bundle_sha256": "84f21be37725f54a25dfec493bb65aa9abb3eaef5c522dd65c5ec85a19b1e919",
+      "threshold": 0.9708291292190552
+    },
+    "lp-context60-20260922": {
+      "bundle_sha256": "fbd6f0f920dd4b2df51da867dfc81440b32449ccb5f17ed0af3565b9da36e79b",
+      "threshold": 0.9431397914886475
+    },
+    "lp-12cm-context60-20260922": {
+      "bundle_sha256": "7dbbd43dd8f42887bcbc34f0d9f780ce5af653129c0238153392b59c032da628",
+      "threshold": 0.9473367929458618
+    },
+    "lp-12cm-context36-20260922": {
+      "bundle_sha256": "2e61f4b5f04a6e15692e9907997c1de514af026c30b06d8403a649ba449f96b0",
+      "threshold": 0.7488662004470825
+    },
+    "lp-context75-20260922": {
+      "bundle_sha256": "16b3a8e224896ad87bc2a2ee322c1c6c149aced9eff6aa74a40b442dd5ca9ca3",
+      "threshold": 0.9782138466835022
+    }
+  }
+}
