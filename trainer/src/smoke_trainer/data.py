@@ -419,7 +419,12 @@ def temporal_target_refs(
     targets = []
     for chunk_index, indices in grouped.items():
         with np.load(dataset.chunks[chunk_index].path, allow_pickle=False) as arrays:
-            windows = _window_indices(indices, arrays["frame_time_s"], history_length, maximum_time_gap_s)
+            if "frame_time_s" in arrays:
+                timestamps = arrays["frame_time_s"]
+            else:
+                times_ns = arrays["frame_time_ns"].astype(np.float64)
+                timestamps = (times_ns - times_ns[0]) * 1.0e-9
+            windows = _window_indices(indices, timestamps, history_length, maximum_time_gap_s)
             targets.extend(FrameRef(chunk_index, window[-1]) for window in windows)
     return targets
 

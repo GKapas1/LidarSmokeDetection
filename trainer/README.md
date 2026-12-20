@@ -10,6 +10,10 @@ The models are the L1 local voxel baseline, G1 global single-scan
 PointNet-style classifier, GT global temporal PointNet-GRU classifier, LV local
 voxel PointNet, and LP local per-point PointNet.
 
+For the proposed 100-fit reviewed-data study, including correction and growth,
+see [overnight experiment instructions](REVIEWED_OVERNIGHT_100.md). The study
+requires a new coordinator before it can be launched.
+
 ## Environment
 
 Use a stable Python 3.11 or newer release. Create an environment in the repository
