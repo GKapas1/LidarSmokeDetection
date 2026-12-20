@@ -1,0 +1,644 @@
+{
+  "schema_version": "1.0",
+  "status": "complete",
+  "chunks": [
+    {
+      "path": "chunks/000_corridor_clean_moving1.npz",
+      "sha256": "6ec73f308413ac2861d0cef487307b200d665711ab8f187fe22ca390546efbfc",
+      "frames": 476,
+      "points": 9516960,
+      "labels": {
+        "unimpacted": 8989272,
+        "smoke_impacted": 0,
+        "ignore": 527688
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "corridor_clean_moving1",
+      "condition": "clean_control",
+      "layout": "corridor",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_corridor_clean_moving1/mid360_corridor_clean_moving1_0.mcap",
+          "bytes": 196782162,
+          "sha256": "e006dc070c75ae4ce4d7b7e5f56d5e9dcdc8b76834ab04b7903058471608d144"
+        }
+      ],
+      "label_policy": "known_clean_valid_points_are_unimpacted",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/001_corridor_smoke1.npz",
+      "sha256": "357d11d50747b27dc9967566c137b64a48e7944c173c6442aa146f3f2e2a6888",
+      "frames": 278,
+      "points": 5559168,
+      "labels": {
+        "unimpacted": 1034288,
+        "smoke_impacted": 72032,
+        "ignore": 4452848
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "corridor_smoke1",
+      "condition": "smoke",
+      "layout": "corridor",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_corridor_smoke1/mid360_corridor_smoke1_0.mcap",
+          "bytes": 114954641,
+          "sha256": "434ba17841c18ee6d330c8b82b4c0211ca109607a29d57393489576d1e923fdb"
+        }
+      ],
+      "label_policy": "object_surface_review_pilot_v2_preserve_ambiguous_smoke",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/002_corridor_smoke2.npz",
+      "sha256": "4c767e7515772ed57c121c6a0a18d6945a58ac59cced201b2bb7408ceb235097",
+      "frames": 168,
+      "points": 3359040,
+      "labels": {
+        "unimpacted": 419715,
+        "smoke_impacted": 112045,
+        "ignore": 2827280
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "corridor_smoke2",
+      "condition": "smoke",
+      "layout": "corridor",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_corridor_smoke2/mid360_corridor_smoke2_0.mcap",
+          "bytes": 69480857,
+          "sha256": "64dd8b54a84cf8092815833ecb560697a718bc156de850d872d5519f0f82eea6"
+        }
+      ],
+      "label_policy": "object_surface_review_pilot_v2_preserve_ambiguous_smoke",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/003_hall_clean_moving1.npz",
+      "sha256": "17efea171c652996b7ac725bd74a703a1ed4968a05053c6b618096f9790b6677",
+      "frames": 464,
+      "points": 9276672,
+      "labels": {
+        "unimpacted": 8898985,
+        "smoke_impacted": 0,
+        "ignore": 377687
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "hall_clean_moving1",
+      "condition": "clean_control",
+      "layout": "hall",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_hall_clean_moving1/mid360_hall_clean_moving1_0.mcap",
+          "bytes": 191810516,
+          "sha256": "66313c47ccf0ce78206f192ff993cb539f28cb27b3db27da2121d40b758ba5c8"
+        }
+      ],
+      "label_policy": "known_clean_valid_points_are_unimpacted",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/004_hall_clean_moving2.npz",
+      "sha256": "4e04b83ad8f7804ca77f08c0b5daafdfcc89e9847a82984213b034fd28b9dd4d",
+      "frames": 446,
+      "points": 8916672,
+      "labels": {
+        "unimpacted": 8551554,
+        "smoke_impacted": 0,
+        "ignore": 365118
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "hall_clean_moving2",
+      "condition": "clean_control",
+      "layout": "hall",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_hall_clean_moving2/mid360_hall_clean_moving2_0.mcap",
+          "bytes": 184363243,
+          "sha256": "713a46221d441dfa2269b359a84c51dc0c3bb6fa1fe8249066995d28684c6002"
+        }
+      ],
+      "label_policy": "known_clean_valid_points_are_unimpacted",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/005_hall_smoke1.npz",
+      "sha256": "2f2f5b825255ccca0aff7a1415bc0eeddc07d5ff08b4aa4712473972f4cbd7b0",
+      "frames": 312,
+      "points": 6239808,
+      "labels": {
+        "unimpacted": 3544246,
+        "smoke_impacted": 104654,
+        "ignore": 2590908
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "hall_smoke1",
+      "condition": "smoke",
+      "layout": "hall",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_hall_smoke1/mid360_hall_smoke1_0.mcap",
+          "bytes": 129035086,
+          "sha256": "692a7d8657125fe4825f25127db39ccb02efcc18462d88e6553a5ff52f08083d"
+        }
+      ],
+      "label_policy": "frozen_smoke_with_room_panel_and_tree_background",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/006_hall_smoke2.npz",
+      "sha256": "fba51ecb2aa382d0b20215c098a1d174f406784648d73e5c0d65aa22fdc7024d",
+      "frames": 271,
+      "points": 5419968,
+      "labels": {
+        "unimpacted": 2429811,
+        "smoke_impacted": 111268,
+        "ignore": 2878889
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "hall_smoke2",
+      "condition": "smoke",
+      "layout": "hall",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_hall_smoke2/mid360_hall_smoke2_0.mcap",
+          "bytes": 112074519,
+          "sha256": "0bf0d562152311e0c74830b68edadab6a7f6dc628d4cba41f808bc0fd85816ae"
+        }
+      ],
+      "label_policy": "frozen_smoke_with_room_panel_and_tree_background",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/007_tree_clean_moving1.npz",
+      "sha256": "75c84e762e41bb50ffce6cd3cde5b9c403549a02cf6aff9b418bea76931f068f",
+      "frames": 404,
+      "points": 8076768,
+      "labels": {
+        "unimpacted": 7747303,
+        "smoke_impacted": 0,
+        "ignore": 329465
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "tree_clean_moving1",
+      "condition": "clean_control",
+      "layout": "tree",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_tree_clean_moving1/mid360_tree_clean_moving1_0.mcap",
+          "bytes": 167012619,
+          "sha256": "4d8a59b52b589017b8cd6b53e86a1c21fd8bfe54bffa4f1e45b7912ef3b77479"
+        }
+      ],
+      "label_policy": "known_clean_valid_points_are_unimpacted",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/008_tree_clean_moving2.npz",
+      "sha256": "1c25941e4fd2fe8246f4793b81b4e5978785effbf46181860f0451ad55591c8f",
+      "frames": 406,
+      "points": 8116320,
+      "labels": {
+        "unimpacted": 7792208,
+        "smoke_impacted": 0,
+        "ignore": 324112
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "tree_clean_moving2",
+      "condition": "clean_control",
+      "layout": "tree",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_tree_clean_moving2/mid360_tree_clean_moving2_0.mcap",
+          "bytes": 167819995,
+          "sha256": "2966404d5ef30fead4e27e8c9c1501f974cd056348c52681d1977233d1953856"
+        }
+      ],
+      "label_policy": "known_clean_valid_points_are_unimpacted",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/009_tree_smoke1.npz",
+      "sha256": "a6e5811cf8b83099974a0c682770b196d38624c43af9536835f4dc0d894ed60e",
+      "frames": 362,
+      "points": 7240800,
+      "labels": {
+        "unimpacted": 2005478,
+        "smoke_impacted": 67017,
+        "ignore": 5168305
+      },
+      "source_domain": "car_ros2",
+      "session_id": "20261113_v1",
+      "recording_id": "tree_smoke1",
+      "condition": "smoke",
+      "layout": "tree",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/smoke/mid360_tree_smoke1/mid360_tree_smoke1_0.mcap",
+          "bytes": 149730878,
+          "sha256": "a261313cf9017b8e04dde20efa2332f591793f68608a38fd91cbf2667c4b8367"
+        }
+      ],
+      "label_policy": "object_surface_review_pilot_v2_preserve_ambiguous_smoke",
+      "split": "unassigned"
+    },
+    {
+      "path": "chunks/010_chaos_clean.npz",
+      "sha256": "6960512c988eb65e353ddcc8b81115579955d93b950800bc5d3a78b6681dd2aa",
+      "frames": 729,
+      "points": 14578848,
+      "labels": {
+        "unimpacted": 6528264,
+        "smoke_impacted": 0,
+        "ignore": 8050584
+      },
+      "recording_id": "chaos_clean",
+      "source_domain": "car_ros2",
+      "session_id": "20261216_v1",
+      "condition": "clean_control",
+      "trajectory_sha256": "6330b7ee283bf725a80a8ba912e16e13b5081b6c347fa7663fbdcc05764feac1",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/prepared/20261216_tf_static/chaos_clean/chaos_clean_0.mcap",
+          "bytes": 301384871,
+          "sha256": "2965d3e489d928ba11cc8f8da4c592d6369fb21b36bc9a27753b9a4bd7d615b0"
+        }
+      ]
+    },
+    {
+      "path": "chunks/011_outside_clean.npz",
+      "sha256": "c065a8ed4a29e8d657b8bd42bc24e4e131a72e0d5836ae8e95dea6cf94521b50",
+      "frames": 784,
+      "points": 15679968,
+      "labels": {
+        "unimpacted": 9412607,
+        "smoke_impacted": 0,
+        "ignore": 6267361
+      },
+      "recording_id": "outside_clean",
+      "source_domain": "car_ros2",
+      "session_id": "20261216_v1",
+      "condition": "clean_control",
+      "trajectory_sha256": "41aef124303e141a75b0f029e90b177df22f808d35efc53bb4513c7911696c07",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/prepared/20261216_tf_static/outside_clean/outside_clean_0.mcap",
+          "bytes": 324145459,
+          "sha256": "d9e1ac88d225acc5843bd281e67f6524dab3078fa98c227f3578e297a32647b3"
+        }
+      ]
+    },
+    {
+      "path": "chunks/012_slanted_smoke.npz",
+      "sha256": "d784f9865a90b67e32d6c3c93e37c5ff9cbd2653275c15bed9e4ceed6c37bfaf",
+      "frames": 575,
+      "points": 11500128,
+      "labels": {
+        "unimpacted": 1152782,
+        "smoke_impacted": 78603,
+        "ignore": 10268743
+      },
+      "recording_id": "slanted_smoke",
+      "source_domain": "car_ros2",
+      "session_id": "20261216_v1",
+      "condition": "smoke",
+      "parent_chunk_sha256": "d6ef7a671885966a4434afc68fc99b4267ff2621a8d1c5fd0e166a986435488f"
+    },
+    {
+      "path": "chunks/013_slanted_clean.npz",
+      "sha256": "b760a29b436c9bc93d417267802196301911711218afed767d39e4fd6e7f475f",
+      "frames": 669,
+      "points": 13375680,
+      "labels": {
+        "unimpacted": 1386672,
+        "smoke_impacted": 0,
+        "ignore": 11989008
+      },
+      "recording_id": "slanted_clean",
+      "source_domain": "car_ros2",
+      "session_id": "20261216_v1",
+      "condition": "clean_control",
+      "trajectory_sha256": "3a9d10487068d456a9cc4787a7cb7cc60efcf7fa09076f6ca90c2d010f0b3aea",
+      "source_files": [
+        {
+          "path": "/home/user/Smoke/LidarSmokeDetection/data/raw_car/prepared/20261216_tf_static/slanted_clean/slanted_clean_0.mcap",
+          "bytes": 276524149,
+          "sha256": "0b9099c686957ad7f53182838e561bca0206af2b464d46f08eab7986e0bf5a40"
+        }
+      ],
+      "parent_chunk_sha256": "27a2c488b5d84fbc1e0221f343fc48c3ecd02d955951c1e9de6c4e15a3cb4bc1",
+      "label_revision": "restore known-clean close low-reflectivity returns on eligible training frames"
+    },
+    {
+      "path": "chunks/014_chaos_smoke.npz",
+      "sha256": "334938ea7c72884e6125ef4f6220aaa6e0d292b92e45cb91793f1ce51721e2d6",
+      "frames": 766,
+      "points": 15319584,
+      "labels": {
+        "unimpacted": 10334174,
+        "smoke_impacted": 75535,
+        "ignore": 4909875
+      },
+      "recording_id": "chaos_smoke",
+      "source_domain": "car_ros2",
+      "session_id": "20261216_v1",
+      "condition": "smoke"
+    },
+    {
+      "path": "chunks/015_outside_smoke.npz",
+      "sha256": "e48167feeb01d139eb45ec1aca2efab5a14770106567da1e049b1db1efe36798",
+      "frames": 416,
+      "points": 8320032,
+      "labels": {
+        "unimpacted": 2673010,
+        "smoke_impacted": 76891,
+        "ignore": 5570131
+      },
+      "recording_id": "outside_smoke",
+      "source_domain": "car_ros2",
+      "session_id": "20261216_v1",
+      "condition": "smoke"
+    },
+    {
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-13-09",
+      "recording_id": "chunk_000",
+      "condition": "smoke",
+      "source_path": "/home/user/Smoke/LidarSmokeDetection/data/grandtour/training/arc6_reviewed_v1/chunks/chunk_000.npz",
+      "source_time_selection_s": {
+        "start": 0.0,
+        "end": 60.0
+      },
+      "split": "unassigned",
+      "path": "chunks/016_grandtour_ros1__2024-11-18-17-13-09__chunk_000.npz",
+      "sha256": "0def432e70afef1a590103217df40f1294333f63d081326b6123ed99e43c76ad",
+      "frames": 600,
+      "points": 7939296,
+      "labels": {
+        "unimpacted": 7880015,
+        "smoke_impacted": 53959,
+        "ignore": 5322
+      }
+    },
+    {
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-13-09",
+      "recording_id": "chunk_001",
+      "condition": "smoke",
+      "source_path": "/home/user/Smoke/LidarSmokeDetection/data/grandtour/training/arc6_reviewed_v1/chunks/chunk_001.npz",
+      "source_time_selection_s": {
+        "start": 60.0,
+        "end": 120.0
+      },
+      "split": "unassigned",
+      "path": "chunks/017_grandtour_ros1__2024-11-18-17-13-09__chunk_001.npz",
+      "sha256": "af8f59f5356868be2ff48d2f3bb1af7a39b9473a3e19a5e421e3f07064a16a6f",
+      "frames": 600,
+      "points": 8077414,
+      "labels": {
+        "unimpacted": 8070513,
+        "smoke_impacted": 3325,
+        "ignore": 3576
+      }
+    },
+    {
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-13-09",
+      "recording_id": "chunk_002",
+      "condition": "smoke",
+      "source_path": "/home/user/Smoke/LidarSmokeDetection/data/grandtour/training/arc6_reviewed_v1/chunks/chunk_002.npz",
+      "source_time_selection_s": {
+        "start": 120.0,
+        "end": 180.0
+      },
+      "split": "unassigned",
+      "path": "chunks/018_grandtour_ros1__2024-11-18-17-13-09__chunk_002.npz",
+      "sha256": "947a149db259b457d787f7dac68fbeb07bf17cc8e8aaee1c6728288ae73ab23a",
+      "frames": 600,
+      "points": 7924529,
+      "labels": {
+        "unimpacted": 7834825,
+        "smoke_impacted": 85002,
+        "ignore": 4702
+      }
+    },
+    {
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-13-09",
+      "recording_id": "chunk_003",
+      "condition": "smoke",
+      "source_path": "/home/user/Smoke/LidarSmokeDetection/data/grandtour/training/arc6_reviewed_v1/chunks/chunk_003.npz",
+      "source_time_selection_s": {
+        "start": 180.0,
+        "end": 240.0
+      },
+      "split": "unassigned",
+      "path": "chunks/019_grandtour_ros1__2024-11-18-17-13-09__chunk_003.npz",
+      "sha256": "da5fa092f5c2710f7f8c1d2400182cf9e5df985de10f8485341a29ce4ffb7a5e",
+      "frames": 600,
+      "points": 8057029,
+      "labels": {
+        "unimpacted": 8038940,
+        "smoke_impacted": 14839,
+        "ignore": 3250
+      }
+    },
+    {
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-13-09",
+      "recording_id": "chunk_004",
+      "condition": "smoke",
+      "source_path": "/home/user/Smoke/LidarSmokeDetection/data/grandtour/training/arc6_reviewed_v1/chunks/chunk_004.npz",
+      "source_time_selection_s": {
+        "start": 240.0,
+        "end": 300.0
+      },
+      "split": "unassigned",
+      "path": "chunks/020_grandtour_ros1__2024-11-18-17-13-09__chunk_004.npz",
+      "sha256": "812d664fb15d8168dd621a634c70bbcc8b1f8cba463710000e2f2bd55fb40c46",
+      "frames": 599,
+      "points": 7522988,
+      "labels": {
+        "unimpacted": 7456023,
+        "smoke_impacted": 62318,
+        "ignore": 4647
+      }
+    },
+    {
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-13-09",
+      "recording_id": "chunk_005",
+      "condition": "smoke",
+      "source_path": "/home/user/Smoke/LidarSmokeDetection/data/grandtour/training/arc6_reviewed_v1/chunks/chunk_005.npz",
+      "source_time_selection_s": {
+        "start": 300.0,
+        "end": 360.0
+      },
+      "split": "unassigned",
+      "path": "chunks/021_grandtour_ros1__2024-11-18-17-13-09__chunk_005.npz",
+      "sha256": "2284f0bda7e3f3608fe34cde8f0d9f013783fb46befdf1d7337cd7f8e8f82fae",
+      "frames": 600,
+      "points": 7656041,
+      "labels": {
+        "unimpacted": 7651441,
+        "smoke_impacted": 2519,
+        "ignore": 2081
+      }
+    },
+    {
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-13-09",
+      "recording_id": "chunk_006",
+      "condition": "smoke",
+      "source_path": "/home/user/Smoke/LidarSmokeDetection/data/grandtour/training/arc6_reviewed_v1/chunks/chunk_006.npz",
+      "source_time_selection_s": {
+        "start": 360.0,
+        "end": 362.0
+      },
+      "split": "unassigned",
+      "path": "chunks/022_grandtour_ros1__2024-11-18-17-13-09__chunk_006.npz",
+      "sha256": "3daf49af0ca24f52b9686dc5bdc71b06682b8c99ac4736478d1786984c9444a5",
+      "frames": 10,
+      "points": 129339,
+      "labels": {
+        "unimpacted": 129278,
+        "smoke_impacted": 18,
+        "ignore": 43
+      }
+    },
+    {
+      "path": "chunks/023_arc7_chunk_000.npz",
+      "sha256": "1cf129b47cd8d3d4bcc382585d60be454b1c8654a7e3c3f22971e7e9f9257cc6",
+      "frames": 300,
+      "points": 3906736,
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-31-36",
+      "recording_id": "arc7_chunk_000",
+      "condition": "smoke",
+      "labels": {
+        "unimpacted": 3878792,
+        "smoke_impacted": 3,
+        "ignore": 27941
+      },
+      "source_sha256": "ba94068387318a488990640b7501f3222edb2922b2d72e40bf5550529d484069"
+    },
+    {
+      "path": "chunks/024_arc7_chunk_001.npz",
+      "sha256": "a1bc792de2bc4c03dce1f1a58cb0ca1f4b0cfa736b558265dde4e3e656cb06e7",
+      "frames": 300,
+      "points": 3578951,
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-31-36",
+      "recording_id": "arc7_chunk_001",
+      "condition": "smoke",
+      "labels": {
+        "unimpacted": 3525238,
+        "smoke_impacted": 2444,
+        "ignore": 51269
+      },
+      "source_sha256": "677187396b2e2979d84da782a5f2d83587349093ba7142187b353294911c0271"
+    },
+    {
+      "path": "chunks/025_arc7_chunk_002.npz",
+      "sha256": "e9f5f58a4dcfe75a82806de752e83e102a548ea820dac26f00a161372841e9b2",
+      "frames": 300,
+      "points": 3808307,
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-31-36",
+      "recording_id": "arc7_chunk_002",
+      "condition": "smoke",
+      "labels": {
+        "unimpacted": 3751608,
+        "smoke_impacted": 757,
+        "ignore": 55942
+      },
+      "source_sha256": "09bd846ce46f6dfebb786cb52b4f2d182f836fe7bbaad11038bfcb6bf8f4f997"
+    },
+    {
+      "path": "chunks/026_arc7_chunk_003.npz",
+      "sha256": "b9179daabfbfb35abae503c215b36b716667fad14de2cfe039d830595196094d",
+      "frames": 300,
+      "points": 2996799,
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-31-36",
+      "recording_id": "arc7_chunk_003",
+      "condition": "smoke",
+      "labels": {
+        "unimpacted": 2952134,
+        "smoke_impacted": 1921,
+        "ignore": 42744
+      },
+      "source_sha256": "60896165adf42f0aab21bcf2846fc56b0aaa10725bd0187c7be81d678fe2f7a8"
+    },
+    {
+      "path": "chunks/027_arc7_chunk_004.npz",
+      "sha256": "24c60502c6cd144b89acd42eb725fbf8c5467da8c2b320db95e7b367852daea9",
+      "frames": 300,
+      "points": 3583326,
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-31-36",
+      "recording_id": "arc7_chunk_004",
+      "condition": "smoke",
+      "labels": {
+        "unimpacted": 3528640,
+        "smoke_impacted": 536,
+        "ignore": 54150
+      },
+      "source_sha256": "284b4a99e993f313a083fe73186cb6f1d9c274353d252ba4b1bd08e158bed53f"
+    },
+    {
+      "path": "chunks/028_arc7_chunk_005.npz",
+      "sha256": "9c1f6d74f957e5486ed8abd5af41db7884f72d38344cf8b334440cfb80fce8e7",
+      "frames": 300,
+      "points": 2533629,
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-31-36",
+      "recording_id": "arc7_chunk_005",
+      "condition": "smoke",
+      "labels": {
+        "unimpacted": 2502101,
+        "smoke_impacted": 4205,
+        "ignore": 27323
+      },
+      "source_sha256": "91bf48128cbecb039806469c6886fda1521e730b851badb6b53bbd2d7172deb3"
+    },
+    {
+      "path": "chunks/029_arc7_chunk_006.npz",
+      "sha256": "33a2ca5f9433954c571d8e4ef2bb9ea27bc683b911568aeb2ece959ae7424577",
+      "frames": 260,
+      "points": 2767962,
+      "source_domain": "grandtour_ros1",
+      "session_id": "2024-11-18-17-31-36",
+      "recording_id": "arc7_chunk_006",
+      "condition": "smoke",
+      "labels": {
+        "unimpacted": 2735207,
+        "smoke_impacted": 652,
+        "ignore": 32103
+      },
+      "source_sha256": "93786f8c58ee2ea473114631a0e935a450252a1d81bdc8395bd723240588dd30"
+    }
+  ],
+  "frames": 13195,
+  "points": 220978762,
+  "sources": {
+    "car_manifest_sha256": "be9e69a4ed95a404c3164ce3b3d2c378f5bde76d852ca0fa6188c3810d91cd2f",
+    "car_split_sha256": "72d44a3023ef99babebad7995f5a703713ac5f3bc00c128d44367749384f6a52",
+    "arc6_manifest_sha256": "d201767559d32fff5af0113d6d4fffb6563f041d707ecdac563b43b98e41ae58",
+    "arc7": {
+      "manifest_sha256": "05e2ab28f7c6ff05363194bf392a0f2c29c6e09a9934e2d0ea453caf3aada42e",
+      "invalid_unknown_points_dropped": 0,
+      "label_provenance": "final user-accepted ARC-7 labeling set; smoke/background point labels are provisional, with spatial reviews and unknown exclusions"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "bundle_sha256": "e33251e1d046588d27c90d1a74970a563652b33a730c42f11221adebfc9f5f60",
+  "threshold": 0.8322029709815979,
+  "threshold_rule": "F1 chosen on car selection after calibration on car calibration",
+  "manifest_sha256": "570545173830d0f16bc523a299e06c812e5e1bf05a8791d64a0dec64cec26125",
+  "split_sha256": "8bcbacdcad649af4fb6a4b9f7796dff744f31169576f3dd775d89df3b67e1008"
+}

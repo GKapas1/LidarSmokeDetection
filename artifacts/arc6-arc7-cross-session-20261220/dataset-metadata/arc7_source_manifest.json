@@ -1,0 +1,198 @@
+{
+  "status": "final user-accepted ARC-7 labeling set; smoke/background point labels are provisional, with spatial reviews and unknown exclusions",
+  "session_id": "2024-11-18-17-31-36",
+  "absolute_start_ns": 1731947590034001112,
+  "absolute_end_ns_exclusive": 1731947796034001112,
+  "reference": "background_reference.ply",
+  "reference_sha256": "c6f20e45e420767efda257bb8dda48bee0406f2d53214302e941cdf23255ce18",
+  "method": {
+    "background_max_distance_m": 0.15,
+    "candidate_min_distance_m": 0.3,
+    "candidate_max_distance_m": 1.0,
+    "note": "Distances are proposals only. The self-reference may contain smoke and has incomplete coverage; candidates include unmodeled objects. No human review performed."
+  },
+  "label_codes": {
+    "0": "provisional background",
+    "1": "provisional smoke candidate",
+    "255": "unknown"
+  },
+  "preview_sampling": {
+    "background": 0.015,
+    "smoke_candidate": 1.0,
+    "unknown": 0.03,
+    "exit_review_non_smoke": 1.0,
+    "seed": 42
+  },
+  "chunks": [
+    {
+      "file": "chunk_000.npz",
+      "frames": 300,
+      "first_frame": 561,
+      "last_frame": 860,
+      "counts": {
+        "0": 3878792,
+        "1": 3,
+        "255": 27941
+      },
+      "exit_review_non_smoke": 246,
+      "corner_gap_unknown": 5701,
+      "wall_high_y_unknown": 5641,
+      "sha256": "ba94068387318a488990640b7501f3222edb2922b2d72e40bf5550529d484069"
+    },
+    {
+      "file": "chunk_001.npz",
+      "frames": 300,
+      "first_frame": 861,
+      "last_frame": 1160,
+      "counts": {
+        "0": 3525238,
+        "1": 2444,
+        "255": 51269
+      },
+      "exit_review_non_smoke": 143,
+      "corner_gap_unknown": 7682,
+      "wall_high_y_unknown": 648,
+      "sha256": "677187396b2e2979d84da782a5f2d83587349093ba7142187b353294911c0271"
+    },
+    {
+      "file": "chunk_002.npz",
+      "frames": 300,
+      "first_frame": 1161,
+      "last_frame": 1460,
+      "counts": {
+        "0": 3751608,
+        "1": 757,
+        "255": 55942
+      },
+      "exit_review_non_smoke": 682,
+      "corner_gap_unknown": 26308,
+      "wall_high_y_unknown": 35931,
+      "sha256": "09bd846ce46f6dfebb786cb52b4f2d182f836fe7bbaad11038bfcb6bf8f4f997"
+    },
+    {
+      "file": "chunk_003.npz",
+      "frames": 300,
+      "first_frame": 1461,
+      "last_frame": 1760,
+      "counts": {
+        "0": 2952134,
+        "1": 1921,
+        "255": 42744
+      },
+      "exit_review_non_smoke": 508,
+      "corner_gap_unknown": 6562,
+      "wall_high_y_unknown": 338,
+      "sha256": "60896165adf42f0aab21bcf2846fc56b0aaa10725bd0187c7be81d678fe2f7a8"
+    },
+    {
+      "file": "chunk_004.npz",
+      "frames": 300,
+      "first_frame": 1761,
+      "last_frame": 2060,
+      "counts": {
+        "0": 3528640,
+        "1": 536,
+        "255": 54150
+      },
+      "exit_review_non_smoke": 4,
+      "corner_gap_unknown": 28323,
+      "wall_high_y_unknown": 40431,
+      "sha256": "284b4a99e993f313a083fe73186cb6f1d9c274353d252ba4b1bd08e158bed53f"
+    },
+    {
+      "file": "chunk_005.npz",
+      "frames": 300,
+      "first_frame": 2061,
+      "last_frame": 2360,
+      "counts": {
+        "0": 2502101,
+        "1": 4205,
+        "255": 27323
+      },
+      "exit_review_non_smoke": 0,
+      "corner_gap_unknown": 3685,
+      "wall_high_y_unknown": 100,
+      "sha256": "91bf48128cbecb039806469c6886fda1521e730b851badb6b53bbd2d7172deb3"
+    },
+    {
+      "file": "chunk_006.npz",
+      "frames": 260,
+      "first_frame": 2361,
+      "last_frame": 2620,
+      "counts": {
+        "0": 2735207,
+        "1": 652,
+        "255": 32103
+      },
+      "exit_review_non_smoke": 33,
+      "corner_gap_unknown": 13641,
+      "wall_high_y_unknown": 19385,
+      "sha256": "93786f8c58ee2ea473114631a0e935a450252a1d81bdc8395bd723240588dd30"
+    }
+  ],
+  "lower_area_exclusion": {
+    "frame": "dlio_map",
+    "condition": "finite world z < 1.5 m",
+    "reason": "Conservative exclusion below main room; possible lower structure remains unverified",
+    "prior_counts": {
+      "0": 102536,
+      "1": 2983,
+      "255": 9835
+    }
+  },
+  "exit_area_review": {
+    "frame": "dlio_map",
+    "condition": "x < -13 m and y < -4 m and prior provisional label = 1",
+    "decision": "non-smoke (wall, person or equipment), label 0",
+    "basis": "User visually identified this region as non-smoke; spatial propagation is approximate",
+    "changed_points": 1616,
+    "point_mask_field": "exit_region_reviewed_non_smoke",
+    "source": "output/lidar-review/arc7/livox_lower_unknown"
+  },
+  "corner_gap_review": {
+    "frame": "dlio_map",
+    "spatial_regions": [
+      "x < -12 m and y > 3.35 m",
+      "x > 0.9 m and y > 1.2 m",
+      "x > 0.3 m and y < -6.3 m"
+    ],
+    "decision": "unknown (255)",
+    "basis": "approximate spatial selection of returns visible through the three corners",
+    "per_region_point_counts": [
+      71606,
+      14787,
+      5509
+    ],
+    "previous_class_counts": {
+      "0": 83391,
+      "1": 934,
+      "255": 7577
+    },
+    "point_mask_field": "corner_gap_unknown",
+    "source": "output/lidar-review/arc7/livox_exit_review"
+  },
+  "wall_high_y_review": {
+    "frame": "dlio_map",
+    "wall_rule": "abs(x - (-14.18 + 0.14*y)) < 0.25 m, -8 < y < 3.2 m, only prior smoke candidates and exit-reviewed non-smoke",
+    "high_y_rule": "-13.5 < x < -3 m and y > 3.2 m, all classes",
+    "decision": "unknown (255)",
+    "basis": "approximate spatial selection based on user screenshot; main wall background retained",
+    "counts": {
+      "wall_candidate": 155,
+      "wall_reviewed_non_smoke": 9,
+      "high_y_background": 57135,
+      "high_y_candidate": 45,
+      "high_y_already_unknown": 45130
+    },
+    "point_mask_field": "wall_high_y_unknown",
+    "source": "output/lidar-review/arc7/livox_corner_review"
+  },
+  "final_version": "arc7_final_labeled_v1",
+  "overview": "ARC7_final_review_overview.ply",
+  "totals": {
+    "0": 22873720,
+    "1": 10518,
+    "255": 291472
+  },
+  "review_note": "User accepted overview and spatial corrections. Smoke candidates and background are map-distance based, not individually verified. Lower, corner, wall-side and high-Y exclusions are unknown. Exit correction is spatially propagated."
+}

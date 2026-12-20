@@ -1,0 +1,30 @@
+{
+  "dataset_manifest_sha256": "570545173830d0f16bc523a299e06c812e5e1bf05a8791d64a0dec64cec26125",
+  "models": {
+    "l1-20260920": {
+      "bundle_sha256": "8a833ee23b5b39ce1554286706110821cf6033069643883f968e40d9faab34fb",
+      "threshold": 0.30845916271209717,
+      "threshold_rule": "F1 chosen on car selection after calibration on car calibration"
+    },
+    "g1-20260920": {
+      "bundle_sha256": "3e756d12a8b69cbff64cc4faf94c01592324a7c611419cc0a8355f3a28c55b4a",
+      "threshold": 0.44855478405952454,
+      "threshold_rule": "F1 chosen on car selection after calibration on car calibration"
+    },
+    "gt-20260920": {
+      "bundle_sha256": "9fc7e1ec775bcfb27915763aaf2040eeae21b7de18e9368ee13d4f3a0341f3c1",
+      "threshold": 0.5954862833023071,
+      "threshold_rule": "F1 chosen on car selection after calibration on car calibration"
+    },
+    "lp60-20260920": {
+      "bundle_sha256": "6fc5ba6ade8e41ea5d669d44b4d57f59e4e8f588796cc69b68bbabac8ce7da88",
+      "threshold": 0.9073823094367981,
+      "threshold_rule": "F1 chosen on car selection after calibration on car calibration"
+    },
+    "lp12-20260920": {
+      "bundle_sha256": "9a37edcf16c0a04e15c378568cf27d795177fa32a5079a206d0b95a0502c1974",
+      "threshold": 0.8978704810142517,
+      "threshold_rule": "F1 chosen on car selection after calibration on car calibration"
+    }
+  }
+}

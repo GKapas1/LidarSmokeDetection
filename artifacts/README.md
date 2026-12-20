@@ -15,3 +15,4 @@ environments must not be committed.
 - [December LP-30cm v5–v6 comparison](december-lp-v5-v6/README.md): trained models and frozen car, ARC6, and ARC5 evaluations.
 - [December overnight comparison](december-overnight-20261219/README.md): 26 runs and frozen held-out results for the five finalists.
 - [December spatial follow-up](december-spatial-20261220/README.md): 12 runs comparing voxel size and context, with frozen held-out evaluations.
+- [ARC6 / ARC7 cross-session experiments](arc6-arc7-cross-session-20261220/README.md): both training directions, trained models, splits, and held-out reports.

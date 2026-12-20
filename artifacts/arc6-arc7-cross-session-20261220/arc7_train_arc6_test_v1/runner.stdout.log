@@ -1,0 +1,95 @@
+car: 760 matched test frames
+arc7: 2032 matched test frames
+Release verified: 570545173830d0f16bc523a299e06c812e5e1bf05a8791d64a0dec64cec26125
+Training LP60 with ARC7 in training and ARC6 held out.
+Evaluating held-out car.
+{
+  "frames": 760,
+  "calibration": {
+    "slope": 1.2729072955187009,
+    "bias": -0.23651694161203765
+  },
+  "metrics": {
+    "overall": {
+      "points": 9787825,
+      "positives": 67017,
+      "prevalence": 0.006846975707064644,
+      "average_precision": 0.8599596248743131,
+      "roc_auc": 0.9955286112021803,
+      "brier_score": 0.002264698436873274,
+      "threshold": 0.8322029709815979,
+      "true_positive": 48330,
+      "false_positive": 2680,
+      "true_negative": 9718128,
+      "false_negative": 18687,
+      "precision": 0.9474612821015487,
+      "recall": 0.7211603026097856,
+      "f1": 0.8189651520414819,
+      "false_positive_rate": 0.0002756972465663348
+    },
+    "car_ros2": {
+      "points": 9787825,
+      "positives": 67017,
+      "prevalence": 0.006846975707064644,
+      "average_precision": 0.8599596248743131,
+      "roc_auc": 0.9955286112021803,
+      "brier_score": 0.002264698436873274,
+      "threshold": 0.8322029709815979,
+      "true_positive": 48330,
+      "false_positive": 2680,
+      "true_negative": 9718128,
+      "false_negative": 18687,
+      "precision": 0.9474612821015487,
+      "recall": 0.7211603026097856,
+      "f1": 0.8189651520414819,
+      "false_positive_rate": 0.0002756972465663348
+    }
+  },
+  "partition": "test"
+}
+Evaluating held-out arc6.
+{
+  "frames": 3581,
+  "calibration": {
+    "slope": 1.2729072955187009,
+    "bias": -0.23651694161203765
+  },
+  "metrics": {
+    "overall": {
+      "points": 46916532,
+      "positives": 218274,
+      "prevalence": 0.004652389908103182,
+      "average_precision": 0.5447975380438709,
+      "roc_auc": 0.981316063984752,
+      "brier_score": 0.004834674290518797,
+      "threshold": 0.8322029709815979,
+      "true_positive": 104424,
+      "false_positive": 66885,
+      "true_negative": 46631373,
+      "false_negative": 113850,
+      "precision": 0.6095651717072658,
+      "recall": 0.4784078726737953,
+      "f1": 0.5360808864863199,
+      "false_positive_rate": 0.0014322804075475363
+    },
+    "grandtour_ros1": {
+      "points": 46916532,
+      "positives": 218274,
+      "prevalence": 0.004652389908103182,
+      "average_precision": 0.5447975380438709,
+      "roc_auc": 0.981316063984752,
+      "brier_score": 0.004834674290518797,
+      "threshold": 0.8322029709815979,
+      "true_positive": 104424,
+      "false_positive": 66885,
+      "true_negative": 46631373,
+      "false_negative": 113850,
+      "precision": 0.6095651717072658,
+      "recall": 0.4784078726737953,
+      "f1": 0.5360808864863199,
+      "false_positive_rate": 0.0014322804075475363
+    }
+  },
+  "partition": "test"
+}
+Complete. Results: C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\arc7_train_arc6_test_v1
