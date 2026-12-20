@@ -1,0 +1,72 @@
+{
+  "bundle_sha256": "aa3effa2b6abf595308babeb8b933ab133aac56b297d6e84777d8db52f0829f9",
+  "dataset_sha256": "14b3d978d85e9472e7c91075ccf2540384ec0cf1eef0af6560b5bd34ad28ca36",
+  "split_sha256": "2d514252e84b348dfb833530a5509502db4f25a202ab4aff8681db8788a5bbdf",
+  "source_report_sha256": "2ba65600a99460a7cad49ca6198e2f5f87772f0c23c412b24d6e0163ae54efd1",
+  "corrected_seed_threshold": 0.98828125,
+  "corrected_candidate_threshold": 0.4,
+  "growth_radius_m": 0.2,
+  "groups": {
+    "car": {
+      "frames": 760,
+      "correction": {
+        "tp": 47982,
+        "fp": 2581,
+        "tn": 9718227,
+        "fn": 19035,
+        "precision": 0.9489547692977078,
+        "recall": 0.7159675903129057,
+        "f1": 0.8161592107501275
+      },
+      "correction_then_growth": {
+        "tp": 56201,
+        "fp": 6136,
+        "tn": 9714672,
+        "fn": 10816,
+        "precision": 0.9015672874857629,
+        "recall": 0.8386081143590433,
+        "f1": 0.8689487762264793
+      },
+      "growth_added_smoke_background_dark_background_ignored": [
+        8219,
+        3555,
+        2339,
+        14517
+      ],
+      "p95_ms_prediction_correction_and_growth": 72.27272496093062
+    },
+    "arc6": {
+      "frames": 3581,
+      "correction": {
+        "tp": 119439,
+        "fp": 47381,
+        "tn": 46226951,
+        "fn": 125535,
+        "precision": 0.7159753027214962,
+        "recall": 0.48755786328345047,
+        "f1": 0.5800910163819775
+      },
+      "correction_then_growth": {
+        "tp": 159295,
+        "fp": 124781,
+        "tn": 46149551,
+        "fn": 85679,
+        "precision": 0.5607478280460159,
+        "recall": 0.6502526798762318,
+        "f1": 0.6021926093941972
+      },
+      "growth_added_smoke_background_dark_background_ignored": [
+        39856,
+        77400,
+        48638,
+        7716
+      ],
+      "p95_ms_prediction_correction_and_growth": 53.33050002809614
+    }
+  },
+  "notes": [
+    "Thresholds were fixed before this test; the low threshold is applied to corrected scores.",
+    "ARC6 labels are model-informed; correction fitting reused base calibration frames.",
+    "Timing covers prediction, correction and growth and is not end-to-end ROS timing."
+  ]
+}

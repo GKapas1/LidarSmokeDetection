@@ -1,0 +1,36 @@
+lp60-normal: 500/4341 frames
+lp60-normal: 1000/4341 frames
+lp60-normal: 1500/4341 frames
+lp60-normal: 2000/4341 frames
+lp60-normal: 2500/4341 frames
+lp60-normal: 3000/4341 frames
+lp60-normal: 3500/4341 frames
+lp60-normal: 4000/4341 frames
+Verified and saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp60-normal-20260920\test_predictions.npz
+lp60-geometry: 500/4341 frames
+lp60-geometry: 1000/4341 frames
+lp60-geometry: 1500/4341 frames
+lp60-geometry: 2000/4341 frames
+lp60-geometry: 2500/4341 frames
+lp60-geometry: 3000/4341 frames
+lp60-geometry: 3500/4341 frames
+lp60-geometry: 4000/4341 frames
+Verified and saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp60-geometry-20260920\test_predictions.npz
+lp24-normal: 500/4341 frames
+lp24-normal: 1000/4341 frames
+lp24-normal: 1500/4341 frames
+lp24-normal: 2000/4341 frames
+lp24-normal: 2500/4341 frames
+lp24-normal: 3000/4341 frames
+lp24-normal: 3500/4341 frames
+lp24-normal: 4000/4341 frames
+Verified and saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp24-normal-20260920\test_predictions.npz
+lp24-geometry: 500/4341 frames
+lp24-geometry: 1000/4341 frames
+lp24-geometry: 1500/4341 frames
+lp24-geometry: 2000/4341 frames
+lp24-geometry: 2500/4341 frames
+lp24-geometry: 3000/4341 frames
+lp24-geometry: 3500/4341 frames
+lp24-geometry: 4000/4341 frames
+Verified and saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp24-geometry-20260920\test_predictions.npz

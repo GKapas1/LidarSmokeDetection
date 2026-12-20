@@ -1,0 +1,135 @@
+{
+  "model": "lp60-normal-20260920",
+  "bundle_sha256": "aa3effa2b6abf595308babeb8b933ab133aac56b297d6e84777d8db52f0829f9",
+  "dataset_sha256": "14b3d978d85e9472e7c91075ccf2540384ec0cf1eef0af6560b5bd34ad28ca36",
+  "split_sha256": "2d514252e84b348dfb833530a5509502db4f25a202ab4aff8681db8788a5bbdf",
+  "base_threshold": 0.8084955811500549,
+  "correction": {
+    "weights_intercept_seed_fraction_neighbor_count_surface": [
+      1.2815002105684945,
+      0.15288745790778482,
+      1.8813197294808015,
+      -0.40365774674183863
+    ],
+    "threshold": 0.98828125,
+    "fit": {
+      "samples": 76140,
+      "smoke_samples": 12396,
+      "objective": 0.04617384491407772
+    }
+  },
+  "growth": {
+    "high": 0.8084955811500549,
+    "low": 0.4,
+    "radius_m": 0.2,
+    "surface_ratio_max": 0.025,
+    "neighbors": 12
+  },
+  "groups": {
+    "car": {
+      "frames": 760,
+      "metrics": {
+        "plain": {
+          "tp": 47042,
+          "fp": 3587,
+          "tn": 9717221,
+          "fn": 19975,
+          "precision": 0.9291512769361433,
+          "recall": 0.701941298476506,
+          "f1": 0.7997211974907774
+        },
+        "growth": {
+          "tp": 52478,
+          "fp": 6166,
+          "tn": 9714642,
+          "fn": 14539,
+          "precision": 0.894857103881045,
+          "recall": 0.7830550457346643,
+          "f1": 0.8352312969019824
+        },
+        "correction": {
+          "tp": 47982,
+          "fp": 2581,
+          "tn": 9718227,
+          "fn": 19035,
+          "precision": 0.9489547692977078,
+          "recall": 0.7159675903129057,
+          "f1": 0.8161592107501275
+        }
+      },
+      "elapsed_p95_ms_all_requested_methods": 76.42106499406508,
+      "growth_added_smoke_background_dark_background_ignored": [
+        5436,
+        2579,
+        1887,
+        9716
+      ],
+      "plain_matched_growth_precision_test_descriptive": {
+        "threshold": 0.728515625,
+        "precision": 0.8949691880788497,
+        "recall": 0.7411403076831252
+      },
+      "plain_matched_correction_precision_test_descriptive": {
+        "threshold": 0.854736328125,
+        "precision": 0.9490125673249551,
+        "recall": 0.6704418281928466
+      }
+    },
+    "arc6": {
+      "frames": 3581,
+      "metrics": {
+        "plain": {
+          "tp": 117746,
+          "fp": 59377,
+          "tn": 46214955,
+          "fn": 127228,
+          "precision": 0.6647696798270128,
+          "recall": 0.48064692579620694,
+          "f1": 0.5579096747903918
+        },
+        "growth": {
+          "tp": 146246,
+          "fp": 101515,
+          "tn": 46172817,
+          "fn": 98728,
+          "precision": 0.5902704622600006,
+          "recall": 0.5969858025749671,
+          "f1": 0.5936091408160572
+        },
+        "correction": {
+          "tp": 119439,
+          "fp": 47381,
+          "tn": 46226951,
+          "fn": 125535,
+          "precision": 0.7159753027214962,
+          "recall": 0.48755786328345047,
+          "f1": 0.5800910163819775
+        }
+      },
+      "elapsed_p95_ms_all_requested_methods": 53.8737999740988,
+      "growth_added_smoke_background_dark_background_ignored": [
+        28500,
+        42138,
+        30558,
+        2815
+      ],
+      "plain_matched_growth_precision_test_descriptive": {
+        "threshold": 0.718505859375,
+        "precision": 0.5903633168861595,
+        "recall": 0.5431147795276233
+      },
+      "plain_matched_correction_precision_test_descriptive": {
+        "threshold": 0.853515625,
+        "precision": 0.7162011099278348,
+        "recall": 0.44198976217884345
+      }
+    }
+  },
+  "notes": [
+    "Correction is fit on calibration frames also used for base score calibration.",
+    "Correction threshold is selected on selection frames using 4096 score bins.",
+    "Matched-precision numbers use test labels and are descriptive, not deployment thresholds.",
+    "ARC6 labels were informed by earlier model predictions.",
+    "Timing includes all requested methods and is not an end-to-end ROS benchmark."
+  ]
+}

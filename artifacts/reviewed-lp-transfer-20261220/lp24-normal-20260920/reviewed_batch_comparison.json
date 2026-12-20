@@ -1,0 +1,127 @@
+{
+  "model": "lp24-normal-20260920",
+  "bundle_sha256": "12c334ad08d69fac2f0a4228a92f4b537f11b1a08f6095b584fb8e4702597554",
+  "dataset_sha256": "14b3d978d85e9472e7c91075ccf2540384ec0cf1eef0af6560b5bd34ad28ca36",
+  "split_sha256": "2d514252e84b348dfb833530a5509502db4f25a202ab4aff8681db8788a5bbdf",
+  "base_threshold": 0.5469908714294434,
+  "correction": {
+    "weights_intercept_seed_fraction_neighbor_count_surface": [
+      0.5898981506405157,
+      0.9002379297845687,
+      2.3000991954500276,
+      -0.6828482978410101
+    ],
+    "threshold": 0.9755859375,
+    "fit": {
+      "samples": 76140,
+      "smoke_samples": 12396,
+      "objective": 0.1038871879637439
+    }
+  },
+  "growth": {
+    "high": 0.5469908714294434,
+    "low": 0.4,
+    "radius_m": 0.2,
+    "surface_ratio_max": 0.025,
+    "neighbors": 12
+  },
+  "groups": {
+    "car": {
+      "frames": 760,
+      "metrics": {
+        "plain": {
+          "tp": 48929,
+          "fp": 20817,
+          "tn": 9699991,
+          "fn": 18088,
+          "precision": 0.7015312706105009,
+          "recall": 0.7300983332587254,
+          "f1": 0.7155297851026959
+        },
+        "growth": {
+          "tp": 54453,
+          "fp": 25780,
+          "tn": 9695028,
+          "fn": 12564,
+          "precision": 0.6786858275273266,
+          "recall": 0.8125251801781638,
+          "f1": 0.7395993208828523
+        },
+        "correction": {
+          "tp": 46354,
+          "fp": 5559,
+          "tn": 9715249,
+          "fn": 20663,
+          "precision": 0.8929169957428775,
+          "recall": 0.6916752465792262,
+          "f1": 0.779517363154797
+        }
+      },
+      "elapsed_p95_ms_all_requested_methods": 71.69057500432245,
+      "growth_added_smoke_background_dark_background_ignored": [
+        5524,
+        4963,
+        3487,
+        12246
+      ],
+      "plain_matched_growth_precision_test_descriptive": {
+        "threshold": 0.5107421875,
+        "precision": 0.6787207609174827,
+        "recall": 0.7581210737574048
+      },
+      "plain_matched_correction_precision_test_descriptive": null
+    },
+    "arc6": {
+      "frames": 3581,
+      "metrics": {
+        "plain": {
+          "tp": 107798,
+          "fp": 317123,
+          "tn": 45957209,
+          "fn": 137176,
+          "precision": 0.25368950934408985,
+          "recall": 0.4400385347016418,
+          "f1": 0.32183551153538986
+        },
+        "growth": {
+          "tp": 130000,
+          "fp": 391852,
+          "tn": 45882480,
+          "fn": 114974,
+          "precision": 0.24911277526961667,
+          "recall": 0.530668560745222,
+          "f1": 0.33905996927595045
+        },
+        "correction": {
+          "tp": 92266,
+          "fp": 126879,
+          "tn": 46147453,
+          "fn": 152708,
+          "precision": 0.4210271737890438,
+          "recall": 0.37663588789014346,
+          "f1": 0.39759630611976665
+        }
+      },
+      "elapsed_p95_ms_all_requested_methods": 65.31259999610484,
+      "growth_added_smoke_background_dark_background_ignored": [
+        22202,
+        74729,
+        37492,
+        5419
+      ],
+      "plain_matched_growth_precision_test_descriptive": {
+        "threshold": 0.531005859375,
+        "precision": 0.24916040946443435,
+        "recall": 0.45337056177390256
+      },
+      "plain_matched_correction_precision_test_descriptive": null
+    }
+  },
+  "notes": [
+    "Correction is fit on calibration frames also used for base score calibration.",
+    "Correction threshold is selected on selection frames using 4096 score bins.",
+    "Matched-precision numbers use test labels and are descriptive, not deployment thresholds.",
+    "ARC6 labels were informed by earlier model predictions.",
+    "Timing includes all requested methods and is not an end-to-end ROS benchmark."
+  ]
+}

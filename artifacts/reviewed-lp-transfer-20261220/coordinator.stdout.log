@@ -1,0 +1,234 @@
+START configure_reviewed_lp_batch.py
+Configured C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\setup\lp60-normal-20260920.toml
+Configured C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\setup\lp60-geometry-20260920.toml
+Configured C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\setup\lp24-normal-20260920.toml
+Configured C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\setup\lp24-geometry-20260920.toml
+COMPLETE configure_reviewed_lp_batch.py
+START run_reviewed_lp_batch.py
+Starting lp60-normal-20260920
+{
+  "run_directory": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp60-normal-20260920",
+  "bundle": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp60-normal-20260920\\bundle.pt"
+}
+Starting lp60-geometry-20260920
+{
+  "run_directory": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp60-geometry-20260920",
+  "bundle": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp60-geometry-20260920\\bundle.pt"
+}
+Starting lp24-normal-20260920
+{
+  "run_directory": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp24-normal-20260920",
+  "bundle": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp24-normal-20260920\\bundle.pt"
+}
+Starting lp24-geometry-20260920
+{
+  "run_directory": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp24-geometry-20260920",
+  "bundle": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_lp_transfer_batch_v1\\lp24-geometry-20260920\\bundle.pt"
+}
+COMPLETE run_reviewed_lp_batch.py
+START evaluate_reviewed_lp_batch.py
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+test frames 100
+test frames 200
+test frames 300
+test frames 400
+test frames 500
+test frames 600
+test frames 700
+test frames 800
+test frames 900
+test frames 1000
+test frames 1100
+test frames 1200
+test frames 1300
+test frames 1400
+test frames 1500
+test frames 1600
+test frames 1700
+test frames 1800
+test frames 1900
+test frames 2000
+test frames 2100
+test frames 2200
+test frames 2300
+test frames 2400
+test frames 2500
+test frames 2600
+test frames 2700
+test frames 2800
+test frames 2900
+test frames 3000
+test frames 3100
+test frames 3200
+test frames 3300
+test frames 3400
+test frames 3500
+test frames 3600
+test frames 3700
+test frames 3800
+test frames 3900
+test frames 4000
+test frames 4100
+test frames 4200
+test frames 4300
+Saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp60-normal-20260920\reviewed_batch_comparison.json
+test frames 100
+test frames 200
+test frames 300
+test frames 400
+test frames 500
+test frames 600
+test frames 700
+test frames 800
+test frames 900
+test frames 1000
+test frames 1100
+test frames 1200
+test frames 1300
+test frames 1400
+test frames 1500
+test frames 1600
+test frames 1700
+test frames 1800
+test frames 1900
+test frames 2000
+test frames 2100
+test frames 2200
+test frames 2300
+test frames 2400
+test frames 2500
+test frames 2600
+test frames 2700
+test frames 2800
+test frames 2900
+test frames 3000
+test frames 3100
+test frames 3200
+test frames 3300
+test frames 3400
+test frames 3500
+test frames 3600
+test frames 3700
+test frames 3800
+test frames 3900
+test frames 4000
+test frames 4100
+test frames 4200
+test frames 4300
+Saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp60-geometry-20260920\reviewed_batch_comparison.json
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+test frames 100
+test frames 200
+test frames 300
+test frames 400
+test frames 500
+test frames 600
+test frames 700
+test frames 800
+test frames 900
+test frames 1000
+test frames 1100
+test frames 1200
+test frames 1300
+test frames 1400
+test frames 1500
+test frames 1600
+test frames 1700
+test frames 1800
+test frames 1900
+test frames 2000
+test frames 2100
+test frames 2200
+test frames 2300
+test frames 2400
+test frames 2500
+test frames 2600
+test frames 2700
+test frames 2800
+test frames 2900
+test frames 3000
+test frames 3100
+test frames 3200
+test frames 3300
+test frames 3400
+test frames 3500
+test frames 3600
+test frames 3700
+test frames 3800
+test frames 3900
+test frames 4000
+test frames 4100
+test frames 4200
+test frames 4300
+Saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp24-normal-20260920\reviewed_batch_comparison.json
+test frames 100
+test frames 200
+test frames 300
+test frames 400
+test frames 500
+test frames 600
+test frames 700
+test frames 800
+test frames 900
+test frames 1000
+test frames 1100
+test frames 1200
+test frames 1300
+test frames 1400
+test frames 1500
+test frames 1600
+test frames 1700
+test frames 1800
+test frames 1900
+test frames 2000
+test frames 2100
+test frames 2200
+test frames 2300
+test frames 2400
+test frames 2500
+test frames 2600
+test frames 2700
+test frames 2800
+test frames 2900
+test frames 3000
+test frames 3100
+test frames 3200
+test frames 3300
+test frames 3400
+test frames 3500
+test frames 3600
+test frames 3700
+test frames 3800
+test frames 3900
+test frames 4000
+test frames 4100
+test frames 4200
+test frames 4300
+Saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\lp24-geometry-20260920\reviewed_batch_comparison.json
+COMPLETE evaluate_reviewed_lp_batch.py
+START summarize_reviewed_lp_batch.py
+Saved C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_lp_transfer_batch_v1\comparison.csv
+COMPLETE summarize_reviewed_lp_batch.py
+BATCH COMPLETE

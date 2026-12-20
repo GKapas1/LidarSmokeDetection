@@ -1,0 +1,54 @@
+{
+  "model": "lp60-geometry-20260920",
+  "bundle_sha256": "12f5700841d3beae46864f76bb0fa1f8b7248df7ce9c805206be95bc249d14d2",
+  "dataset_sha256": "14b3d978d85e9472e7c91075ccf2540384ec0cf1eef0af6560b5bd34ad28ca36",
+  "split_sha256": "2d514252e84b348dfb833530a5509502db4f25a202ab4aff8681db8788a5bbdf",
+  "base_threshold": 0.1427774578332901,
+  "correction": null,
+  "growth": {
+    "high": 0.1427774578332901,
+    "low": 0.1427774578332901,
+    "radius_m": 0.2,
+    "surface_ratio_max": 0.025,
+    "neighbors": 12
+  },
+  "groups": {
+    "car": {
+      "frames": 760,
+      "metrics": {
+        "plain": {
+          "tp": 14589,
+          "fp": 197085,
+          "tn": 9523723,
+          "fn": 52428,
+          "precision": 0.06892202159925168,
+          "recall": 0.21769103361833564,
+          "f1": 0.10469659945961657
+        }
+      },
+      "elapsed_p95_ms_all_requested_methods": 19.880445033777505
+    },
+    "arc6": {
+      "frames": 3581,
+      "metrics": {
+        "plain": {
+          "tp": 45023,
+          "fp": 1739662,
+          "tn": 44534670,
+          "fn": 199951,
+          "precision": 0.02522742108551369,
+          "recall": 0.1837868508494779,
+          "f1": 0.044365087928563376
+        }
+      },
+      "elapsed_p95_ms_all_requested_methods": 16.191900009289384
+    }
+  },
+  "notes": [
+    "Correction is fit on calibration frames also used for base score calibration.",
+    "Correction threshold is selected on selection frames using 4096 score bins.",
+    "Matched-precision numbers use test labels and are descriptive, not deployment thresholds.",
+    "ARC6 labels were informed by earlier model predictions.",
+    "Timing includes all requested methods and is not an end-to-end ROS benchmark."
+  ]
+}
