@@ -1,0 +1,636 @@
+Radius-3 bounded inference enabled (training unchanged).
+Radius-3 bounded inference enabled (training unchanged).
+train: 6335 matched targets
+selection: 701 matched targets
+calibration: 556 matched targets
+test: 4305 matched targets
+CUDA: NVIDIA GeForce RTX 3090
+Training lp-v10-r3-20260920
+Training lp-weak-clean-20260922
+Training lp-weak-clean-20260923
+Training lp-wide-20260922
+Training lp-wide-20260923
+Training lp-decay-high-20260922
+Training lp-decay-high-20260923
+Training lp-pos12-20260922
+Training lp-pos12-20260923
+Training lp-pos4-20260922
+Training lp-pos4-20260923
+Radius-3 bounded inference enabled (training unchanged).
+Postprocessing l1-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing g1-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing gt-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lv-v12-r3-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lp-v10-r3-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lp-v12-r3-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lp-v12-r2-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lp-weak-clean-20260920
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lp-weak-clean-20260921
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lp-weak-clean-20260922
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Postprocessing lp-weak-clean-20260923
+correction fit frames 100
+correction fit frames 200
+correction fit frames 300
+correction fit frames 400
+correction fit frames 500
+selection frames 100
+selection frames 200
+selection frames 300
+selection frames 400
+selection frames 500
+selection frames 600
+selection frames 700
+Test frames 100
+Test frames 200
+Test frames 300
+Test frames 400
+Test frames 500
+Test frames 600
+Test frames 700
+Test frames 800
+Test frames 900
+Test frames 1000
+Test frames 1100
+Test frames 1200
+Test frames 1300
+Test frames 1400
+Test frames 1500
+Test frames 1600
+Test frames 1700
+Test frames 1800
+Test frames 1900
+Test frames 2000
+Test frames 2100
+Test frames 2200
+Test frames 2300
+Test frames 2400
+Test frames 2500
+Test frames 2600
+Test frames 2700
+Test frames 2800
+Test frames 2900
+Test frames 3000
+Test frames 3100
+Test frames 3200
+Test frames 3300
+Test frames 3400
+Test frames 3500
+Test frames 3600
+Test frames 3700
+Test frames 3800
+Test frames 3900
+Test frames 4000
+Test frames 4100
+Test frames 4200
+Test frames 4300
+Batch complete: C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\runs\reviewed_overnight_v1

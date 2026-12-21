@@ -1,0 +1,50 @@
+{
+  "manifest_sha256": "14b3d978d85e9472e7c91075ccf2540384ec0cf1eef0af6560b5bd34ad28ca36",
+  "matched_split_sha256": "77fa3a63cfb8906ad21ba340e205107469fea0d2d15c98b4e027651b284677b2",
+  "models": [
+    {
+      "name": "l1-20260920",
+      "sha256": "8af2bac7d18e1a645a47df862a343a1f47cce2d007ddb04a6c62faa4bb30fb29"
+    },
+    {
+      "name": "g1-20260920",
+      "sha256": "7c4ac1715617029ad1afb08bddb9da4b36806d1e44d39f70e421ec34465cd0e5"
+    },
+    {
+      "name": "gt-20260920",
+      "sha256": "baa82c6125fb791e1cd027735486fae8129c135d0326e0a9cae3ba67ca322a04"
+    },
+    {
+      "name": "lv-v12-r3-20260920",
+      "sha256": "d7e586b1878af070df7726243affc8812e13ece60d983bdb1bbebdb83c9ca2d8"
+    },
+    {
+      "name": "lp-v10-r3-20260920",
+      "sha256": "db83aca05dd5f91b87a8ab8df3deb2fbd83aa6b5610094ef531d7237f6e53357"
+    },
+    {
+      "name": "lp-v12-r3-20260920",
+      "sha256": "db9b5c32bb87dd2f4d556d0f5d33488cef60d25de2eaa4e1628b07c1a87ba623"
+    },
+    {
+      "name": "lp-v12-r2-20260920",
+      "sha256": "c6585483e79a87e90ee2a3ad15d0a600abfab70189ce231bd477d67e1a7c0bde"
+    },
+    {
+      "name": "lp-weak-clean-20260920",
+      "sha256": "0654a564ecf8b28e4f0da8d8413c630593039c601a828561cd557e232eaf3ab4"
+    },
+    {
+      "name": "lp-weak-clean-20260921",
+      "sha256": "047d92330632bb7833687398b4092fdb1d9e76e478e548ca2c4c0fe26227b73e"
+    },
+    {
+      "name": "lp-weak-clean-20260922",
+      "sha256": "259d5fe90c68b11e08f799ca006f2f78147b633d9c9a7ba8de96cc4a63b1fa11"
+    },
+    {
+      "name": "lp-weak-clean-20260923",
+      "sha256": "1b3c0df009b31e5f7c686e8bfed15c2c279ec3a40fa011643866d752bb840e6b"
+    }
+  ]
+}

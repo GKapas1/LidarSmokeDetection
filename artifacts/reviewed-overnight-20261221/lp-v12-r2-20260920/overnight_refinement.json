@@ -1,0 +1,135 @@
+{
+  "fixed": {
+    "bundle_sha256": "c6585483e79a87e90ee2a3ad15d0a600abfab70189ce231bd477d67e1a7c0bde",
+    "dataset_sha256": "14b3d978d85e9472e7c91075ccf2540384ec0cf1eef0af6560b5bd34ad28ca36",
+    "matched_split_sha256": "77fa3a63cfb8906ad21ba340e205107469fea0d2d15c98b4e027651b284677b2",
+    "weights": [
+      1.7812561686059212,
+      0.14376876238938288,
+      1.2394620777180505,
+      -0.48716417522374683
+    ],
+    "threshold": 0.994873046875,
+    "base_threshold": 0.9139549136161804,
+    "fit": {
+      "samples": 74604,
+      "smoke_samples": 11884,
+      "objective": 0.037028326068650336
+    },
+    "growth_radius_m": 0.2,
+    "low_threshold_rule": "min(0.4, high)"
+  },
+  "groups": {
+    "car": {
+      "frames": 752,
+      "metrics": {
+        "plain": {
+          "tp": 52765,
+          "fp": 3087,
+          "tn": 9625015,
+          "fn": 14250,
+          "precision": 0.944728926448471,
+          "recall": 0.7873610385734537,
+          "f1": 0.8588962048393791
+        },
+        "growth": {
+          "tp": 57457,
+          "fp": 7761,
+          "tn": 9620341,
+          "fn": 9558,
+          "precision": 0.8809991106749671,
+          "recall": 0.8573752145042155,
+          "f1": 0.8690266423661265
+        },
+        "correction": {
+          "tp": 53177,
+          "fp": 2947,
+          "tn": 9625155,
+          "fn": 13838,
+          "precision": 0.947491269332193,
+          "recall": 0.7935089159143476,
+          "f1": 0.8636906260404908
+        },
+        "correction_then_growth": {
+          "tp": 59569,
+          "fp": 9698,
+          "tn": 9618404,
+          "fn": 7446,
+          "precision": 0.8599910491287337,
+          "recall": 0.8888905468924868,
+          "f1": 0.8742020222773367
+        }
+      },
+      "growth_added_smoke_background_dark_ignored": [
+        4692,
+        4674,
+        2738,
+        8488
+      ],
+      "corrected_growth_added_smoke_background_dark_ignored": [
+        6392,
+        6751,
+        3493,
+        11980
+      ]
+    },
+    "arc6": {
+      "frames": 3553,
+      "metrics": {
+        "plain": {
+          "tp": 126984,
+          "fp": 125384,
+          "tn": 45789421,
+          "fn": 115623,
+          "precision": 0.5031699740062131,
+          "recall": 0.5234144109609368,
+          "f1": 0.5130925804333551
+        },
+        "growth": {
+          "tp": 156015,
+          "fp": 243433,
+          "tn": 45671372,
+          "fn": 86592,
+          "precision": 0.39057649556387813,
+          "recall": 0.6430770752698809,
+          "f1": 0.4859864030340079
+        },
+        "correction": {
+          "tp": 128845,
+          "fp": 106184,
+          "tn": 45808621,
+          "fn": 113762,
+          "precision": 0.5482089444281344,
+          "recall": 0.5310852531048156,
+          "f1": 0.5395112596202967
+        },
+        "correction_then_growth": {
+          "tp": 163935,
+          "fp": 320725,
+          "tn": 45594080,
+          "fn": 78672,
+          "precision": 0.3382474311888747,
+          "recall": 0.675722464726904,
+          "f1": 0.4508248002453019
+        }
+      },
+      "growth_added_smoke_background_dark_ignored": [
+        29031,
+        118049,
+        60226,
+        7980
+      ],
+      "corrected_growth_added_smoke_background_dark_ignored": [
+        35090,
+        214541,
+        87240,
+        13152
+      ]
+    }
+  },
+  "notes": [
+    "Correction and base calibration use the same calibration frames.",
+    "ARC6 labels are model-informed; tests were previously inspected.",
+    "Matched target frames exclude incomplete GT histories."
+  ]
+}

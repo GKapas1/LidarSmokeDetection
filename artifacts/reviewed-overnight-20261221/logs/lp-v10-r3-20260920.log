@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\cli.py", line 226, in <module>
+    main()
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\cli.py", line 222, in main
+    handlers[args.command](args)
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\cli.py", line 113, in _train
+    run_dir = train_model(
+              ^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\train.py", line 345, in train_model
+    selection = collect_predictions(
+                ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\evaluate.py", line 143, in collect_predictions
+    frame_output, frame_labels, valid = adapter_frame_logits(
+                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\evaluate.py", line 99, in adapter_frame_logits
+    point_logits = adapter.expand_logits(model(features), prepared)
+                                         ^^^^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1751, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\.venv\Lib\site-packages\torch\nn\modules\module.py", line 1762, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Guest Account\Desktop\Thesis\LidarSmokeDetection\trainer\src\smoke_trainer\models.py", line 254, in forward
+    neighbors = pooled[order[bounded]].masked_fill(~present[:, :, None], -torch.inf)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: CUDA error: out of memory
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+Radius-3 bounded inference enabled (training unchanged).
+{
+  "run_directory": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_overnight_v1\\lp-v10-r3-20260920",
+  "bundle": "C:\\Users\\Guest Account\\Desktop\\Thesis\\LidarSmokeDetection\\runs\\reviewed_overnight_v1\\lp-v10-r3-20260920\\bundle.pt"
+}

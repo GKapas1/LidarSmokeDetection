@@ -1,0 +1,20 @@
+{
+  "bundle_sha256": "259d5fe90c68b11e08f799ca006f2f78147b633d9c9a7ba8de96cc4a63b1fa11",
+  "dataset_sha256": "14b3d978d85e9472e7c91075ccf2540384ec0cf1eef0af6560b5bd34ad28ca36",
+  "matched_split_sha256": "77fa3a63cfb8906ad21ba340e205107469fea0d2d15c98b4e027651b284677b2",
+  "weights": [
+    1.358340985726299,
+    0.42059776080667227,
+    1.8694075626220645,
+    -1.0211887336036551
+  ],
+  "threshold": 0.9892578125,
+  "base_threshold": 0.8187859654426575,
+  "fit": {
+    "samples": 74604,
+    "smoke_samples": 11884,
+    "objective": 0.07083371738844563
+  },
+  "growth_radius_m": 0.2,
+  "low_threshold_rule": "min(0.4, high)"
+}

@@ -17,3 +17,4 @@ environments must not be committed.
 - [December spatial follow-up](december-spatial-20261220/README.md): 12 runs comparing voxel size and context, with frozen held-out evaluations.
 - [ARC6 / ARC7 cross-session experiments](arc6-arc7-cross-session-20261220/README.md): both training directions, trained models, splits, and held-out reports.
 - [Reviewed LP transfer batch](reviewed-lp-transfer-20261220/README.md): four models, refinement results, and frame-aligned test decisions.
+- [Reviewed overnight model sweep](reviewed-overnight-20261221/README.md): 60 trained runs and 11 finalist refinement evaluations.
