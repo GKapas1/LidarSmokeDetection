@@ -247,12 +247,18 @@ class ContextVoxelPointNet(nn.Module):
         strides = torch.stack((extent[1] * extent[2], extent[2], extent.new_ones(())))
         keys = ((coordinates - origin) * strides).sum(dim=1)
         sorted_keys, order = keys.sort()
-        neighbor_keys = ((coordinates[:, None, :] + self.offsets - origin) * strides).sum(dim=2)
-        positions = torch.searchsorted(sorted_keys, neighbor_keys)
-        bounded = positions.clamp(max=len(keys) - 1)
-        present = (positions < len(keys)) & (sorted_keys[bounded] == neighbor_keys)
-        neighbors = pooled[order[bounded]].masked_fill(~present[:, :, None], -torch.inf)
-        context = neighbors.max(dim=1).values
+        # Radius-3 neighborhoods can exhaust GPU memory on a full scan. Match
+        # the overnight inference retry: split only inference, never training.
+        blocks = coordinates.split(512) if radius == 3 and not torch.is_grad_enabled() else (coordinates,)
+        contexts = []
+        for block in blocks:
+            neighbor_keys = ((block[:, None, :] + self.offsets - origin) * strides).sum(dim=2)
+            positions = torch.searchsorted(sorted_keys, neighbor_keys)
+            bounded = positions.clamp(max=len(keys) - 1)
+            present = (positions < len(keys)) & (sorted_keys[bounded] == neighbor_keys)
+            neighbors = pooled[order[bounded]].masked_fill(~present[:, :, None], -torch.inf)
+            contexts.append(neighbors.max(dim=1).values)
+        context = torch.cat(contexts, dim=0)
         return self.classify(embeddings, pooled, context, inverse)
 
 

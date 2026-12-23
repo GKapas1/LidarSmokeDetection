@@ -316,6 +316,36 @@ smoke-train predict \
   --output runs/corrected-model-comparison-v1/lp-10cm-20260920/example-prediction.npz
 ```
 
+### Reviewed LP10 with correction and growth
+
+The reviewed 10 cm LP model and its frozen correction parameters are in
+`artifacts/reviewed-overnight-20261221/lp-v10-r3-20260920`. To run one frame
+from the reviewed release (change the chunk and frame to the desired indices):
+
+```bash
+python trainer/scripts/predict_lp10_growth.py --chunk 16 --frame 417 \
+  --output runs/lp10-growth-example.npz --device auto
+```
+
+By default, `predicted_label` is the correction-then-growth decision. Use
+`--method plain`, `growth`, `correction`, or `correction_then_growth` to
+select it. The NPZ also contains all four Boolean decisions, valid mask,
+base and corrected smoke scores, and the points added by each growth stage,
+aligned with the input points. Invalid points are never predicted as smoke.
+Override `--bundle`, `--refinement`, and `--manifest` when copying files to a
+different location. The refinement file is bound to the bundle by SHA-256;
+copy both together. Python callers can use `RefinedPredictor.load(...)` and
+`predict(frame)` from `smoke_trainer.refined_predict`.
+
+Growth uses the frozen selection threshold for its seed scores, a candidate
+threshold of `min(0.4, seed threshold)`, a 20 cm radius and the same surface
+check as the overnight evaluation. On ARC6, correction followed by growth
+increased recall but also substantially increased false positives; see the
+[overnight archive](../artifacts/reviewed-overnight-20261221/README.md).
+The wrapper processes one frame at a time; it does not integrate a ROS node.
+Radius-3 model inference is blocked in groups of 512 voxels to match the
+memory-bounded overnight retry, while training retains the original operation.
+
 For a quick pipeline check, `train` accepts `--max-train-frames`,
 `--max-eval-frames`, and `--max-epochs`. Such a run is diagnostic only because the
 limited prefixes may not contain both classes. Normal experiments use complete split
