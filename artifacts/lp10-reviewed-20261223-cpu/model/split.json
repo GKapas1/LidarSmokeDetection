@@ -1,0 +1,773 @@
+{
+  "version": 1,
+  "protocol": "same_targets_as_gt",
+  "chunks": [
+    {
+      "index": 0,
+      "sha256": "6ec73f308413ac2861d0cef487307b200d665711ab8f187fe22ca390546efbfc"
+    },
+    {
+      "index": 1,
+      "sha256": "0f2f7bacdf83c04a159c937a66dddd349cb6c238156fd7b41efc7787e8edb1dd"
+    },
+    {
+      "index": 2,
+      "sha256": "e127e265ea5d56bfe070d6c32df90ba3745d890be526986dd2010a97da58629a"
+    },
+    {
+      "index": 3,
+      "sha256": "17efea171c652996b7ac725bd74a703a1ed4968a05053c6b618096f9790b6677"
+    },
+    {
+      "index": 4,
+      "sha256": "4e04b83ad8f7804ca77f08c0b5daafdfcc89e9847a82984213b034fd28b9dd4d"
+    },
+    {
+      "index": 5,
+      "sha256": "9163eea701d4cf7272966d752708d51faa1a4e5436896de7f20aeed7bf019eab"
+    },
+    {
+      "index": 6,
+      "sha256": "1a82e1aba22d05374e0935ed5ce564081c821bdfb3ff8c654802a32f82fb0d0b"
+    },
+    {
+      "index": 7,
+      "sha256": "75c84e762e41bb50ffce6cd3cde5b9c403549a02cf6aff9b418bea76931f068f"
+    },
+    {
+      "index": 8,
+      "sha256": "1c25941e4fd2fe8246f4793b81b4e5978785effbf46181860f0451ad55591c8f"
+    },
+    {
+      "index": 9,
+      "sha256": "44b62f065b86339fc93fac132913d37fcfe6c535bfc4b9fd8005094adc5b2d81"
+    },
+    {
+      "index": 10,
+      "sha256": "3691148fcb7235ea9db9a244a340494c0555870e8f31f94b3bf013dfdfcc23b9"
+    },
+    {
+      "index": 11,
+      "sha256": "c065a8ed4a29e8d657b8bd42bc24e4e131a72e0d5836ae8e95dea6cf94521b50"
+    },
+    {
+      "index": 12,
+      "sha256": "f20194581c4b5a821a7589c3e88db602b75aeb1e46d40bcc6aaf785f25aed9ca"
+    },
+    {
+      "index": 13,
+      "sha256": "957334a347cd5eef3d9d8e56a74f6d3cbeb5401dc62bfb342b50f36fae0407bd"
+    },
+    {
+      "index": 14,
+      "sha256": "c26be9b16f7ac02e20516617b2ff8eb9fa8f964596e0b8e82a8190dc076c9429"
+    },
+    {
+      "index": 15,
+      "sha256": "4356ad4746d623102c3fc02ed59539134adb162b68daab7766891b1471df4f0a"
+    },
+    {
+      "index": 16,
+      "sha256": "e1c546fce61c4ffb0638bca6365275a441c6d0f739d058a4a3d206fa9eb43929"
+    },
+    {
+      "index": 17,
+      "sha256": "485559dc19119e31ba477aca116f69d59fa0e3c9d80253ea1339e43648ebe8dd"
+    },
+    {
+      "index": 18,
+      "sha256": "aacb60f13bf8175836b802d562f860fc114a864dd45c6359f4c2da261f95b6f7"
+    },
+    {
+      "index": 19,
+      "sha256": "ef73f879f0fdc40ab3c5e32d8a0b0bd412cb4cc619a08e22e241084fed04951d"
+    },
+    {
+      "index": 20,
+      "sha256": "51db16eda50e5d5aa1783db28e3b02438e76f37abb73970da80cb5efee3e1277"
+    },
+    {
+      "index": 21,
+      "sha256": "4b792f80ec428f7d5121ad98286f078b378be038fd950ac387d1fb154d45fc7d"
+    },
+    {
+      "index": 22,
+      "sha256": "ed38e6f360170aecbdaeb7e33823d7d17b6f350ad84e0237156994f07d08e254"
+    },
+    {
+      "index": 23,
+      "sha256": "d8ab310a6ab75e4cdf7129f3f0bf21c217c73e5f49c695282a89e1af1f51b90f"
+    },
+    {
+      "index": 24,
+      "sha256": "99294038b889cc45c3665442a95b4487429f034a7272748d251d8ee5f36d7ad6"
+    },
+    {
+      "index": 25,
+      "sha256": "8b81a3a80ed28aa64590bdd5c99661e0c474faf61c7bd66724bfa8b860f0ecde"
+    },
+    {
+      "index": 26,
+      "sha256": "9ebb6d5ce427506259565cf642e7a26bbb6376b0b2d24c6a2ffddcfcffba5c4e"
+    },
+    {
+      "index": 27,
+      "sha256": "45721432a682661b2507d98f12126580e07b5cdfb753b9d3b448ea1985d2a8db"
+    },
+    {
+      "index": 28,
+      "sha256": "beb00d9f865249d2b9808d6db40aa80f95e69d4bd632067ad118efddb1aef154"
+    },
+    {
+      "index": 29,
+      "sha256": "7c89dc9afa7369e5627ccb13ca8fb23ed3186dd65be82388506123d1315c0541"
+    }
+  ],
+  "source_split_sha256": "3695e89662df5f974b9fe5b97f97ab26ee0571e87beda36b0ea617bda7988b7d",
+  "roles": {
+    "train": [
+      {
+        "chunk_index": 0,
+        "ranges": [
+          [
+            8,
+            476
+          ]
+        ]
+      },
+      {
+        "chunk_index": 1,
+        "ranges": [
+          [
+            8,
+            278
+          ]
+        ]
+      },
+      {
+        "chunk_index": 3,
+        "ranges": [
+          [
+            8,
+            464
+          ]
+        ]
+      },
+      {
+        "chunk_index": 5,
+        "ranges": [
+          [
+            8,
+            312
+          ]
+        ]
+      },
+      {
+        "chunk_index": 7,
+        "ranges": [
+          [
+            8,
+            404
+          ]
+        ]
+      },
+      {
+        "chunk_index": 9,
+        "ranges": [
+          [
+            8,
+            362
+          ]
+        ]
+      },
+      {
+        "chunk_index": 10,
+        "ranges": [
+          [
+            108,
+            239
+          ],
+          [
+            325,
+            508
+          ],
+          [
+            628,
+            688
+          ]
+        ]
+      },
+      {
+        "chunk_index": 11,
+        "ranges": [
+          [
+            9,
+            172
+          ],
+          [
+            231,
+            447
+          ],
+          [
+            507,
+            595
+          ],
+          [
+            653,
+            756
+          ]
+        ]
+      },
+      {
+        "chunk_index": 12,
+        "ranges": [
+          [
+            9,
+            575
+          ]
+        ]
+      },
+      {
+        "chunk_index": 13,
+        "ranges": [
+          [
+            125,
+            188
+          ],
+          [
+            300,
+            401
+          ],
+          [
+            500,
+            582
+          ]
+        ]
+      },
+      {
+        "chunk_index": 14,
+        "ranges": [
+          [
+            9,
+            766
+          ]
+        ]
+      },
+      {
+        "chunk_index": 15,
+        "ranges": [
+          [
+            9,
+            265
+          ],
+          [
+            283,
+            289
+          ],
+          [
+            312,
+            322
+          ],
+          [
+            368,
+            416
+          ]
+        ]
+      },
+      {
+        "chunk_index": 16,
+        "ranges": [
+          [
+            4,
+            300
+          ]
+        ]
+      },
+      {
+        "chunk_index": 17,
+        "ranges": [
+          [
+            4,
+            300
+          ]
+        ]
+      },
+      {
+        "chunk_index": 18,
+        "ranges": [
+          [
+            4,
+            300
+          ]
+        ]
+      },
+      {
+        "chunk_index": 19,
+        "ranges": [
+          [
+            4,
+            300
+          ]
+        ]
+      },
+      {
+        "chunk_index": 20,
+        "ranges": [
+          [
+            4,
+            300
+          ]
+        ]
+      },
+      {
+        "chunk_index": 21,
+        "ranges": [
+          [
+            4,
+            300
+          ]
+        ]
+      },
+      {
+        "chunk_index": 22,
+        "ranges": [
+          [
+            4,
+            260
+          ]
+        ]
+      }
+    ],
+    "selection": [
+      {
+        "chunk_index": 4,
+        "ranges": [
+          [
+            8,
+            446
+          ]
+        ]
+      },
+      {
+        "chunk_index": 6,
+        "ranges": [
+          [
+            8,
+            271
+          ]
+        ]
+      }
+    ],
+    "calibration": [
+      {
+        "chunk_index": 2,
+        "ranges": [
+          [
+            8,
+            168
+          ]
+        ]
+      },
+      {
+        "chunk_index": 8,
+        "ranges": [
+          [
+            8,
+            406
+          ]
+        ]
+      }
+    ],
+    "test": [
+      {
+        "chunk_index": 23,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 24,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 25,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 26,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 27,
+        "ranges": [
+          [
+            4,
+            599
+          ]
+        ]
+      },
+      {
+        "chunk_index": 28,
+        "ranges": [
+          [
+            4,
+            600
+          ]
+        ]
+      },
+      {
+        "chunk_index": 29,
+        "ranges": [
+          [
+            4,
+            10
+          ]
+        ]
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "chunk_index": 0,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 1,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 2,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 3,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 4,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 5,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 6,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 7,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 8,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 9,
+      "ranges": [
+        [
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "chunk_index": 10,
+      "ranges": [
+        [
+          0,
+          108
+        ],
+        [
+          239,
+          325
+        ],
+        [
+          508,
+          628
+        ],
+        [
+          688,
+          729
+        ]
+      ]
+    },
+    {
+      "chunk_index": 11,
+      "ranges": [
+        [
+          0,
+          9
+        ],
+        [
+          172,
+          231
+        ],
+        [
+          447,
+          507
+        ],
+        [
+          595,
+          653
+        ],
+        [
+          756,
+          784
+        ]
+      ]
+    },
+    {
+      "chunk_index": 12,
+      "ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "chunk_index": 13,
+      "ranges": [
+        [
+          0,
+          125
+        ],
+        [
+          188,
+          300
+        ],
+        [
+          401,
+          500
+        ],
+        [
+          582,
+          669
+        ]
+      ]
+    },
+    {
+      "chunk_index": 14,
+      "ranges": [
+        [
+          0,
+          9
+        ]
+      ]
+    },
+    {
+      "chunk_index": 15,
+      "ranges": [
+        [
+          0,
+          9
+        ],
+        [
+          265,
+          283
+        ],
+        [
+          289,
+          312
+        ],
+        [
+          322,
+          368
+        ]
+      ]
+    },
+    {
+      "chunk_index": 16,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 17,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 18,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 19,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 20,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 21,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 22,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 23,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 24,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 25,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 26,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 27,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 28,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "chunk_index": 29,
+      "ranges": [
+        [
+          0,
+          4
+        ]
+      ]
+    }
+  ],
+  "manifest_sha256": "a9a351a2cd620c6877190986990cb07240a136236e9421619f3d991761ba5ccd",
+  "split_sha256": "4ea7a3937ae85392fb09ae5b2619dbc7fa3f397d4709fd60a5774d8fbf122c63"
+}

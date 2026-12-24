@@ -1,0 +1,57 @@
+Verifying all dataset chunk checksums (this can take a while)...
+train: 7113 frames
+selection: 701 frames
+calibration: 558 frames
+test: 3581 frames
+Configuration: /home/e12433711/LidarSmokeDetection/runs/lp10-reviewed-20261223-cpu/config.toml
+Starting or resuming training; progress.json updates every 25 training frames.
+{
+  "run_directory": "/home/e12433711/LidarSmokeDetection/runs/lp10-reviewed-20261223-cpu/model",
+  "bundle": "/home/e12433711/LidarSmokeDetection/runs/lp10-reviewed-20261223-cpu/model/bundle.pt"
+}
+Training and threshold frozen. Evaluating all ARC6 test frames; this may take a long time.
+{
+  "frames": 3581,
+  "calibration": {
+    "slope": 1.6079227312023439,
+    "bias": -0.17894058922411427
+  },
+  "metrics": {
+    "overall": {
+      "points": 46519306,
+      "positives": 244974,
+      "prevalence": 0.005266071682152782,
+      "average_precision": 0.5457406739789761,
+      "roc_auc": 0.9771086010448249,
+      "brier_score": 0.006234552751512527,
+      "threshold": 0.9032614827156067,
+      "true_positive": 103932,
+      "false_positive": 49979,
+      "true_negative": 46224353,
+      "false_negative": 141042,
+      "precision": 0.6752733722735866,
+      "recall": 0.42425726811824926,
+      "f1": 0.5211126013763365,
+      "false_positive_rate": 0.0010800588110056349
+    },
+    "grandtour_ros1": {
+      "points": 46519306,
+      "positives": 244974,
+      "prevalence": 0.005266071682152782,
+      "average_precision": 0.5457406739789761,
+      "roc_auc": 0.9771086010448249,
+      "brier_score": 0.006234552751512527,
+      "threshold": 0.9032614827156067,
+      "true_positive": 103932,
+      "false_positive": 49979,
+      "true_negative": 46224353,
+      "false_negative": 141042,
+      "precision": 0.6752733722735866,
+      "recall": 0.42425726811824926,
+      "f1": 0.5211126013763365,
+      "false_positive_rate": 0.0010800588110056349
+    }
+  },
+  "partition": "test"
+}
+Complete. ARC6 report: /home/e12433711/LidarSmokeDetection/runs/lp10-reviewed-20261223-cpu/model/arc6_test_metrics.json
