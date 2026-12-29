@@ -211,8 +211,11 @@ class ContextVoxelPointNet(nn.Module):
         head_widths: Sequence[int],
         *,
         context_radius_voxels: int = 1,
+        head_dropout: float = 0.0,
     ):
         super().__init__()
+        if not 0 <= head_dropout < 1:
+            raise ValueError("head_dropout must be in [0, 1)")
         if input_features < 7:
             raise ValueError("context voxel model requires local XYZ, intensity and grid XYZ")
         self.input_features = input_features
@@ -221,6 +224,13 @@ class ContextVoxelPointNet(nn.Module):
         widths = _positive_widths("point_widths", point_widths)
         self.encoder = _mlp(input_features - 3, widths)
         self.head = _mlp(self.head_inputs * widths[-1], _positive_widths("head_widths", head_widths), final_width=1)
+        if head_dropout:
+            layers = []
+            for layer in self.head:
+                layers.append(layer)
+                if isinstance(layer, nn.ReLU):
+                    layers.append(nn.Dropout(head_dropout))
+            self.head = nn.Sequential(*layers)
         self.context_radius_voxels = context_radius_voxels
         axis = torch.arange(-context_radius_voxels, context_radius_voxels + 1)
         self.register_buffer("offsets", torch.cartesian_prod(axis, axis, axis))
@@ -383,6 +393,7 @@ def create_model(name: str, input_features: int, parameters: dict) -> nn.Module:
         return ContextLocalPointNet(
             input_features, parameters["point_widths"], parameters["head_widths"],
             context_radius_voxels=parameters.get("context_radius_voxels", 1),
+            head_dropout=float(parameters.get("head_dropout", 0.0)),
         )
     if name == "global_pointnet":
         return GlobalPointNet(

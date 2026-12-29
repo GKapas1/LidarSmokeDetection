@@ -220,7 +220,7 @@ class VoxelPointAdapter:
         point_index[valid] = np.arange(valid.sum(), dtype=np.int64)
         points = xyz[valid]
         if len(points):
-            coordinates = np.floor(points.astype(np.float64) / size).astype(np.int64)
+            coordinates = np.floor((points.astype(np.float64) + np.asarray(data_config.get("voxel_grid_offset", (0, 0, 0)))) / size).astype(np.int64)
             _, inverse, counts = np.unique(coordinates, axis=0, return_inverse=True, return_counts=True)
             if len(counts) > 2**24:
                 raise ValueError("too many voxels for float32 grouping indices")
@@ -256,7 +256,7 @@ class ContextVoxelAdapter(VoxelPointAdapter):
 
     def prepare(self, frame: Frame, data_config: dict) -> PreparedFrame:
         prepared = super().prepare(frame, data_config)
-        coordinates = np.floor(frame.xyz[prepared.valid].astype(np.float64) / float(data_config["voxel_size_m"]))
+        coordinates = np.floor((frame.xyz[prepared.valid].astype(np.float64) + np.asarray(data_config.get("voxel_grid_offset", (0, 0, 0)))) / float(data_config["voxel_size_m"]))
         if np.any(np.abs(coordinates) > 2**24):
             raise ValueError("grid coordinates exceed exact float32 integer range")
         return replace(prepared, features=np.column_stack((prepared.features[:, :4], coordinates)).astype(np.float32))

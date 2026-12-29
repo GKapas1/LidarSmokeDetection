@@ -40,6 +40,7 @@ from .evaluate import (
     save_report,
 )
 from .features import FeatureNormalizer
+from .loss_weights import MinedWeights, range_weights
 from .metrics import average_precision
 from .models import create_model
 
@@ -162,6 +163,14 @@ def train_model(
         raise ValueError("interleaved sampling requires a step limit")
     if step_limit is not None and int(step_limit) <= 0:
         raise ValueError("max_optimizer_steps_per_epoch must be positive")
+    mined_path = training.get("mined_weights_dir")
+    range_buckets = training.get("positive_range_weights")
+    if (mined_path or range_buckets) and config["model"]["name"] != "context_local_pointnet":
+        raise ValueError("Point weights require context_local_pointnet")
+    if mined_path and (frame_augmentation or weak_weight != 1):
+        raise ValueError("Mined weights cannot be combined with frame augmentation or weak-clean weighting")
+    if range_buckets and float(training["positive_weight"]) <= 0:
+        raise ValueError("positive_weight must be positive")
     seed = int(training["seed"])
     seed_everything(seed)
     device = resolve_device(str(training["device"]))
@@ -192,6 +201,7 @@ def train_model(
                 "rebuild the split before training"
             )
 
+    mined = MinedWeights(mined_path, config["data"]["manifest"], config["data"]["split"]) if mined_path else None
     if resume_run is None:
         if run_name is None:
             run_name = datetime.now(timezone.utc).strftime("local-%Y%m%dT%H%M%SZ")
@@ -227,6 +237,9 @@ def train_model(
         saved_split = run_dir / "split.json"
         if saved_split.is_file() and load_split_plan(dataset, saved_split)["split_sha256"] != split["split_sha256"]:
             raise ValueError("resume split differs from the saved training split")
+        for key in ("mined_weights_dir", "positive_range_weights"):
+            if checkpoint["config"]["training"].get(key) != training.get(key):
+                raise ValueError(f"resume checkpoint {key} differs from configuration")
         if checkpoint["config"]["training"].get("weak_clean_weight", 1.0) != weak_weight:
             raise ValueError("resume checkpoint weak clean weight differs from the configuration")
         if checkpoint["config"]["training"].get("frame_sampling", "chunk_shuffle") != sampling:
@@ -299,7 +312,10 @@ def train_model(
         frame_rng = np.random.default_rng(seed + epoch + 100_000)
         for frame in frames:
             frame, counts = augment_training_frame(frame, frame_augmentation, frame_rng, donors)
-            prepared = adapter.prepare(frame, config["data"])
+            data_options = config["data"]
+            if "grid_offset" in frame_augmentation and frame_rng.random() < frame_augmentation["grid_offset"]["probability"]:
+                data_options = dict(data_options, voxel_grid_offset=frame_rng.uniform(0, float(data_options["voxel_size_m"]), 3))
+            prepared = adapter.prepare(frame, data_options)
             valid = prepared.valid & (prepared.labels != 255)
             if not np.any(valid) or not len(prepared.features):
                 continue
@@ -312,9 +328,16 @@ def train_model(
             optimizer.zero_grad(set_to_none=True)
             point_logits = adapter.expand_logits(model(features), prepared)
             weights, weak_count = _weak_clean_weights(frame, valid, weak_weight)
+            if mined is not None:
+                weights = mined.for_frame(frame)[valid]
+                counts["mined_points_upweighted"] = int((weights > 1).sum())
+            if range_buckets:
+                extra = range_weights(frame, float(training["positive_weight"]), range_buckets)[valid]
+                weights = extra if weights is None else weights * extra
             point_weights = None
-            if weights is not None:
+            if weak_count:
                 counts["weak_clean_points_upweighted"] = weak_count
+            if weights is not None:
                 point_weights = torch.from_numpy(weights).to(device)
             loss = F.binary_cross_entropy_with_logits(
                 point_logits[mask], labels[mask], pos_weight=positive_weight, weight=point_weights

@@ -82,3 +82,40 @@ def test_extra_features_train_end_to_end(tmp_path):
     frame=ds.frame(ds.chunks[0],ds.load_chunk(0),0)
     probability,valid=predictor.predict(frame)
     assert np.isfinite(probability[valid]).all()
+
+
+def test_distance_quotas_use_training_frames_and_are_deterministic():
+    chunks = [SimpleNamespace(source_domain='car_ros2', recording_id='outside_smoke', condition='smoke'),
+              SimpleNamespace(source_domain='car_ros2', recording_id='clean', condition='clean'),
+              SimpleNamespace(source_domain='grandtour_ros1', recording_id='arc7', condition='smoke')]
+    class Dataset:
+        def __init__(self): self.chunks=chunks; self.loads=0
+        def load_chunk(self, index): self.loads += 1; return {}
+        def frame(self, chunk, arrays, index):
+            distance=[2.,6.,9.][index]
+            return SimpleNamespace(xyz=np.array([[distance,0,0]]*5), intensity=np.ones(5), label=np.ones(5))
+    ds=Dataset(); refs=[FrameRef(0,i) for i in range(3)]+[FrameRef(1,0),FrameRef(2,0)]
+    profile={'car_smoke':.8,'car_clean':.1,'grandtour':.1,'distance_smoke':{'share_5to8m':.15,'share_ge8m':.25,'min_points':5}}
+    one=list(_interleaved_refs(ds,refs,9,1400,None,profile)); two=list(_interleaved_refs(ds,refs,9,1400,None,profile))
+    assert one==two and ds.loads==1
+    count=Counter(one)
+    assert count[FrameRef(0,1)] >= 210 and count[FrameRef(0,2)] >= 350
+    assert count[FrameRef(1,0)]==140 and count[FrameRef(2,0)]==140
+    assert sum(count[FrameRef(0,i)] for i in range(3))==1120
+    assert set(one)<=set(refs)
+    with pytest.raises(ValueError,match='no eligible training frames'):
+        list(_interleaved_refs(Dataset(), [FrameRef(0,0),FrameRef(1,0),FrameRef(2,0)],9,1400,None,profile))
+
+
+def test_clean_recording_allowlist_limits_sampling():
+    chunks=[SimpleNamespace(source_domain='car_ros2',recording_id=n,condition=c)
+            for n,c in [('smoke','smoke'),('chaos_clean','clean'),('slanted_clean','clean'),('outside_clean','clean')]]
+    chunks.append(SimpleNamespace(source_domain='grandtour_ros1',recording_id='arc7',condition='smoke'))
+    ds=SimpleNamespace(chunks=chunks); refs=[FrameRef(i,0) for i in range(len(chunks))]
+    profile={'car_smoke':.8,'car_clean':.1,'grandtour':.1,'clean_recordings':['chaos_clean','slanted_clean']}
+    counts=Counter(r.chunk_index for r in _interleaved_refs(ds,refs,12,1400,None,profile))
+    assert counts=={0:1120,1:70,2:70,4:140}
+    with pytest.raises(ValueError,match='not found'):
+        list(_interleaved_refs(ds,refs,12,1400,None,dict(profile,clean_recordings=['chaos_clean','missing'])))
+    with pytest.raises(ValueError,match='nonempty'):
+        list(_interleaved_refs(ds,refs,12,1400,None,dict(profile,clean_recordings=[])))

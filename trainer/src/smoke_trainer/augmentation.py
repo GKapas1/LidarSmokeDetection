@@ -15,7 +15,7 @@ def validate_augmentation(config: dict, model_name: str) -> None:
         return
     if model_name not in {"global_pointnet", "global_temporal_pointnet", "local_mlp", "voxel_pointnet", "context_local_pointnet"}:
         raise ValueError("Frame augmentation is unsupported for this model")
-    unknown = set(config) - {"smoke_relocation", "background_mask", "cross_background", "time_thinning"}
+    unknown = set(config) - {"smoke_relocation", "background_mask", "cross_background", "time_thinning", "intensity_jitter", "point_thinning", "scan_rotation", "grid_offset"}
     if unknown:
         raise ValueError(f"Unknown augmentation sections: {sorted(unknown)}")
     for name, options in config.items():
@@ -32,6 +32,16 @@ def validate_augmentation(config: dict, model_name: str) -> None:
             raise ValueError("Smoke target interval must fit the patch diameter")
         if int(smoke["minimum_points"]) < 2 or int(smoke["attempts"]) < 1:
             raise ValueError("Invalid smoke point or attempt count")
+    if "point_thinning" in config:
+        opts = config["point_thinning"]
+        if not 0 <= opts["min_fraction"] <= opts["max_fraction"] < 1:
+            raise ValueError("Invalid point thinning fractions")
+    if "intensity_jitter" in config:
+        opts = config["intensity_jitter"]
+        if not 0 < opts["gain_min"] <= opts["gain_max"] or opts["offset"] < 0 or opts["noise_std"] < 0:
+            raise ValueError("Invalid intensity jitter parameters")
+    if "scan_rotation" in config and any(float(config["scan_rotation"][k]) < 0 for k in ("yaw_deg", "pitch_deg", "roll_deg")):
+        raise ValueError("Rotation angles must be nonnegative")
     thinning = config.get("time_thinning")
     if thinning and not 0 < thinning["fraction"] < 1:
         raise ValueError("Time thinning fraction must be between zero and one")
@@ -196,6 +206,29 @@ def _mix_background(frame: Frame, donors: list[Frame], options: dict, rng: np.ra
 def augment_training_frame(frame: Frame, config: dict, rng: np.random.Generator,
                            donors: list[Frame] | None = None) -> tuple[Frame, dict]:
     counts = {"copied_smoke_points": 0, "masked_context_points": 0}
+    if "intensity_jitter" in config:
+        opts = config["intensity_jitter"]
+        if rng.random() < opts["probability"]:
+            gain = rng.uniform(opts["gain_min"], opts["gain_max"])
+            offset = rng.uniform(-opts["offset"], opts["offset"])
+            values = frame.intensity * gain + offset + rng.normal(0, opts["noise_std"], len(frame.intensity))
+            frame = replace(frame, intensity=np.maximum(values, 0).astype(np.float32))
+            counts["intensity_augmented_frames"] = 1
+    if "point_thinning" in config:
+        opts = config["point_thinning"]
+        if rng.random() < opts["probability"]:
+            fraction = rng.uniform(opts["min_fraction"], opts["max_fraction"])
+            keep = rng.random(len(frame.label)) >= fraction
+            counts["random_thinned_points"] = int((~keep).sum())
+            frame = _subset(frame, keep)
+    if "scan_rotation" in config:
+        opts = config["scan_rotation"]
+        if rng.random() < opts["probability"]:
+            yaw, pitch, roll = [np.deg2rad(rng.uniform(-opts[k], opts[k])) for k in ("yaw_deg", "pitch_deg", "roll_deg")]
+            cy, sy, cp, sp, cr, sr = np.cos(yaw), np.sin(yaw), np.cos(pitch), np.sin(pitch), np.cos(roll), np.sin(roll)
+            rotation = np.array([[cy*cp, cy*sp*sr-sy*cr, cy*sp*cr+sy*sr], [sy*cp, sy*sp*sr+cy*cr, sy*sp*cr-cy*sr], [-sp, cp*sr, cp*cr]])
+            frame = replace(frame, xyz=(frame.xyz @ rotation.T).astype(np.float32))
+            counts["scan_rotated_frames"] = 1
     if "smoke_relocation" in config:
         frame, counts["copied_smoke_points"] = _copy_distant_smoke(frame, config["smoke_relocation"], rng)
     if "background_mask" in config:

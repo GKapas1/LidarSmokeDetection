@@ -544,13 +544,70 @@ def _interleaved_refs(
             raise ValueError("sampling shares must be nonnegative and sum to one")
         if not np.isfinite(multiplier) or multiplier <= 0:
             raise ValueError("outside multiplier must be positive")
+        clean_recordings = sampling_profile.get("clean_recordings")
+        if clean_recordings is not None:
+            if (not isinstance(clean_recordings, list) or not clean_recordings
+                    or any(not isinstance(name, str) or not name for name in clean_recordings)
+                    or len(set(clean_recordings)) != len(clean_recordings)):
+                raise ValueError("clean_recordings must be a nonempty list of distinct names")
+            available_clean = {key for key in groups if categories[key] == "clean"}
+            missing = set(clean_recordings) - available_clean
+            if missing:
+                raise ValueError(f"clean recordings not found in training split: {sorted(missing)}")
         for category, weight in category_weights.items():
             members = [key for key in groups if categories[key] == category]
+            if category == "clean" and clean_recordings is not None:
+                for key in members:
+                    weights[key] = 0.0
+                members = [key for key in members if key in clean_recordings]
             if weight and not members:
                 raise ValueError(f"sampling category {category} has weight but no recordings")
             factors = {key: (multiplier if key == "outside_smoke" else 1.0) for key in members}
             for key in members:
                 weights[key] = weight * factors[key] / sum(factors.values())
+        distance = sampling_profile.get("distance_smoke")
+        if distance is not None:
+            mid = float(distance["share_5to8m"])
+            far = float(distance["share_ge8m"])
+            minimum = int(distance.get("min_points", 5))
+            if (not np.isfinite(mid) or not np.isfinite(far) or mid < 0 or far < 0
+                    or mid + far > category_weights["smoke"] or minimum < 1):
+                raise ValueError("invalid distance smoke shares or minimum points")
+            smoke_refs = tuple(ref for ref in refs if categories[
+                "grandtour_clean" if dataset.chunks[ref.chunk_index].source_domain == "grandtour_ros1"
+                else dataset.chunks[ref.chunk_index].recording_id] == "smoke")
+            cache_key = (smoke_refs, minimum)
+            cache = getattr(dataset, "_distance_sampling_cache", {})
+            if cache_key not in cache:
+                buckets: dict[str, list[FrameRef]] = {"5to8m": [], "ge8m": []}
+                by_chunk: dict[int, list[FrameRef]] = defaultdict(list)
+                for ref in smoke_refs:
+                    by_chunk[ref.chunk_index].append(ref)
+                for chunk_index, chunk_refs in by_chunk.items():
+                    arrays = dataset.load_chunk(chunk_index)
+                    for ref in chunk_refs:
+                        frame = dataset.frame(dataset.chunks[chunk_index], arrays, ref.frame_index)
+                        valid = ((frame.label == 1) & np.isfinite(frame.xyz).all(axis=1)
+                                 & np.isfinite(frame.intensity) & np.any(frame.xyz != 0, axis=1))
+                        ranges = np.linalg.norm(frame.xyz[valid], axis=1)
+                        if np.count_nonzero(ranges >= 8) >= minimum:
+                            buckets["ge8m"].append(ref)
+                        elif np.count_nonzero((ranges >= 5) & (ranges < 8)) >= minimum:
+                            buckets["5to8m"].append(ref)
+                cache[cache_key] = buckets
+                dataset._distance_sampling_cache = cache
+            buckets = cache[cache_key]
+            for bucket, share in (("5to8m", mid), ("ge8m", far)):
+                if share and not buckets[bucket]:
+                    raise ValueError(f"no eligible training frames for distance bucket {bucket}")
+                if share:
+                    key = f"__distance_smoke_{bucket}"
+                    groups[key] = buckets[bucket]
+                    weights[key] = share
+            for key in categories:
+                if categories[key] == "smoke":
+                    weights[key] *= ((category_weights["smoke"] - mid - far)
+                                     / category_weights["smoke"] if category_weights["smoke"] else 0)
     keys = sorted(groups)
     probabilities = np.asarray([weights[key] for key in keys])
     probabilities /= probabilities.sum()

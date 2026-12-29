@@ -100,3 +100,18 @@ class AugmentationTests(unittest.TestCase):
             config["augmentation"] = {}
             with self.assertRaisesRegex(ValueError, "augmentation differs"):
                 train_model(config, resume_run=run)
+
+
+def test_new_scan_transforms_are_deterministic_and_preserve_correspondence():
+    source = scene()
+    config = {'intensity_jitter': {'probability': 1., 'gain_min': .8, 'gain_max': 1.2, 'offset': 2., 'noise_std': .5},
+              'point_thinning': {'probability': 1., 'min_fraction': .2, 'max_fraction': .2},
+              'scan_rotation': {'probability': 1., 'yaw_deg': 180., 'pitch_deg': 15., 'roll_deg': 15.}}
+    validate_augmentation(config, 'context_local_pointnet')
+    a, _ = augment_training_frame(source, config, np.random.default_rng(42))
+    b, _ = augment_training_frame(source, config, np.random.default_rng(42))
+    np.testing.assert_array_equal(a.xyz, b.xyz)
+    np.testing.assert_array_equal(a.label, b.label)
+    np.testing.assert_array_equal(a.intensity, b.intensity)
+    assert len(a.xyz) == len(a.label) == len(a.intensity) < len(source.xyz)
+    assert np.all(a.intensity >= 0)
