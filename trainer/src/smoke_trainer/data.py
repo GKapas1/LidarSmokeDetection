@@ -505,7 +505,7 @@ def split_summary(dataset: UnifiedDataset, plan: dict) -> dict[str, dict[str, in
 
 def iter_interleaved_frames(
     dataset: UnifiedDataset, plan: dict, *, seed: int, steps: int,
-    max_frames: int | None = None,
+    max_frames: int | None = None, sampling_profile: dict | None = None,
 ) -> Iterator[Frame]:
     """Interleave fixed quotas per car recording and one pooled ARC-5 source.
 
@@ -513,11 +513,12 @@ def iter_interleaved_frames(
     clean GrandTour 15%. Sampling within each group uses replacement.
     """
     refs = frame_refs(plan, "train")
-    yield from _load_sampled_frames(dataset, _interleaved_refs(dataset, refs, seed, steps, max_frames))
+    yield from _load_sampled_frames(dataset, _interleaved_refs(dataset, refs, seed, steps, max_frames, sampling_profile))
 
 
 def _interleaved_refs(
     dataset: UnifiedDataset, refs: Sequence[FrameRef], seed: int, steps: int, limit: int | None,
+    sampling_profile: dict | None = None,
 ) -> Iterator[FrameRef]:
     groups: dict[str, list[FrameRef]] = defaultdict(list)
     weights: dict[str, float] = {}
@@ -531,8 +532,25 @@ def _interleaved_refs(
     # Divide each category's weight equally across its recordings.
     categories = {key: ("arc" if key == "grandtour_clean" else
                        ("smoke" if weights[key] == 0.5 else "clean")) for key in groups}
-    for key in weights:
-        weights[key] /= sum(category == categories[key] for category in categories.values())
+    if sampling_profile is None:
+        for key in weights:
+            weights[key] /= sum(category == categories[key] for category in categories.values())
+    else:
+        category_weights = {"smoke": float(sampling_profile["car_smoke"]),
+                            "clean": float(sampling_profile["car_clean"]),
+                            "arc": float(sampling_profile["grandtour"])}
+        multiplier = float(sampling_profile.get("outside_smoke_multiplier", 1.0))
+        if any(not np.isfinite(v) or v < 0 for v in category_weights.values()) or not np.isclose(sum(category_weights.values()), 1):
+            raise ValueError("sampling shares must be nonnegative and sum to one")
+        if not np.isfinite(multiplier) or multiplier <= 0:
+            raise ValueError("outside multiplier must be positive")
+        for category, weight in category_weights.items():
+            members = [key for key in groups if categories[key] == category]
+            if weight and not members:
+                raise ValueError(f"sampling category {category} has weight but no recordings")
+            factors = {key: (multiplier if key == "outside_smoke" else 1.0) for key in members}
+            for key in members:
+                weights[key] = weight * factors[key] / sum(factors.values())
     keys = sorted(groups)
     probabilities = np.asarray([weights[key] for key in keys])
     probabilities /= probabilities.sum()

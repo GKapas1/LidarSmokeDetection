@@ -1,0 +1,617 @@
+{
+  "description": "Original background label 0 only, registered in each scene reference; includes available excluded frames and calibration as documented. No subsampling. Frame indices reference source training chunks.",
+  "results": [
+    {
+      "recording": "corridor_clean_moving1",
+      "frames_exported": 355,
+      "points": 6777777,
+      "points_by_split": {
+        "excluded": 134467,
+        "train": 6643310
+      },
+      "skipped_frames_with_background": [
+        [
+          0,
+          "unaccepted registration"
+        ],
+        [
+          100,
+          "unaccepted registration"
+        ],
+        [
+          101,
+          "unaccepted registration"
+        ],
+        [
+          102,
+          "unaccepted registration"
+        ],
+        [
+          103,
+          "unaccepted registration"
+        ],
+        [
+          104,
+          "unaccepted registration"
+        ],
+        [
+          105,
+          "unaccepted registration"
+        ],
+        [
+          106,
+          "unaccepted registration"
+        ],
+        [
+          107,
+          "unaccepted registration"
+        ],
+        [
+          108,
+          "unaccepted registration"
+        ],
+        [
+          109,
+          "unaccepted registration"
+        ],
+        [
+          110,
+          "unaccepted registration"
+        ],
+        [
+          111,
+          "unaccepted registration"
+        ],
+        [
+          112,
+          "unaccepted registration"
+        ],
+        [
+          113,
+          "unaccepted registration"
+        ],
+        [
+          114,
+          "unaccepted registration"
+        ],
+        [
+          115,
+          "unaccepted registration"
+        ],
+        [
+          116,
+          "unaccepted registration"
+        ],
+        [
+          117,
+          "unaccepted registration"
+        ],
+        [
+          118,
+          "unaccepted registration"
+        ],
+        [
+          119,
+          "unaccepted registration"
+        ],
+        [
+          120,
+          "unaccepted registration"
+        ],
+        [
+          121,
+          "unaccepted registration"
+        ],
+        [
+          122,
+          "unaccepted registration"
+        ],
+        [
+          123,
+          "unaccepted registration"
+        ],
+        [
+          124,
+          "unaccepted registration"
+        ],
+        [
+          125,
+          "unaccepted registration"
+        ],
+        [
+          126,
+          "unaccepted registration"
+        ],
+        [
+          127,
+          "unaccepted registration"
+        ],
+        [
+          128,
+          "unaccepted registration"
+        ],
+        [
+          129,
+          "unaccepted registration"
+        ],
+        [
+          130,
+          "unaccepted registration"
+        ],
+        [
+          131,
+          "unaccepted registration"
+        ],
+        [
+          132,
+          "unaccepted registration"
+        ],
+        [
+          133,
+          "unaccepted registration"
+        ],
+        [
+          134,
+          "unaccepted registration"
+        ],
+        [
+          135,
+          "unaccepted registration"
+        ],
+        [
+          136,
+          "unaccepted registration"
+        ],
+        [
+          137,
+          "unaccepted registration"
+        ],
+        [
+          138,
+          "unaccepted registration"
+        ],
+        [
+          139,
+          "unaccepted registration"
+        ],
+        [
+          140,
+          "unaccepted registration"
+        ],
+        [
+          141,
+          "unaccepted registration"
+        ],
+        [
+          142,
+          "unaccepted registration"
+        ],
+        [
+          143,
+          "unaccepted registration"
+        ],
+        [
+          144,
+          "unaccepted registration"
+        ],
+        [
+          145,
+          "unaccepted registration"
+        ],
+        [
+          146,
+          "unaccepted registration"
+        ],
+        [
+          147,
+          "unaccepted registration"
+        ],
+        [
+          148,
+          "unaccepted registration"
+        ],
+        [
+          149,
+          "unaccepted registration"
+        ],
+        [
+          150,
+          "unaccepted registration"
+        ],
+        [
+          152,
+          "unaccepted registration"
+        ],
+        [
+          179,
+          "unaccepted registration"
+        ],
+        [
+          180,
+          "unaccepted registration"
+        ],
+        [
+          186,
+          "unaccepted registration"
+        ],
+        [
+          209,
+          "unaccepted registration"
+        ],
+        [
+          212,
+          "unaccepted registration"
+        ],
+        [
+          213,
+          "unaccepted registration"
+        ],
+        [
+          269,
+          "unaccepted registration"
+        ],
+        [
+          270,
+          "unaccepted registration"
+        ],
+        [
+          273,
+          "unaccepted registration"
+        ],
+        [
+          305,
+          "unaccepted registration"
+        ],
+        [
+          308,
+          "unaccepted registration"
+        ],
+        [
+          309,
+          "unaccepted registration"
+        ],
+        [
+          324,
+          "unaccepted registration"
+        ],
+        [
+          357,
+          "unaccepted registration"
+        ],
+        [
+          359,
+          "unaccepted registration"
+        ],
+        [
+          360,
+          "unaccepted registration"
+        ],
+        [
+          362,
+          "unaccepted registration"
+        ],
+        [
+          363,
+          "unaccepted registration"
+        ],
+        [
+          365,
+          "unaccepted registration"
+        ],
+        [
+          368,
+          "unaccepted registration"
+        ],
+        [
+          369,
+          "unaccepted registration"
+        ],
+        [
+          371,
+          "unaccepted registration"
+        ],
+        [
+          372,
+          "unaccepted registration"
+        ],
+        [
+          374,
+          "unaccepted registration"
+        ],
+        [
+          375,
+          "unaccepted registration"
+        ],
+        [
+          377,
+          "unaccepted registration"
+        ],
+        [
+          378,
+          "unaccepted registration"
+        ],
+        [
+          379,
+          "unaccepted registration"
+        ],
+        [
+          380,
+          "unaccepted registration"
+        ],
+        [
+          383,
+          "unaccepted registration"
+        ],
+        [
+          384,
+          "unaccepted registration"
+        ],
+        [
+          386,
+          "unaccepted registration"
+        ],
+        [
+          387,
+          "unaccepted registration"
+        ],
+        [
+          388,
+          "unaccepted registration"
+        ],
+        [
+          389,
+          "unaccepted registration"
+        ],
+        [
+          390,
+          "unaccepted registration"
+        ],
+        [
+          391,
+          "unaccepted registration"
+        ],
+        [
+          392,
+          "unaccepted registration"
+        ],
+        [
+          393,
+          "unaccepted registration"
+        ],
+        [
+          394,
+          "unaccepted registration"
+        ],
+        [
+          395,
+          "unaccepted registration"
+        ],
+        [
+          396,
+          "unaccepted registration"
+        ],
+        [
+          397,
+          "unaccepted registration"
+        ],
+        [
+          398,
+          "unaccepted registration"
+        ],
+        [
+          399,
+          "unaccepted registration"
+        ],
+        [
+          400,
+          "unaccepted registration"
+        ],
+        [
+          401,
+          "unaccepted registration"
+        ],
+        [
+          402,
+          "unaccepted registration"
+        ],
+        [
+          403,
+          "unaccepted registration"
+        ],
+        [
+          404,
+          "unaccepted registration"
+        ],
+        [
+          405,
+          "unaccepted registration"
+        ],
+        [
+          406,
+          "unaccepted registration"
+        ],
+        [
+          407,
+          "unaccepted registration"
+        ],
+        [
+          408,
+          "unaccepted registration"
+        ],
+        [
+          409,
+          "unaccepted registration"
+        ],
+        [
+          410,
+          "unaccepted registration"
+        ],
+        [
+          411,
+          "unaccepted registration"
+        ],
+        [
+          412,
+          "unaccepted registration"
+        ],
+        [
+          413,
+          "unaccepted registration"
+        ],
+        [
+          414,
+          "unaccepted registration"
+        ],
+        [
+          415,
+          "unaccepted registration"
+        ],
+        [
+          416,
+          "unaccepted registration"
+        ],
+        [
+          417,
+          "unaccepted registration"
+        ],
+        [
+          418,
+          "unaccepted registration"
+        ],
+        [
+          419,
+          "unaccepted registration"
+        ],
+        [
+          420,
+          "unaccepted registration"
+        ],
+        [
+          421,
+          "unaccepted registration"
+        ],
+        [
+          422,
+          "unaccepted registration"
+        ]
+      ],
+      "path": "corridor_clean_moving1_background_aligned.ply"
+    },
+    {
+      "recording": "corridor_smoke1",
+      "frames_exported": 208,
+      "points": 1041324,
+      "points_by_split": {
+        "excluded": 36741,
+        "train": 1004583
+      },
+      "skipped_frames_with_background": [
+        [
+          112,
+          "unaccepted registration"
+        ],
+        [
+          201,
+          "unaccepted registration"
+        ],
+        [
+          202,
+          "unaccepted registration"
+        ],
+        [
+          205,
+          "unaccepted registration"
+        ],
+        [
+          207,
+          "unaccepted registration"
+        ],
+        [
+          209,
+          "unaccepted registration"
+        ]
+      ],
+      "path": "corridor_smoke1_background_aligned.ply"
+    },
+    {
+      "recording": "corridor_smoke2",
+      "frames_exported": 95,
+      "points": 399218,
+      "points_by_split": {
+        "excluded": 19802,
+        "calibration": 379416
+      },
+      "skipped_frames_with_background": [
+        [
+          36,
+          "unaccepted registration"
+        ],
+        [
+          38,
+          "unaccepted registration"
+        ],
+        [
+          54,
+          "unaccepted registration"
+        ],
+        [
+          56,
+          "unaccepted registration"
+        ],
+        [
+          61,
+          "unaccepted registration"
+        ],
+        [
+          142,
+          "unaccepted registration"
+        ]
+      ],
+      "path": "corridor_smoke2_background_aligned.ply"
+    },
+    {
+      "recording": "chaos_clean",
+      "frames_exported": 398,
+      "points": 6535256,
+      "points_by_split": {
+        "excluded": 387942,
+        "train": 6147314
+      },
+      "skipped_frames_with_background": [],
+      "path": "chaos_clean_background_aligned.ply"
+    },
+    {
+      "recording": "chaos_smoke",
+      "frames_exported": 765,
+      "points": 10373395,
+      "points_by_split": {
+        "excluded": 81467,
+        "train": 10291928
+      },
+      "skipped_frames_with_background": [],
+      "path": "chaos_smoke_background_aligned.ply"
+    },
+    {
+      "recording": "outside_clean",
+      "frames_exported": 604,
+      "points": 9412607,
+      "points_by_split": {
+        "excluded": 527031,
+        "train": 8885576
+      },
+      "skipped_frames_with_background": [],
+      "path": "outside_clean_background_aligned.ply"
+    },
+    {
+      "recording": "outside_smoke",
+      "frames_exported": 382,
+      "points": 2745505,
+      "points_by_split": {
+        "excluded": 456613,
+        "train": 2288892
+      },
+      "skipped_frames_with_background": [],
+      "path": "outside_smoke_background_aligned.ply"
+    }
+  ]
+}

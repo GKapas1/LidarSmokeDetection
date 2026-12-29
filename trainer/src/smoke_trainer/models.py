@@ -213,12 +213,13 @@ class ContextVoxelPointNet(nn.Module):
         context_radius_voxels: int = 1,
     ):
         super().__init__()
-        if input_features != 7:
+        if input_features < 7:
             raise ValueError("context voxel model requires local XYZ, intensity and grid XYZ")
+        self.input_features = input_features
         if type(context_radius_voxels) is not int or context_radius_voxels < 1:
             raise ValueError("context_radius_voxels must be a positive integer")
         widths = _positive_widths("point_widths", point_widths)
-        self.encoder = _mlp(4, widths)
+        self.encoder = _mlp(input_features - 3, widths)
         self.head = _mlp(self.head_inputs * widths[-1], _positive_widths("head_widths", head_widths), final_width=1)
         self.context_radius_voxels = context_radius_voxels
         axis = torch.arange(-context_radius_voxels, context_radius_voxels + 1)
@@ -230,12 +231,12 @@ class ContextVoxelPointNet(nn.Module):
         return self.head(torch.cat((pooled, context), dim=1)).squeeze(-1)[inverse]
 
     def forward(self, features: torch.Tensor) -> torch.Tensor:
-        if features.ndim != 2 or features.shape[1] != 7:
-            raise ValueError("context voxel model expects N x 7 features")
+        if features.ndim != 2 or features.shape[1] != self.input_features:
+            raise ValueError("context voxel model input feature count differs from configuration")
         if not len(features):
             return features.new_empty(0)
-        coordinates, inverse = torch.unique(features[:, 4:].long(), dim=0, return_inverse=True)
-        embeddings = self.encoder(features[:, :4])
+        coordinates, inverse = torch.unique(features[:, -3:].long(), dim=0, return_inverse=True)
+        embeddings = self.encoder(features[:, :-3])
         pooled = embeddings.new_full((len(coordinates), embeddings.shape[1]), -torch.inf)
         pooled = pooled.scatter_reduce(0, inverse[:, None].expand_as(embeddings), embeddings, reduce="amax", include_self=True)
         # Shift into a padded positive grid to avoid collisions at grid edges.

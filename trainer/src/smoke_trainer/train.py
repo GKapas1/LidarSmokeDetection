@@ -233,6 +233,8 @@ def train_model(
             raise ValueError("resume checkpoint frame sampling differs from the configuration")
         if checkpoint["config"].get("augmentation", {}) != frame_augmentation:
             raise ValueError("resume checkpoint augmentation differs from the configuration")
+        if checkpoint["config"]["training"].get("sampling_profile") != training.get("sampling_profile"):
+            raise ValueError("resume checkpoint sampling profile differs from the configuration")
         if checkpoint["config"]["training"].get("max_optimizer_steps_per_epoch") != step_limit:
             raise ValueError("resume checkpoint optimizer step limit differs from the configuration")
         if checkpoint["model_parameters"] != config["model"]:
@@ -292,7 +294,8 @@ def train_model(
         augmentation_rng = np.random.default_rng(seed + epoch)
         if sampling == "interleaved":
             frames = iter_interleaved_frames(dataset, split, seed=seed + epoch,
-                steps=int(step_limit), max_frames=max_train_frames)
+                steps=int(step_limit), max_frames=max_train_frames,
+                sampling_profile=training.get("sampling_profile"))
         frame_rng = np.random.default_rng(seed + epoch + 100_000)
         for frame in frames:
             frame, counts = augment_training_frame(frame, frame_augmentation, frame_rng, donors)

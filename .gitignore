@@ -32,6 +32,7 @@ data/raw_car/smoke/
 
 # Generated LiDAR review exports
 output/lidar-review/
+output/background_sessions_20261228/*.ply
 
 # Training artifacts
 checkpoints/

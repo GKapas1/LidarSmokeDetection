@@ -269,6 +269,58 @@ class ContextVoxelAdapter(VoxelPointAdapter):
         return FeatureNormalizer(normalizer.feature_names, mean, scale, normalizer.count)
 
 
+class EnhancedContextAdapter(ContextVoxelAdapter):
+    """Point-wise range and within-voxel statistics; only measured points are used."""
+
+    extras: tuple[str, ...] = ()
+
+    @property
+    def feature_names(self) -> tuple[str, ...]:
+        return VOXEL_POINT_FEATURE_NAMES[:4] + self.extras + ("grid_x", "grid_y", "grid_z")
+
+    def prepare(self, frame: Frame, data_config: dict) -> PreparedFrame:
+        base = super().prepare(frame, data_config)
+        xyz = np.asarray(frame.xyz[base.valid], dtype=np.float64)
+        intensity = np.asarray(frame.intensity[base.valid], dtype=np.float64)
+        grid = base.features[:, -3:]
+        if len(xyz):
+            _, inverse, counts = np.unique(grid, axis=0, return_inverse=True, return_counts=True)
+            means = np.bincount(inverse, weights=intensity) / counts
+            computed = {"range_m": np.linalg.norm(xyz, axis=1),
+                        "voxel_log_density": np.log1p(counts[inverse] / float(data_config["voxel_size_m"]) ** 3),
+                        "voxel_intensity_contrast": intensity - means[inverse]}
+            extra = np.column_stack([computed[key] for key in self.extras])
+        else:
+            extra = np.empty((0, len(self.extras)))
+        return replace(base, features=np.column_stack((base.features[:, :4], extra, grid)).astype(np.float32))
+
+    def fit_normalizer(self, frames: Iterable[Frame], data_config: dict) -> FeatureNormalizer:
+        normalizer = fit_feature_normalizer((self.prepare(f, data_config).features for f in frames), self.feature_names)
+        mean, scale = normalizer.mean.copy(), normalizer.scale.copy()
+        mean[-3:], scale[-3:] = 0.0, 1.0
+        return FeatureNormalizer(normalizer.feature_names, mean, scale, normalizer.count)
+
+
+class RangeContextAdapter(EnhancedContextAdapter):
+    name = "context_range"
+    extras = ("range_m",)
+
+
+class DensityContextAdapter(EnhancedContextAdapter):
+    name = "context_density"
+    extras = ("voxel_log_density",)
+
+
+class ContrastContextAdapter(EnhancedContextAdapter):
+    name = "context_contrast"
+    extras = ("voxel_intensity_contrast",)
+
+
+class AllContextAdapter(EnhancedContextAdapter):
+    name = "context_all_features"
+    extras = ("range_m", "voxel_log_density", "voxel_intensity_contrast")
+
+
 class GeometryContextAdapter(ContextVoxelAdapter):
     """Keep the LP architecture identical while withholding reflectivity everywhere."""
 
@@ -402,6 +454,10 @@ _ADAPTERS = {
     VoxelPointAdapter.name: VoxelPointAdapter,
     ContextVoxelAdapter.name: ContextVoxelAdapter,
     GeometryContextAdapter.name: GeometryContextAdapter,
+    RangeContextAdapter.name: RangeContextAdapter,
+    DensityContextAdapter.name: DensityContextAdapter,
+    ContrastContextAdapter.name: ContrastContextAdapter,
+    AllContextAdapter.name: AllContextAdapter,
     GlobalPointAdapter.name: GlobalPointAdapter,
     GlobalTemporalAdapter.name: GlobalTemporalAdapter,
 }
