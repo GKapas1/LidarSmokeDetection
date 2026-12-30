@@ -11,7 +11,7 @@ class MinedWeights:
         meta = json.loads((self.path / 'metadata.json').read_text(encoding='utf-8'))
         if meta.get('status') != 'complete' or meta.get('max_frames') is not None:
             raise ValueError('Mined weights must come from a complete unlimited run')
-        if meta['manifest_sha256'] != sha256_file(manifest) or meta['split_sha256'] != sha256_file(split):
+        if meta['manifest_sha256'] != sha256_file(Path(manifest)) or meta['split_sha256'] != sha256_file(Path(split)):
             raise ValueError('Mined weights do not match dataset and split')
 
     def for_frame(self, frame):

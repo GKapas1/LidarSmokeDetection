@@ -1,0 +1,175 @@
+{
+  "input_sha256": "d5c030c03978edf8c4fc3115e5e6454aa0d4c65d9658b136f337e93b5b094e2f",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "torch_version": "2.7.0+cu126",
+  "reference_range_m": 3.25,
+  "split_patch_angle_groups": {
+    "fit": 8860,
+    "selection": 3762,
+    "test": 2513
+  },
+  "supported_range_bins": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41
+  ],
+  "selection": {
+    "no_correction": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.2353599148266024,
+      "median_error": 0.14210188388824463,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.23425411327803686,
+      "supported_median_error": 0.1416391134262085
+    },
+    "smooth_0.03": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.22234251399269242,
+      "median_error": 0.13921859235059153,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.22068622232843177,
+      "supported_median_error": 0.13874279210147808
+    },
+    "smooth_0.1": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.2223423358982684,
+      "median_error": 0.13922390585846106,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.2206860196813599,
+      "supported_median_error": 0.13874235551307942
+    },
+    "smooth_0.3": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.22234090963632416,
+      "median_error": 0.13930645779207512,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.2206843807638143,
+      "supported_median_error": 0.13868985623649044
+    },
+    "smooth_1": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.22234070565995384,
+      "median_error": 0.13933821214452152,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.22068190737022778,
+      "supported_median_error": 0.13884682768983947
+    },
+    "smooth_2": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.22240554376348554,
+      "median_error": 0.13974330985446376,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.22073891850476884,
+      "supported_median_error": 0.13927794358710244
+    },
+    "smooth_4": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.2227075434328746,
+      "median_error": 0.1404907101424605,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.22100640792094375,
+      "supported_median_error": 0.1396679328459683
+    },
+    "smooth_8": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.22333709399895285,
+      "median_error": 0.14188050013382297,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.2215437334731426,
+      "supported_median_error": 0.1411815603270224
+    },
+    "smooth_16": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.22364281226151655,
+      "median_error": 0.14229736524452177,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.2217726034458148,
+      "supported_median_error": 0.14161804823502286
+    },
+    "smooth_32": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.22301921363456445,
+      "median_error": 0.14121814822006185,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.22114570019503654,
+      "supported_median_error": 0.14016521891937977
+    },
+    "smooth_64": {
+      "pairs": 17543,
+      "patch_angle_groups": 3762,
+      "mean_error": 0.2222190973568302,
+      "median_error": 0.13988506007731877,
+      "supported_pairs": 17384,
+      "supported_mean_error": 0.2203665178465413,
+      "supported_median_error": 0.13907904216839206
+    }
+  },
+  "selection_rule": "At least 1% reduction in selection mean absolute error and no increase in median; choose lowest mean, else no correction.",
+  "chosen": "smooth_64",
+  "test_no_correction": {
+    "pairs": 10668,
+    "patch_angle_groups": 2513,
+    "mean_error": 0.21502599035654046,
+    "median_error": 0.11982166767120361,
+    "supported_pairs": 10549,
+    "supported_mean_error": 0.2139019414223852,
+    "supported_median_error": 0.11914849281311035
+  },
+  "test_chosen": {
+    "pairs": 10668,
+    "patch_angle_groups": 2513,
+    "mean_error": 0.20856987358104503,
+    "median_error": 0.1319132594205727,
+    "supported_pairs": 10549,
+    "supported_mean_error": 0.20629424087371231,
+    "supported_median_error": 0.13050337455901273
+  },
+  "warning": "Same Outside recording and prior test blocks were already examined. This is exploratory; it is not an independent recording or calibrated reflectance."
+}

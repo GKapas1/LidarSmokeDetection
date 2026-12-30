@@ -23,6 +23,8 @@ def test_mined_weights_and_reject_smoke(tmp_path):
     np.savez(path, indices=np.array([4],dtype=np.uint32), weights=np.array([4]), point_count=5)
     store=MinedWeights(tmp_path,manifest,split)
     np.testing.assert_array_equal(store.for_frame(frame()),[1,1,1,1,4])
+    string_path_store=MinedWeights(str(tmp_path), str(manifest), str(split))
+    np.testing.assert_array_equal(string_path_store.for_frame(frame()),[1,1,1,1,4])
     np.savez(path, indices=np.array([0],dtype=np.uint32), weights=np.array([4]), point_count=5)
     with pytest.raises(ValueError): store.for_frame(frame())
     split.write_text('changed')
